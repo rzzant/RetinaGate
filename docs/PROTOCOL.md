@@ -1,0 +1,88 @@
+# RetinaGate — Experimental Protocol (`PROTOCOL.md`)
+
+**Status:** Finalized in M1 closeout; scheduled to be frozen with git tag `protocol-v1` in M2 prior to any model training.
+**Research Question:** Can a retinal screening research model recognise when an image is too degraded or uncertain for a reliable research estimate, and abstain rather than confidently producing a misleading one? Diabetic retinopathy (DR) severity estimation on IDRiD is the example task.
+
+---
+
+## 1. Data Usage, Deduplication, and Leakage Controls
+
+- **Canonical Dataset:** IDRiD (`B. Disease Grading`, DOI `10.21227/H25W98`, CC BY 4.0). Original images and labels are never modified.
+- **Canonical Image Identifier:** `SHA-256` of image bytes alongside `<split>/<Image name>` (because `IDRiD_001..IDRiD_103` filenames are reused across train and test folders).
+- **Exclusion Manifest (`configs/idrid_exclusion_manifest.json`):** Enforced by `IDRiDAdapter` across all training, cross-validation, and calibration loaders:
+  - **Effective Training Set (`N = 403`, `10` excluded from `413`):**
+    - Excluded cross-split conflict (`-1`): `train/IDRiD_118` (`DR=0`), byte-identical to `test/IDRiD_064` (`DR=3`).
+    - Excluded exact conflicting-DR pairs (`-4`): `train/IDRiD_021` (`1`) & `train/IDRiD_391` (`2`); `train/IDRiD_028` (`4`) & `train/IDRiD_327` (`3`).
+    - Excluded original-resolution near-duplicate conflicting-DR pair (`-2`): `train/IDRiD_013` (`3`) & `train/IDRiD_397` (`2`).
+    - Deduplicated matching-DR pairs (`-3` redundant copies): retained `train/IDRiD_045` (`2`), `train/IDRiD_073` (`2`), `train/IDRiD_079` (`1`); excluded identical copies `333`, `375`, `279`.
+    - Effective training DR counts: G0 `133`, G1 `18`, G2 `132`, G3 `72`, G4 `48` (Non-referable `151`, Referable `252`).
+  - **Primary Test Evaluation (`N = 102`, excluding `test/IDRiD_064`):**
+    - Excludes `test/IDRiD_064` due to its conflicting cross-split label with `train/IDRiD_118` (`DR=3` vs `0`).
+    - Primary test DR counts: G0 `34`, G1 `5`, G2 `32`, G3 `18`, G4 `13` (Non-referable `39`, Referable `63`).
+  - **Secondary Sensitivity Analysis (`N = 103`, Official Test Split):**
+    - Preserves all `103` original official test images (including `test/IDRiD_064`) for a secondary sensitivity evaluation in Milestone 8.
+    - Official test DR counts: G0 `34`, G1 `5`, G2 `32`, G3 `19`, G4 `13` (Non-referable `39`, Referable `64`).
+- **Test-Split Lock:** Both `primary_test` (`102`) and `official_test_sensitivity` (`103`) remain locked until GATE 3 approval in Milestone 8, and are evaluated once by `scripts/evaluate_test.py` (which writes a lock file).
+- **Partition Relationships (Disjoint vs. Nested Views):**
+  - **Leakage-Prevention Disjointness (`dev` vs. `test`):** All development partitions (`effective_train`, `cv_dev`, `calibration`, `N = 403`) are strictly disjoint from both held-out test views (`primary_test` and `official_test_sensitivity`) by both `canonical_id` (`0` overlap) and byte `sha256` (`0` overlap), and contain zero excluded images (`verify_dev_records_clean`, `verify_partition_disjointness`).
+  - **Nested Evaluation Views (`primary_test` ⊂ `official_test_sensitivity`):** `primary_test` (`N = 102`) is intentionally a strict subset of `official_test_sensitivity` (`N = 103`). They overlap on exactly `102` images and differ solely by `test/IDRiD_064`; therefore, pairwise disjointness is **never** asserted between those two test views (`verify_test_view_relationship` enforces this subset relationship instead).
+- **Development CV & Fellow-Eye Leakage Caveat:** Stratified 5-fold CV on the `403` effective training images (fixed seed). Because IDRiD has no patient IDs or laterality metadata, fellow-eye correlation across folds cannot be excluded; CV estimates must be treated as potentially optimistic and this limitation stated prominently wherever CV results appear.
+- **OOF Discipline:** Calibration, conformal quantiles, and abstention thresholds use out-of-fold (OOF) predictions only. Automated leakage tests verify disjoint manifests and zero SHA-256 overlap across splits.
+
+---
+
+## 2. Tasks, Metrics, and Uncertainty Intervals
+
+- **Headline Task:** Referable DR (`grade >= 2`). Metrics: AUROC, AUPRC, sensitivity at fixed specificity (`0.90` and `0.95`), specificity at fixed sensitivity (`0.90`).
+- **Secondary Task:** 5-grade ordinal severity (`0–4`): quadratic weighted kappa (QWK), accuracy, per-class recall. Grade 1 has only `18` effective training images and `5` test images; report it without strong claims.
+- **Calibration:** Negative log-likelihood (NLL), Brier score, Expected Calibration Error (ECE with equal-mass bins, bin count reported, plus reliability diagram).
+- **Selective Prediction:** Risk–coverage curves, Area Under the Risk–Coverage curve (AURC), selective risk at fixed coverages (`100%`, `90%`, `80%`, `70%`), and coverage at fixed target risk.
+- **Conformal Prediction:** Empirical coverage and set size / abstention rate.
+- **Confidence Intervals:** Stratified bootstrap (`2,000` resamples, fixed seed) for every test metric; for CV report fold mean and SD plus pooled-OOF bootstrap CIs. State plainly that `N = 102` (`103` sensitivity) yields wide intervals.
+
+---
+
+## 3. Models and Ablations
+
+All models share the exact 5-fold CV split and `preprocess_spec.json` (`512 × 512` FOV-cropped RGB input):
+- **Backbone:** EfficientNet-B0 (`timm`, ImageNet-pretrained; source & licence recorded in M5).
+- **Head A (Primary):** Ordinal CORAL-style head (shared linear feature weight vector + `4` ordered biases), yielding `P(grade >= k)` for `k in {1,2,3,4}` and referable probability `P(grade >= 2)`. Exact Class Activation Map (CAM) over pooled spatial features is exported in the ONNX graph.
+- **Baseline B:** Standard 5-class cross-entropy head.
+- **Augmentation Ablation:**
+  1. Standard geometric + mild photometric augmentation.
+  2. Plus synthetic-corruption augmentation (using seeds and severity ranges disjoint from evaluation corruptions).
+- Hyperparameters (epochs, learning rate, early stopping) are selected strictly by CV.
+
+---
+
+## 4. Calibration, Conformal Prediction, and Selective Uncertainty
+
+- **Temperature Scaling:** Scalar temperature `T` fitted on pooled OOF ordinal logits. Limitation: the shipped model is retrained on all `403` effective training images, so OOF-derived `T` is an approximation; this mismatch is evaluated on test in M8.
+- **Conformal Prediction:** Class-conditional (Mondrian) split conformal for binary referable DR at `alpha = 0.10` (primary), calibrated on OOF scores; abstain region is `{0, 1}` (both classes) or `{}` (empty set). Secondary: contiguous-interval conformal sets for 5-grade ordinal outputs. Exchangeability is violated (fellow-eye correlation, retrain mismatch, corruption shift), so coverage is described as **approximate and empirically evaluated**, never "guaranteed".
+- **Uncertainty Scores Compared:** Max-probability, predictive entropy, conformal set size, `|p_referable - 0.5|`, and optional flip-TTA variance (noting `2x` browser cost) / Mahalanobis pooled-feature distance (with clear caveats).
+
+---
+
+## 5. Image-Quality Diagnostics & Controlled-Corruption Study
+
+- **Image-Quality Diagnostics (Heuristics Only):** Transparent non-learned signal heuristics inside the fundus FOV: blur (variance of Laplacian and gradient energy at `512 px`), exposure (luminance percentiles and clipped fractions), glare (saturated-pixel fraction), and framing (FOV area ratio and border-touch). Thresholds are empirical percentiles of the effective training reference distribution and corruption sweeps—never clinical cut-offs.
+- **Controlled Corruptions (10 families × 5 width-relative severity levels, deterministic per-image seeds):** Gaussian blur, motion blur, defocus, under-exposure, over-exposure, low contrast, synthetic glare, additive noise, JPEG compression, partial occlusion band, applied at the standardised `512 px` stage (documenting that real camera degradation precedes downsampling).
+- **Development vs. Confirmatory:** Thresholds and quality-aware abstention policy are frozen on OOF in M6 (`configs/final.yaml`, tag `config-frozen`), then evaluated once on locked test data in M8.
+- **Circularity Warning:** Because heuristic diagnostics are designed to respond to synthetic corruptions, detecting corruptions is partly by construction; the scientific question is whether diagnostics add predictive value about *model errors* at matched coverage beyond model uncertainty alone.
+
+---
+
+## 6. Pre-Registered Hypotheses (Reported as Supported / Not Supported / Inconclusive)
+
+- **H1:** Referable AUROC and accuracy decrease with corruption severity.
+- **H2:** Model confidence falls less than accuracy under corruption (calibration degrades, ECE rises).
+- **H3:** Uncertainty-based abstention lowers selective risk on clean test data at matched coverage.
+- **H4:** Combining quality diagnostics with uncertainty lowers selective risk on corrupted data vs. uncertainty alone, at matched coverage.
+- **H5:** Corruption-augmented training improves robustness but may harm clean performance or calibration.
+
+---
+
+## 7. Explainability
+
+- CAM visualisation only, labelled *"attention map, not lesion localisation"*.
+- Must pass a parameter-randomisation sanity check (attention maps degrade when model weights are randomised).

@@ -1,0 +1,21 @@
+{
+  "canonical_source": {
+    "provider": "IEEE DataPort",
+    "doi": "10.21227/H25W98",
+    "title": "Indian Diabetic Retinopathy Image Dataset (IDRiD)",
+    "authors": "Porwal, P. et al. (2018)",
+    "license": "CC BY 4.0"
+  },
+  "mirror_source": {
+    "provider": "Zenodo",
+    "record_id": "17219542",
+    "doi": "10.5281/zenodo.17219542",
+    "license": "cc-by-4.0"
+  },
+  "ieee_zip_name": "B. Disease Grading.zip",
+  "ieee_size_bytes": 212405123,
+  "ieee_sha256": "8a9f4752b35d74cc35ff48b21ad44f295a6f800110ec218fc2d1c264803e4d8c",
+  "zenodo_sha256": "8a9f4752b35d74cc35ff48b21ad44f295a6f800110ec218fc2d1c264803e4d8c",
+  "archive_sha256_identical": true,
+  "verification_status": "verified_identical"
+}

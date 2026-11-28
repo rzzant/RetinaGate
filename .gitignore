@@ -5,6 +5,9 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ruff_cache/
+.coverage
+htmlcov/
+build/
 
 # Node / Frontend
 node_modules/
@@ -13,11 +16,12 @@ web/dist/
 dist/
 .vite/
 
-# Datasets and caches (never commit raw medical datasets or caches)
-data/
-cache/
+# Datasets and caches (never commit raw medical datasets, archives, or caches)
+/data/
+/cache/
 *.zip
 *.tar.gz
+*.tgz
 
 # Model checkpoints (manage shipped ONNX artifacts explicitly)
 artifacts/checkpoints/
@@ -25,7 +29,14 @@ artifacts/checkpoints/
 *.pth
 *.ckpt
 
-# OS & Environment
+# Secrets, OS, and temporary artifacts
 .DS_Store
 .env
 .env.*
+*.pem
+*.key
+*credentials*.json
+*.tmp
+*.bak
+*.swp
+*.log

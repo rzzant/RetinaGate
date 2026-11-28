@@ -40,18 +40,29 @@
       "non_referable_0_1": 151,
       "referable_2_4": 252
     },
-    "official_test_n": 103,
-    "sensitivity_clean_test_n": 102,
-    "sensitivity_clean_test_dr_counts": {
+    "primary_test_n": 102,
+    "primary_test_dr_counts": {
       "0": 34,
       "1": 5,
       "2": 32,
       "3": 18,
       "4": 13
     },
-    "sensitivity_clean_test_referable_counts": {
+    "primary_test_referable_counts": {
       "non_referable_0_1": 39,
       "referable_2_4": 63
+    },
+    "secondary_official_test_n": 103,
+    "secondary_official_test_dr_counts": {
+      "0": 34,
+      "1": 5,
+      "2": 32,
+      "3": 19,
+      "4": 13
+    },
+    "secondary_official_test_referable_counts": {
+      "non_referable_0_1": 39,
+      "referable_2_4": 64
     }
   },
   "full_res_inspections": {
@@ -142,5 +153,5 @@
       }
     }
   },
-  "manifest_sha256": "8d6a595e66d03e88057d748de3932d2d3090c0e7ec468758d7e8547d0dfaa163"
+  "manifest_sha256": "eacc3d71c2285e4f01d4a0f84b2bbb010ace77b2440b0a07e2b8bf4d30682720"
 }

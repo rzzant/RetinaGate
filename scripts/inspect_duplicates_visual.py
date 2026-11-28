@@ -179,9 +179,10 @@ def main() -> int:
         entry(
             "test",
             "IDRiD_064",
-            "preserve_official_test_and_quarantine_sensitivity",
-            "Preserved in official N=103 test split; quarantined in N=102 clean-test sensitivity "
-            "analysis due to conflicting DR grade with train/IDRiD_118 (3 vs 0).",
+            "exclude_from_primary_test_keep_in_official_sensitivity",
+            "Excluded from primary test evaluation (N=102) due to byte-identical cross-split "
+            "conflict with train/IDRiD_118 (DR 3 vs 0); preserved in secondary official N=103 "
+            "sensitivity set.",
             {"matched_id": "train/IDRiD_118", "match_type": "exact_sha256"},
         ),
         entry(
@@ -322,10 +323,12 @@ def main() -> int:
             "excluded_train_n": len(excluded_train_names),
             "train_dr_counts": grade_counts(eff_train_df),
             "train_referable_counts": referable_counts(eff_train_df),
-            "official_test_n": len(test_df),
-            "sensitivity_clean_test_n": len(eff_test_no_064_df),
-            "sensitivity_clean_test_dr_counts": grade_counts(eff_test_no_064_df),
-            "sensitivity_clean_test_referable_counts": referable_counts(eff_test_no_064_df),
+            "primary_test_n": len(eff_test_no_064_df),
+            "primary_test_dr_counts": grade_counts(eff_test_no_064_df),
+            "primary_test_referable_counts": referable_counts(eff_test_no_064_df),
+            "secondary_official_test_n": len(test_df),
+            "secondary_official_test_dr_counts": grade_counts(test_df),
+            "secondary_official_test_referable_counts": referable_counts(test_df),
         },
         "full_res_inspections": {
             "train_IDRiD_013_vs_train_IDRiD_397": cmp_013_397,

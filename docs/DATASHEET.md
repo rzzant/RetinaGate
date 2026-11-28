@@ -1,11 +1,10 @@
 # RetinaGate — Dataset Datasheet (`IDRiD`)
 
-**Dataset:** Indian Diabetic Retinopathy Image Dataset (`IDRiD`) — `B. Disease Grading`  
-**Canonical Source:** IEEE DataPort, DOI: `10.21227/H25W98`  
-**Authors / Citation:** Porwal, P., Pachade, S., Kamble, R., Kokare, M., Deshmukh, G., Sahasrabuddhe, V., & Meriaudeau, F. (2018). *Indian Diabetic Retinopathy Image Dataset (IDRiD)*. IEEE DataPort.  
-**Licence:** Creative Commons Attribution 4.0 International (`CC BY 4.0`).  
-**Local Mirror Verified:** Zenodo record `17219542` (`10.5281/zenodo.17219542`, revision `4`, explicit `cc-by-4.0`, archive SHA-256 `8a9f4752b35d74cc35ff48b21ad44f295a6f800110ec218fc2d1c264803e4d8c`).  
-**Canonical IEEE Archive Comparison:** Pending manual download of `B. Disease Grading.zip` into `data/raw/ieee/` (`results/m1_canonical_check.json` not yet generated).
+- **Dataset:** Indian Diabetic Retinopathy Image Dataset (`IDRiD`) — `B. Disease Grading`
+- **Canonical Source:** IEEE DataPort, DOI: `10.21227/H25W98` (`B. Disease Grading.zip`, `212,405,123` bytes, SHA-256 `8a9f4752b35d74cc35ff48b21ad44f295a6f800110ec218fc2d1c264803e4d8c`)
+- **Authors / Citation:** Porwal, P., Pachade, S., Kamble, R., Kokare, M., Deshmukh, G., Sahasrabuddhe, V., & Meriaudeau, F. (2018). *Indian Diabetic Retinopathy Image Dataset (IDRiD)*. IEEE DataPort.
+- **Licence:** Creative Commons Attribution 4.0 International (`CC BY 4.0`).
+- **Verified Mirror & Canonical Check:** Zenodo record `17219542` (`10.5281/zenodo.17219542`, revision `4`, explicit `cc-by-4.0`) was verified byte-for-byte identical to the canonical IEEE DataPort archive via `scripts/check_ieee_canonical.py` (`results/m1_canonical_check.json`, `archive_sha256_identical: true`, `verification_status: verified_identical`).
 
 ---
 
@@ -25,7 +24,7 @@
 
 ## 2. Integrity Audit & Observed Duplicates
 
-Byte-level SHA-256 hashing (`results/m1_idrid_audit.json`), near-duplicate correlation (`results/m1_near_duplicate_audit.json`), and original-resolution inspection (`results/m1_exclusion_summary.json`, `configs/idrid_exclusion_manifest.json`) observed the following facts without modifying source files:
+Byte-level SHA-256 hashing (`results/m1_idrid_audit.json`), near-duplicate correlation (`results/m1_near_duplicate_audit.json`), and original-resolution inspection (`results/m1_exclusion_summary.json`, `configs/idrid_exclusion_manifest.json`) observed the following facts inside the canonical archive without modifying source files:
 
 1. **Cross-split filename reuse:** Both `a. Training Set` and `b. Testing Set` number files starting at `IDRiD_001.jpg`. Canonical identifiers in RetinaGate use SHA-256 of image bytes alongside `<split>/<Image name>`.
 2. **Cross-split exact byte-identical pair (`1` pair, conflicting DR grade):**
@@ -41,19 +40,19 @@ Byte-level SHA-256 hashing (`results/m1_idrid_audit.json`), near-duplicate corre
 
 ## 3. Original vs. Effective Split Counts (`configs/idrid_exclusion_manifest.json`)
 
-Under the registered deduplication policy (preserving the official `103` test set untouched, flagging `test/IDRiD_064` for a `N=102` sensitivity check, excluding `train/IDRiD_118`, excluding both copies of conflicting-DR pairs `021/391`, `028/327`, `013/397`, and retaining one canonical copy of matching-DR pairs `045`, `073`, `079`):
+Under the registered deduplication policy (`train/IDRiD_118` excluded; conflicting-DR pairs `021/391`, `028/327`, `013/397` excluded; one canonical copy retained for matching-DR pairs `045`, `073`, `079`; `test/IDRiD_064` excluded from primary test evaluation and retained in the secondary official 103-image sensitivity set):
 
 | Subset | N | G0 | G1 | G2 | G3 | G4 | Non-Referable (`0–1`) | Referable (`2–4`) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Original Train** | 413 | 134 | 20 | 136 | 74 | 49 | 154 | 259 |
 | **Effective Train** | **403** | **133** | **18** | **132** | **72** | **48** | **151** | **252** |
-| **Official Test** | 103 | 34 | 5 | 32 | 19 | 13 | 39 | 64 |
-| **Clean-Test Sensitivity (`excl. test/IDRiD_064`)** | **102** | **34** | **5** | **32** | **18** | **13** | **39** | **63** |
+| **Primary Test (`excl. test/IDRiD_064`)** | **102** | **34** | **5** | **32** | **18** | **13** | **39** | **63** |
+| **Secondary Sensitivity (Official Test)** | 103 | 34 | 5 | 32 | 19 | 13 | 39 | 64 |
 
 ---
 
 ## 4. Known Risks & External Data Status
 
-- **Class imbalance & small N:** Grade 1 has only `18` effective training images and `5` test images; test set metrics (`N = 103`) carry wide bootstrap confidence intervals.
+- **Class imbalance & small N:** Grade 1 has only `18` effective training images, `5` primary test images; test set metrics carry wide bootstrap confidence intervals.
 - **No quality labels:** Automated quality diagnostics in RetinaGate are deterministic signal-processing heuristics, not learned gradability models.
 - **mBRSET (`5,164` images, `1,291` patients):** Deferred (PhysioNet Credentialed Health Data License v1.5.0+). Not downloaded or used.
