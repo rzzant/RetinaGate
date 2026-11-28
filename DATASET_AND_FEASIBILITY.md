@@ -1,114 +1,82 @@
-# RetinaGate — Phase 0: Dataset & Environment Feasibility Report
+# RetinaGate — Dataset & Environment Feasibility Report
 
-**Date:** 2026-11-28  
-**Project Root:** `~/RetinaGate` (`/Users/zoroluffy/RetinaGate`)  
-**Status:** Phase 0 Complete (No datasets downloaded yet; no training started)
-
----
-
-## 1. Executive Summary
-
-RetinaGate is feasible as a research prototype on the local machine using **IDRiD** (CC BY 4.0) for diabetic retinopathy (DR) severity research and **non-learned signal-processing diagnostics** for retinal image quality checks, provided key hardware and scientific constraints are respected:
-
-1. **Disk space is tight (`5.2 GiB` available on `/System/Volumes/Data`).** We must keep dependencies lean in a single project `.venv` and download only the IDRiD Disease Grading archive (`~212.4 MB`), cleaning up temporary archives after extraction.
-2. **PyTorch is not yet installed** in any local Python environment; it will need to be installed into `~/RetinaGate/.venv` (with Apple Silicon MPS support).
-3. **IDRiD contains only adequate-quality images and no patient-level IDs.** It **cannot** be used to train a supervised gradability/ungradable-image classifier, and intra-split fellow-eye correlation cannot be ruled out.
-4. **mBRSET provides patient IDs and image-quality labels (`final_quality`, `final_artifacts`),** making it valuable for future gradability, subgroup, and cross-dataset validation—**however, it is PhysioNet Credentialed Health Data** and must **not** be downloaded or used without verified credentialed access and DUA compliance.
+**Last Updated:** 2026-11-28 (M1 Verification Complete — Pending GATE 1)  
+**Project Root:** `~/RetinaGate` (`/Users/zoroluffy/RetinaGate`)
 
 ---
 
-## 2. Local Development Environment & Hardware
+## 1. Local Environment & Hardware
 
-Inspected on `2026-11-28`:
+Verified in M0 (`results/m0_environment.json`, `uv.lock` pinned):
 
 | Component | Observed Value | Feasibility Notes |
 |---|---|---|
-| **OS** | macOS 26.3.1 (Build `25D771280a`, Darwin 25.3.0 `arm64`) | Supported |
-| **Hardware** | Apple M1, **8 GB** unified memory (`8,589,934,592` bytes) | Supports PyTorch MPS; keep training batch sizes small (16–32) and use lightweight backbones (e.g., EfficientNet-B0 / MobileNetV3) |
-| **Disk Space** | `228 GiB` total, `192 GiB` used, **`5.2 GiB` available (98% full)** | **Critical constraint.** Avoid multi-GB downloads; avoid duplicate Python environments; monitor free space closely |
-| **Python (Primary)** | Python 3.13.7 (`/Library/Frameworks/Python.framework/Versions/3.13/bin/python3`) | Has `onnxruntime 1.31.1`, `scikit-learn 1.8.0`, `numpy 2.4.1`, `pandas 3.0.0`, `Pillow 12.1.0`, `matplotlib 3.10.8`, `scipy 1.17.0` |
-| **Other Pythons** | Python 3.13.5 (Homebrew), Python 3.11.4, Python 3.13.7 (`/usr/local`), Anaconda | None currently have `torch` installed |
-| **PyTorch / Vision / ONNX** | `torch`, `torchvision`, `timm`, `onnx`, `cv2` **not installed** | Will install into isolated `~/RetinaGate/.venv` via `uv` (checking Python 3.11 vs 3.13 wheel compatibility for `torch` + `onnx` + `onnxruntime`) |
-| **Node.js & npm** | Node `v24.8.0`, npm `11.6.0` | Ready for React + Vite + ONNX Runtime Web frontend |
-| **Tooling** | `git 2.39.5`, `uv`, `brew` | Clean Git repository initialized at `~/RetinaGate` |
+| **OS & Arch** | macOS 26.3.1 (Darwin 25.3.0, `arm64`) | Supported |
+| **Hardware** | Apple M1, **8 GB** unified memory | `torch 2.15.0` MPS built & available; use batch size `8–16` at `512 px`, `num_workers 0–2`, `PYTORCH_ENABLE_MPS_FALLBACK=1` |
+| **Disk Space** | `3.82 GiB` free after IDRiD extraction and `.zip` removal | Threshold `1.50 GiB` enforced via `scripts/check_disk.py` |
+| **Python Env** | `~/RetinaGate/.venv` (Python `3.13.7` via `uv`) | `torch 2.15.0`, `torchvision 0.29.2`, `timm 1.0.31`, `onnx 1.23.2`, `onnxruntime 1.32.0`, `onnxscript 0.7.2`, `scikit-learn 1.9.1`, `opencv-python-headless 4.14.0`, `pandas 3.1.1`, `matplotlib 3.10.9`, `pytest 9.2.0`, `ruff 0.17.6` |
+| **Frontend Toolchain** | Node `v24.8.0`, npm `11.6.0` | Ready for M3/M9 Vite + React + ORT Web |
 
 ---
 
-## 3. Dataset Investigation
+## 2. IDRiD Acquisition & Verification (Milestone M1)
 
-### 3.1 IDRiD (Indian Diabetic Retinopathy Image Dataset)
+All provenance and verification outputs are recorded in `results/m1_idrid_verification.json` and `results/m1_idrid_audit.json`.
 
-| Attribute | Details |
-|---|---|
-| **Citation** | Porwal, P. et al. (2018), *Indian Diabetic Retinopathy Image Dataset (IDRiD)*, IEEE DataPort, DOI: `10.21227/H25W98` |
-| **Licence** | **Creative Commons Attribution 4.0 International (CC BY 4.0)** — permits sharing, adaptation, and research use with attribution |
-| **Access** | Open Access on IEEE DataPort (requires free IEEE account login); original CC BY 4.0 ZIP files are also mirrored on Zenodo. **Not restricted health data.** |
-| **Disease Grading Archive** | `B. Disease Grading.zip` (~212.4 MB) |
-| **Acquisition** | Kowa VX-10 alpha digital fundus camera, 50° FOV, macula-centered, mydriatic, `4288 × 2848` px JPGs, Nanded, Maharashtra, India |
-| **Total Images (Grading)** | **516 images** |
-| **Official Split** | **413 Training (~80%)** / **103 Testing (~20%)**, stratified by severity |
+### 2.1 Source Provenance & Licence
+- **Canonical Dataset:** Porwal, P., Pachade, S., Kamble, R., Kokare, M., Deshmukh, G., Sahasrabuddhe, V., & Meriaudeau, F. (2018), *Indian Diabetic Retinopathy Image Dataset (IDRiD)*, IEEE DataPort, DOI: `10.21227/H25W98`.
+- **Downloaded Mirror:** Zenodo record `17219542`
+  - **Record DOI:** `10.5281/zenodo.17219542` (Concept DOI: `10.5281/zenodo.17219541`, Revision: `4`, Created/Updated: `2025-09-29T15:22:38+00:00`, Version field: `None`)
+  - **Licence:** Explicit `cc-by-4.0` (CC BY 4.0) with Porwal et al. attribution and IEEE DataPort link.
+- **Archive Verified & Removed:** `B. Disease Grading.zip`
+  - **Size:** `212,405,123` bytes
+  - **MD5:** `b9239a4b956021a1cf0225522f11f58f` (matched Zenodo API metadata)
+  - **SHA-256:** `8a9f4752b35d74cc35ff48b21ad44f295a6f800110ec218fc2d1c264803e4d8c`
+  - Archive deleted after extraction and verification to conserve disk space.
 
-#### Available Labels (`Retinopathy grade` & `Risk of macular edema`)
+### 2.2 File Structure & Label Verification
+- **Directory Layout (`data/raw/idrid/B. Disease Grading/`):**
+  - `1. Original Images/a. Training Set/`: `413` `.jpg` files (`4288 × 2848` px)
+  - `1. Original Images/b. Testing Set/`: `103` `.jpg` files (`4288 × 2848` px)
+  - `2. Groundtruths/a. IDRiD_Disease Grading_Training Labels.csv` (`413` rows)
+  - `2. Groundtruths/b. IDRiD_Disease Grading_Testing Labels.csv` (`103` rows)
+- **CSV Columns:** `Image name`, `Retinopathy grade`, `Risk of macular edema` (raw header has trailing space, stripped on load; training CSV also contains empty trailing `Unnamed: 3..11` columns).
+- **Verified DR Grade Counts (`Retinopathy grade`, 0–4):**
 
-Published class distribution for DR Severity Grading (ICDR scale 0–4):
+| DR Grade | Description | Train (`N = 413`) | Test (`N = 103`) | Total (`N = 516`) |
+|---|---|---:|---:|---:|
+| `0` | No apparent DR | 134 | 34 | 168 |
+| `1` | Mild NPDR | 20 | 5 | 25 |
+| `2` | Moderate NPDR | 136 | 32 | 168 |
+| `3` | Severe NPDR | 74 | 19 | 93 |
+| `4` | Proliferative DR | 49 | 13 | 62 |
 
-| DR Grade | Description | Train (`N = 413`) | Test (`N = 103`) | Total (`N = 516`) | Share |
-|---|---|---|---|---|---|
-| **0** | No apparent DR | 134 | 34 | 168 | 32.6% |
-| **1** | Mild NPDR | 20 | 5 | 25 | 4.8% |
-| **2** | Moderate NPDR | 136 | 32 | 168 | 32.6% |
-| **3** | Severe NPDR | 74 | 19 | 93 | 18.0% |
-| **4** | Proliferative DR | 49 | 13 | 62 | 12.0% |
+- **Verified DME Counts (`Risk of macular edema`, 0–2):**
+  - Train: `{0: 177, 1: 41, 2: 195}`
+  - Test: `{0: 45, 1: 10, 2: 48}`
+- **EXIF Metadata:** Every raw image contains `9` EXIF tags (must be stripped before bundling any sample images in `web/`).
 
-Additional label column in the grading CSVs:
-- `Risk of macular edema` (`0` = No DME, `1` = Mild/moderate risk, `2` = Severe DME).
+### 2.3 Critical Data-Integrity Findings (GATE 1 Notice)
 
-#### Patient-Level Grouping Identifiers
-- **Not available.** The official Disease Grading CSVs identify rows by `Image no` (de-identified image identifier, e.g., `IDRiD_001`–`IDRiD_516`) without a `Patient ID` or eye laterality (`OD`/`OS`) field.
-- **Leakage & Evaluation Impact:**
-  - The official 413 / 103 train/test split **must be strictly preserved** and never merged.
-  - Because patient IDs are absent, cross-validation splits inside the 413 training images **cannot verify or enforce patient-level separation** (left and right eyes from the same patient may exist across folds).
-  - This limitation must be reported explicitly in `MODEL_CARD.md`, `EXPERIMENT_REPORT.md`, and the UI evaluation dashboard.
-  - Furthermore, **Grade 1 has only 20 training images and 5 test images**, meaning per-class metrics on Grade 1 will have wide confidence intervals. We will evaluate both 5-class DR grading and clinically relevant grouped formulations (e.g., Referable DR ≥ 2 vs. Non-referable ≤ 1) honestly with bootstrap confidence intervals.
-
-#### Image-Quality Labels in IDRiD
-- **None for ungradable images.** Porwal et al. (2018) explicitly filtered clinical examinations to curate **516 adequate-quality images**.
-- **Scientific Rule:** IDRiD **cannot** be used to train or claim a learned gradability classifier.
-- **Phase 1–4 Plan:** Implement transparent, deterministic **image-processing quality diagnostics** (sharpness/blur via Laplacian variance, luminance/under-overexposure ratios, and circular fundus FOV framing/clipping checks), explicitly labelled as **heuristic technical quality checks**, not clinical gradability predictions.
-
----
-
-### 3.2 mBRSET (Mobile Brazilian Retinal Dataset v1.0)
-
-| Attribute | Details |
-|---|---|
-| **Source** | PhysioNet (`mBRSET`, Mobile Brazilian Retinal Dataset) |
-| **Licence & Tier** | **PhysioNet Restricted / Credentialed Health Data License (DUA v1.5.0+)** |
-| **Access Requirements** | 1. Credentialed PhysioNet account (identity verification)<br>2. Approved human-subjects protection training (e.g., CITI *Data or Specimens Only Research*)<br>3. Signed Data Use Agreement |
-| **Restrictions** | - Strictly no re-identification attempts<br>- Strictly no redistribution or sharing of raw data<br>- Physical/electronic security required<br>- Open-access release of analysis code if results are disseminated<br>- Derived model weights must not be published publicly without verifying DUA compliance and explicit owner approval |
-| **Scale & Camera** | **5,164** fundus images from **1,291 patients**, captured via portable handheld camera (Phelcom Eyer) in Itabuna, Bahia, Brazil |
-| **Available Columns** | `file`, `patient` (unique patient ID), `laterality`, `age`, `sex`, `final_icdr` (DR 0–4), `final_edema`, `final_quality` (`yes`/`no`), `final_artifacts` (`yes`/`no`), plus clinical/demographic metadata |
-
-#### Feasibility Verdict for mBRSET
-- **Do NOT download automatically.** We do not have verified PhysioNet credentialed access in this environment, and disk space (`5.2 GiB`) is currently insufficient for multi-GB raw downloads alongside PyTorch + frontend dependencies.
-- **Role in RetinaGate:** Keep dataset loaders and evaluation scripts modular so that if the user obtains PhysioNet credentialed access later (and frees disk space), mBRSET can be evaluated locally for:
-  - True patient-grouped validation (`patient` column)
-  - Supervised image-quality / artifact assessment (`final_quality`, `final_artifacts`)
-  - Cross-dataset generalization (tabletop Kowa VX-10 in India vs. handheld Phelcom Eyer in Brazil)
-  - Demographic subgroup fairness evaluation (`age`, `sex`)
-- **Public Demo Compliance:** Even if mBRSET is later used in local experiments, no mBRSET images or unauthorized derived weights will be included in the public Cloudflare Pages deployment.
+1. **No Patient-Level Identifiers & No Quality Labels (Expected):**
+   - `patient_id_column_present: false` — fellow-eye correlation within splits cannot be excluded.
+   - `quality_label_column_present: false` — IDRiD contains only expert-curated adequate-quality images and cannot train a supervised gradability classifier.
+2. **Filename Numbering Reuse Across Splits:**
+   - Both `a. Training Set/` and `b. Testing Set/` start numbering at `IDRiD_001.jpg` (`IDRiD_001..IDRiD_103` exist in both folders for distinct images). Canonical sample IDs in RetinaGate must include the split prefix (`train/IDRiD_xxx` and `test/IDRiD_xxx`).
+3. **Six Byte-Identical Duplicate Image Pairs Found (`results/m1_idrid_audit.json`):**
+   - Out of `516` files, there are `510` unique SHA-256 hashes and `6` exact byte-identical pairs:
+     - **Cross-split overlap (1 pair, conflicting labels):**
+       - `train/IDRiD_118.jpg` (`DR=0, DME=0`) == `test/IDRiD_064.jpg` (`DR=3, DME=0`), SHA-256 `505330878f4d4186a71b8001570100b82b6b05cb431e81e2c259d8c584314708`.
+     - **Within-train duplicates (5 pairs, 3 with conflicting labels):**
+       - `train/IDRiD_021.jpg` (`DR=1, DME=0`) == `train/IDRiD_391.jpg` (`DR=2, DME=0`)
+       - `train/IDRiD_028.jpg` (`DR=4, DME=2`) == `train/IDRiD_327.jpg` (`DR=3, DME=2`)
+       - `train/IDRiD_045.jpg` (`DR=2, DME=0`) == `train/IDRiD_333.jpg` (`DR=2, DME=1`)
+       - `train/IDRiD_073.jpg` (`DR=2, DME=1`) == `train/IDRiD_375.jpg` (`DR=2, DME=1`)
+       - `train/IDRiD_079.jpg` (`DR=1, DME=0`) == `train/IDRiD_279.jpg` (`DR=1, DME=0`)
+   - **Recommended Protocol Action (pending GATE 1 decision):** Either compare against a manual IEEE DataPort download (`10.21227/H25W98`), or—if this is an upstream artifact in the original 2018 release—keep the test set intact (`103` images), **exclude `train/IDRiD_118` from training/CV** so `test/IDRiD_064` never leaks, and **group/deduplicate the 5 within-train pairs** when constructing CV folds in M2.
 
 ---
 
-## 4. Phase 0 Checklist & Next Steps Before Phase 1
+## 3. mBRSET Status (Deferred)
 
-- [x] Inspect local OS, Python, Node.js, npm, PyTorch, and hardware (`Apple M1`, `8 GB RAM`, `5.2 GiB free disk`).
-- [x] Create independent project directory `~/RetinaGate` and initialize clean Git repository.
-- [x] Investigate IDRiD access, CC BY 4.0 licence, label schema, class distribution, absence of patient IDs, and absence of ungradable-image labels.
-- [x] Investigate mBRSET credentialed access requirements, DUA restrictions, and available labels.
-- [x] Document findings in `~/RetinaGate/DATASET_AND_FEASIBILITY.md`.
-
-### Gate Before Beginning Phase 1 (ML Research Pipeline)
-1. **Confirm disk space:** `5.2 GiB` is tight for PyTorch (`~1–1.5 GiB` in `.venv`) + IDRiD (`~212 MB` zip + extracted JPGs) + Vite `node_modules` (`~200–300 MB`). Recommend ensuring at least `3–5 GiB` remains free if possible, or proceeding carefully with lean installs and immediate archive cleanup.
-2. **Confirm IDRiD download source:** Because IDRiD is CC BY 4.0 Open Access (not restricted health data), confirm whether you want us to download `B. Disease Grading.zip` from the CC BY 4.0 Zenodo mirror (or if you will place your IEEE DataPort download inside `~/RetinaGate/data/raw/idrid/`).
-3. **Confirm mBRSET status:** Confirm whether you hold PhysioNet credentialed access for mBRSET or if Phase 1–3 should proceed strictly on IDRiD + heuristic quality diagnostics.
+mBRSET (`5,164` images, `1,291` patients, PhysioNet Credentialed Health Data License v1.5.0+) remains **deferred** and is **not downloaded**. `DatasetAdapter` in `src/retinagate/data/` will support future external evaluation if authorized local access is provided.

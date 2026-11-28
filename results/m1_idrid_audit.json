@@ -1,0 +1,137 @@
+{
+  "total_images_audited": 516,
+  "unique_sha256_count": 510,
+  "duplicate_group_count": 6,
+  "cross_split_duplicate_count": 1,
+  "within_train_duplicate_count": 5,
+  "duplicate_groups": [
+    {
+      "sha256": "314e41f14e9d2966eff50a085d02c7acf2a1439702358b5849f3db4657f8381b",
+      "items": [
+        {
+          "canonical_id": "train/IDRiD_079",
+          "split": "train",
+          "filename": "IDRiD_079.jpg",
+          "dr_grade": 1,
+          "dme_risk": 0,
+          "bytes": 431886
+        },
+        {
+          "canonical_id": "train/IDRiD_279",
+          "split": "train",
+          "filename": "IDRiD_279.jpg",
+          "dr_grade": 1,
+          "dme_risk": 0,
+          "bytes": 431886
+        }
+      ]
+    },
+    {
+      "sha256": "350754e96bf6b9540264c1b53088dc1f5826edb2a9d3d3221acf9ef5afd76a13",
+      "items": [
+        {
+          "canonical_id": "train/IDRiD_028",
+          "split": "train",
+          "filename": "IDRiD_028.jpg",
+          "dr_grade": 4,
+          "dme_risk": 2,
+          "bytes": 398771
+        },
+        {
+          "canonical_id": "train/IDRiD_327",
+          "split": "train",
+          "filename": "IDRiD_327.jpg",
+          "dr_grade": 3,
+          "dme_risk": 2,
+          "bytes": 398771
+        }
+      ]
+    },
+    {
+      "sha256": "505330878f4d4186a71b8001570100b82b6b05cb431e81e2c259d8c584314708",
+      "items": [
+        {
+          "canonical_id": "train/IDRiD_118",
+          "split": "train",
+          "filename": "IDRiD_118.jpg",
+          "dr_grade": 0,
+          "dme_risk": 0,
+          "bytes": 406805
+        },
+        {
+          "canonical_id": "test/IDRiD_064",
+          "split": "test",
+          "filename": "IDRiD_064.jpg",
+          "dr_grade": 3,
+          "dme_risk": 0,
+          "bytes": 406805
+        }
+      ]
+    },
+    {
+      "sha256": "7c8af82fac4906b51dbe2d827e050b8b29a18cac21f569d2ac16af1cd65c9baf",
+      "items": [
+        {
+          "canonical_id": "train/IDRiD_021",
+          "split": "train",
+          "filename": "IDRiD_021.jpg",
+          "dr_grade": 1,
+          "dme_risk": 0,
+          "bytes": 385284
+        },
+        {
+          "canonical_id": "train/IDRiD_391",
+          "split": "train",
+          "filename": "IDRiD_391.jpg",
+          "dr_grade": 2,
+          "dme_risk": 0,
+          "bytes": 385284
+        }
+      ]
+    },
+    {
+      "sha256": "a05e538dcf8554a99cdbc72a2ae4dedc196d87c73d9278869e644b4163af8f4d",
+      "items": [
+        {
+          "canonical_id": "train/IDRiD_073",
+          "split": "train",
+          "filename": "IDRiD_073.jpg",
+          "dr_grade": 2,
+          "dme_risk": 1,
+          "bytes": 391322
+        },
+        {
+          "canonical_id": "train/IDRiD_375",
+          "split": "train",
+          "filename": "IDRiD_375.jpg",
+          "dr_grade": 2,
+          "dme_risk": 1,
+          "bytes": 391322
+        }
+      ]
+    },
+    {
+      "sha256": "fe4f412a179adf78bd9a367d1702878d45302db3f7706c4bf7efc834a312e91c",
+      "items": [
+        {
+          "canonical_id": "train/IDRiD_045",
+          "split": "train",
+          "filename": "IDRiD_045.jpg",
+          "dr_grade": 2,
+          "dme_risk": 0,
+          "bytes": 400123
+        },
+        {
+          "canonical_id": "train/IDRiD_333",
+          "split": "train",
+          "filename": "IDRiD_333.jpg",
+          "dr_grade": 2,
+          "dme_risk": 1,
+          "bytes": 400123
+        }
+      ]
+    }
+  ],
+  "exif_tag_count_min": 9,
+  "exif_tag_count_max": 9
+}

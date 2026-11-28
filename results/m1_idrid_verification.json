@@ -1,0 +1,78 @@
+{
+  "source": {
+    "provider": "Zenodo",
+    "record_id": "17219542",
+    "doi": "10.5281/zenodo.17219542",
+    "concept_doi": "10.5281/zenodo.17219541",
+    "revision": 4,
+    "license": "cc-by-4.0",
+    "canonical_doi": "10.21227/H25W98",
+    "archive_name": "B. Disease Grading.zip",
+    "archive_size_bytes": 212405123,
+    "archive_md5": "b9239a4b956021a1cf0225522f11f58f",
+    "archive_sha256": "8a9f4752b35d74cc35ff48b21ad44f295a6f800110ec218fc2d1c264803e4d8c"
+  },
+  "structure": {
+    "csv_files": [
+      "B. Disease Grading/2. Groundtruths/a. IDRiD_Disease Grading_Training Labels.csv",
+      "B. Disease Grading/2. Groundtruths/b. IDRiD_Disease Grading_Testing Labels.csv"
+    ],
+    "train_columns": [
+      "Image name",
+      "Retinopathy grade",
+      "Risk of macular edema"
+    ],
+    "test_columns": [
+      "Image name",
+      "Retinopathy grade",
+      "Risk of macular edema"
+    ],
+    "total_images": 516,
+    "train_images": 413,
+    "test_images": 103,
+    "image_dimensions": [
+      [
+        4288,
+        2848
+      ]
+    ],
+    "filename_numbering_note": "Both train and test folders reuse IDRiD_001..IDRiD_103 prefixes; canonical sample IDs must include the split prefix (train/ or test/)."
+  },
+  "labels": {
+    "train_dr_counts": {
+      "0": 134,
+      "1": 20,
+      "2": 136,
+      "3": 74,
+      "4": 49
+    },
+    "test_dr_counts": {
+      "0": 34,
+      "1": 5,
+      "2": 32,
+      "3": 19,
+      "4": 13
+    },
+    "train_dme_counts": {
+      "0": 177,
+      "1": 41,
+      "2": 195
+    },
+    "test_dme_counts": {
+      "0": 45,
+      "1": 10,
+      "2": 48
+    },
+    "missing_train_images": [],
+    "missing_test_images": [],
+    "byte_identical_train_test_overlap": [
+      "505330878f4d4186a71b8001570100b82b6b05cb431e81e2c259d8c584314708"
+    ],
+    "patient_id_column_present": false,
+    "quality_label_column_present": false
+  },
+  "mismatches": [
+    "Identical image bytes across train/test: ['505330878f4d4186a71b8001570100b82b6b05cb431e81e2c259d8c584314708']"
+  ],
+  "verified": false
+}
