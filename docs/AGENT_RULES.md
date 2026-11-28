@@ -1,0 +1,12 @@
+# RetinaGate — Operating Rules (`AGENT_RULES.md`)
+
+Re-read this file at the start of every milestone.
+
+1. **Truthfulness above all.** Every number shown anywhere (UI, README, model card, docs, post drafts) must come from a generated results artifact in `results/` with a recorded git SHA, config hash, data manifest hash, and seed. Never write a metric from memory, estimation, or expectation. If an experiment cannot be run, say so plainly and mark the section "not run".
+2. **Report negative results.** If a hypothesis fails, report it as failed. Do not tune the protocol after seeing test results to make results look better.
+3. **Stop at gates.** At each GATE (`GATE 1`, `GATE 2`, `GATE 3`, `GATE 4`), stop, summarise evidence in a short report, and wait for explicit user approval. Do not proceed independently past a gate.
+4. **Resource safety (8 GB RAM, Apple M1, ~5 GB free disk).** Before any download, extraction, cache build, or training run, run `scripts/check_disk.py`. Abort and ask the user if free space would fall below `1.5 GiB`. Prefer small batches (`8–16` at `512 px`), `num_workers` `0–2`, gradient accumulation, and EfficientNet-B0. Set `PYTORCH_ENABLE_MPS_FALLBACK=1`; fall back to CPU if MPS is unstable. Benchmark one epoch first and report real timings; if the plan does not fit, reduce scope transparently (e.g., `384 px`, fewer folds) and record the change.
+5. **No destructive or privileged actions.** No `sudo`, no global installs, no `rm -rf` outside `~/RetinaGate/data|cache|artifacts`, no force-pushes. Use an isolated `uv` environment at `~/RetinaGate/.venv` (Python 3.13; if a required package lacks a wheel, use 3.11.4 and record why). Pin everything in `uv.lock`.
+6. **No accounts, credentials, or payments.** Do not create accounts, enter credentials, add payment methods, or deploy. Prepare deployment files and a `DEPLOY.md` only.
+7. **No clinical claims.** Forbidden in all text: `"diagnose/diagnosis"` (except in explicit negations such as `"does not diagnose"`), `"detects disease"`, `"clinical-grade"`, `"clinically validated"`, `"screening-ready"`, treatment advice, or accuracy claims without confidence intervals. Use `"research estimate"`. A CI check (`scripts/check_language.py`) must fail the build on forbidden phrases.
+8. **Data legality.** Never commit, copy, host, or link restricted data. Only IDRiD (CC BY 4.0) images may appear in the repo or website, with attribution.

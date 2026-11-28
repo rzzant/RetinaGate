@@ -1,0 +1,31 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Node / Frontend
+node_modules/
+web/node_modules/
+web/dist/
+dist/
+.vite/
+
+# Datasets and caches (never commit raw medical datasets or caches)
+data/
+cache/
+*.zip
+*.tar.gz
+
+# Model checkpoints (manage shipped ONNX artifacts explicitly)
+artifacts/checkpoints/
+*.pt
+*.pth
+*.ckpt
+
+# OS & Environment
+.DS_Store
+.env
+.env.*
