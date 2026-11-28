@@ -1,0 +1,146 @@
+{
+  "original_counts": {
+    "train_n": 413,
+    "train_dr_counts": {
+      "0": 134,
+      "1": 20,
+      "2": 136,
+      "3": 74,
+      "4": 49
+    },
+    "train_referable_counts": {
+      "non_referable_0_1": 154,
+      "referable_2_4": 259
+    },
+    "test_n": 103,
+    "test_dr_counts": {
+      "0": 34,
+      "1": 5,
+      "2": 32,
+      "3": 19,
+      "4": 13
+    },
+    "test_referable_counts": {
+      "non_referable_0_1": 39,
+      "referable_2_4": 64
+    },
+    "within_test_exact_duplicate_count": 0
+  },
+  "effective_counts": {
+    "train_n": 403,
+    "excluded_train_n": 10,
+    "train_dr_counts": {
+      "0": 133,
+      "1": 18,
+      "2": 132,
+      "3": 72,
+      "4": 48
+    },
+    "train_referable_counts": {
+      "non_referable_0_1": 151,
+      "referable_2_4": 252
+    },
+    "official_test_n": 103,
+    "sensitivity_clean_test_n": 102,
+    "sensitivity_clean_test_dr_counts": {
+      "0": 34,
+      "1": 5,
+      "2": 32,
+      "3": 18,
+      "4": 13
+    },
+    "sensitivity_clean_test_referable_counts": {
+      "non_referable_0_1": 39,
+      "referable_2_4": 63
+    }
+  },
+  "full_res_inspections": {
+    "train_IDRiD_013_vs_train_IDRiD_397": {
+      "shape_a": [
+        2848,
+        4288,
+        3
+      ],
+      "shape_b": [
+        2848,
+        4288,
+        3
+      ],
+      "bytes_a": 380018,
+      "bytes_b": 386929,
+      "sha256_a": "95818a3fa9f551aecb78c7d50a719385a7e7eda5fb94463a132f313967288b7a",
+      "sha256_b": "42a3f51896ab001e19f7e515719ed7e57d65d14fa9ab495e5b167d7f04b211e9",
+      "pixel_mae_uint8": 38.9274,
+      "pixel_rmse_uint8": 47.1192,
+      "pixel_max_abs_diff": 122,
+      "central_fov_green_ncc": 0.96305,
+      "central_fov_vessel_hp_ncc": 0.71384,
+      "exif_a": {
+        "34853": "39214",
+        "296": "2",
+        "34665": "2218",
+        "274": "1",
+        "306": "2015:12:02 12:16:27",
+        "531": "2",
+        "282": "300.0",
+        "283": "300.0",
+        "59932": "<bytes:2060>"
+      },
+      "exif_b": {
+        "34853": "39134",
+        "296": "2",
+        "34665": "2218",
+        "274": "1",
+        "306": "2015:12:02 12:16:23",
+        "531": "2",
+        "282": "300.0",
+        "283": "300.0",
+        "59932": "<bytes:2060>"
+      }
+    },
+    "train_IDRiD_118_vs_test_IDRiD_064": {
+      "shape_a": [
+        2848,
+        4288,
+        3
+      ],
+      "shape_b": [
+        2848,
+        4288,
+        3
+      ],
+      "bytes_a": 406805,
+      "bytes_b": 406805,
+      "sha256_a": "505330878f4d4186a71b8001570100b82b6b05cb431e81e2c259d8c584314708",
+      "sha256_b": "505330878f4d4186a71b8001570100b82b6b05cb431e81e2c259d8c584314708",
+      "pixel_mae_uint8": 0.0,
+      "pixel_rmse_uint8": 0.0,
+      "pixel_max_abs_diff": 0,
+      "central_fov_green_ncc": 1.0,
+      "central_fov_vessel_hp_ncc": 1.0,
+      "exif_a": {
+        "34853": "39162",
+        "296": "2",
+        "34665": "2218",
+        "274": "1",
+        "306": "2016:12:29 21:03:39",
+        "531": "2",
+        "282": "300.0",
+        "283": "300.0",
+        "59932": "<bytes:2060>"
+      },
+      "exif_b": {
+        "34853": "39162",
+        "296": "2",
+        "34665": "2218",
+        "274": "1",
+        "306": "2016:12:29 21:03:39",
+        "531": "2",
+        "282": "300.0",
+        "283": "300.0",
+        "59932": "<bytes:2060>"
+      }
+    }
+  },
+  "manifest_sha256": "8d6a595e66d03e88057d748de3932d2d3090c0e7ec468758d7e8547d0dfaa163"
+}

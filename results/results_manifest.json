@@ -84,6 +84,46 @@
         }
       ],
       "notes": "Near-duplicate audit (vessel high-pass r, thumbnail r, dHash) over 516 IDRiD images."
+    },
+    {
+      "run_id": "m1_duplicate_inspection",
+      "timestamp_utc": "2026-11-28T11:17:22.199238+00:00",
+      "git_sha": "d0899fa4a6e86142eb1493708b1b26b40ef1de29",
+      "config_hash": "8d6a595e66d03e88057d748de3932d2d3090c0e7ec468758d7e8547d0dfaa163",
+      "data_manifest_hash": "499339e7ef0ac0746e3c54ffe2539e9d057fc6a069cda280f88369a99157b554",
+      "seeds": [],
+      "package_versions": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "timm": "1.0.31",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "onnxscript": "0.7.2",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "opencv-python-headless": "4.14.0.94",
+        "pillow": "12.3.0"
+      },
+      "artifacts": [
+        {
+          "path": "configs/idrid_exclusion_manifest.json",
+          "sha256": "8d6a595e66d03e88057d748de3932d2d3090c0e7ec468758d7e8547d0dfaa163"
+        },
+        {
+          "path": "results/m1_exclusion_summary.json",
+          "sha256": "499339e7ef0ac0746e3c54ffe2539e9d057fc6a069cda280f88369a99157b554"
+        },
+        {
+          "path": "results/figures/m1_idrid_013_vs_397.png",
+          "sha256": "506d6d7b0c66a364631dcad1ed2cec40675f917a4ffa8ed20e22469895358411"
+        },
+        {
+          "path": "results/figures/m1_idrid_118_vs_064.png",
+          "sha256": "0861a6a61ac1f7e8088579a62b4a51a76c259c6c0c5972461e41eaf03c792505"
+        }
+      ],
+      "notes": "Original-resolution duplicate inspection and machine-readable exclusion manifest."
     }
   ]
 }

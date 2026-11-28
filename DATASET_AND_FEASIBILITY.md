@@ -1,6 +1,6 @@
 # RetinaGate — Dataset & Environment Feasibility Report
 
-**Last Updated:** 2026-11-28 (M1 Verification Complete — Pending GATE 1)  
+**Last Updated:** 2026-11-28 (M1 Duplicate Audit Complete — Awaiting Canonical IEEE Check Before M2)  
 **Project Root:** `~/RetinaGate` (`/Users/zoroluffy/RetinaGate`)
 
 ---
@@ -21,59 +21,49 @@ Verified in M0 (`results/m0_environment.json`, `uv.lock` pinned):
 
 ## 2. IDRiD Acquisition & Verification (Milestone M1)
 
-All provenance and verification outputs are recorded in `results/m1_idrid_verification.json` and `results/m1_idrid_audit.json`.
+All provenance and verification outputs are recorded in `results/m1_idrid_verification.json`, `results/m1_idrid_audit.json`, `results/m1_near_duplicate_audit.json`, `results/m1_exclusion_summary.json`, and `configs/idrid_exclusion_manifest.json`.
 
 ### 2.1 Source Provenance & Licence
 - **Canonical Dataset:** Porwal, P., Pachade, S., Kamble, R., Kokare, M., Deshmukh, G., Sahasrabuddhe, V., & Meriaudeau, F. (2018), *Indian Diabetic Retinopathy Image Dataset (IDRiD)*, IEEE DataPort, DOI: `10.21227/H25W98`.
 - **Downloaded Mirror:** Zenodo record `17219542`
   - **Record DOI:** `10.5281/zenodo.17219542` (Concept DOI: `10.5281/zenodo.17219541`, Revision: `4`, Created/Updated: `2025-09-29T15:22:38+00:00`, Version field: `None`)
   - **Licence:** Explicit `cc-by-4.0` (CC BY 4.0) with Porwal et al. attribution and IEEE DataPort link.
-- **Archive Verified & Removed:** `B. Disease Grading.zip`
+- **Zenodo Archive Verified & Removed:** `B. Disease Grading.zip`
   - **Size:** `212,405,123` bytes
   - **MD5:** `b9239a4b956021a1cf0225522f11f58f` (matched Zenodo API metadata)
   - **SHA-256:** `8a9f4752b35d74cc35ff48b21ad44f295a6f800110ec218fc2d1c264803e4d8c`
-  - Archive deleted after extraction and verification to conserve disk space.
+  - Deleted after extraction and verification to conserve disk space.
+- **Canonical IEEE DataPort Check (`data/raw/ieee/`):** **Pending** manual placement of `B. Disease Grading.zip` from `10.21227/H25W98` into `data/raw/ieee/` and execution of `scripts/check_ieee_canonical.py`.
 
-### 2.2 File Structure & Label Verification
+### 2.2 File Structure & Original Label Verification
 - **Directory Layout (`data/raw/idrid/B. Disease Grading/`):**
   - `1. Original Images/a. Training Set/`: `413` `.jpg` files (`4288 × 2848` px)
   - `1. Original Images/b. Testing Set/`: `103` `.jpg` files (`4288 × 2848` px)
   - `2. Groundtruths/a. IDRiD_Disease Grading_Training Labels.csv` (`413` rows)
   - `2. Groundtruths/b. IDRiD_Disease Grading_Testing Labels.csv` (`103` rows)
-- **CSV Columns:** `Image name`, `Retinopathy grade`, `Risk of macular edema` (raw header has trailing space, stripped on load; training CSV also contains empty trailing `Unnamed: 3..11` columns).
-- **Verified DR Grade Counts (`Retinopathy grade`, 0–4):**
+- **Original DR Grade Counts (`Retinopathy grade`, 0–4):**
+  - Train (`N = 413`): `{0: 134, 1: 20, 2: 136, 3: 74, 4: 49}` (Non-referable `154`, Referable `259`)
+  - Test (`N = 103`): `{0: 34, 1: 5, 2: 32, 3: 19, 4: 13}` (Non-referable `39`, Referable `64`)
+- **Original DME Counts (`Risk of macular edema`, 0–2):**
+  - Train: `{0: 177, 1: 41, 2: 195}` | Test: `{0: 45, 1: 10, 2: 48}`
+- **EXIF Metadata:** Every raw image contains `9` EXIF tags (must be stripped before bundling sample images in `web/`).
 
-| DR Grade | Description | Train (`N = 413`) | Test (`N = 103`) | Total (`N = 516`) |
-|---|---|---:|---:|---:|
-| `0` | No apparent DR | 134 | 34 | 168 |
-| `1` | Mild NPDR | 20 | 5 | 25 |
-| `2` | Moderate NPDR | 136 | 32 | 168 |
-| `3` | Severe NPDR | 74 | 19 | 93 |
-| `4` | Proliferative DR | 49 | 13 | 62 |
+### 2.3 Factual Duplicate & Near-Duplicate Findings
 
-- **Verified DME Counts (`Risk of macular edema`, 0–2):**
-  - Train: `{0: 177, 1: 41, 2: 195}`
-  - Test: `{0: 45, 1: 10, 2: 48}`
-- **EXIF Metadata:** Every raw image contains `9` EXIF tags (must be stripped before bundling any sample images in `web/`).
+1. **Missing Metadata:** `patient_id_column_present: false`, `quality_label_column_present: false`.
+2. **Filename Numbering Reuse:** Both training and testing folders use `IDRiD_001..IDRiD_103` for distinct files. RetinaGate indexes images by byte SHA-256 and `<split>/<Image name>`.
+3. **Exact Byte-Identical Pairs (`6` pairs across `516` files, `510` unique SHA-256 hashes; `0` within-test duplicates):**
+   - Cross-split (`1` pair, conflicting DR grades): `train/IDRiD_118` (`DR=0, DME=0`) == `test/IDRiD_064` (`DR=3, DME=0`), SHA-256 `505330878f4d4186a71b8001570100b82b6b05cb431e81e2c259d8c584314708`.
+   - Within-train conflicting DR (`2` pairs): `train/IDRiD_021` (`DR=1`) == `train/IDRiD_391` (`DR=2`); `train/IDRiD_028` (`DR=4`) == `train/IDRiD_327` (`DR=3`).
+   - Within-train matching DR (`3` pairs): `train/IDRiD_045` (`DR=2, DME=0`) == `train/IDRiD_333` (`DR=2, DME=1`); `train/IDRiD_073` (`DR=2, DME=1`) == `train/IDRiD_375` (`DR=2, DME=1`); `train/IDRiD_079` (`DR=1, DME=0`) == `train/IDRiD_279` (`DR=1, DME=0`).
+4. **Original-Resolution Near-Duplicate Pair (`1` within-train pair, `0` cross-split pairs):**
+   - `train/IDRiD_013` (`DR=3, DME=0`, EXIF DateTime `2015:12:02 12:16:27`) and `train/IDRiD_397` (`DR=2, DME=0`, EXIF DateTime `2015:12:02 12:16:23`) show matching retinal landmarks and vessel structure (`central_fov_green_ncc = 0.96305`, `central_fov_vessel_hp_ncc = 0.71384`, `pixel_mae_uint8 = 38.9274`; visual comparison in `results/figures/m1_idrid_013_vs_397.png`).
 
-### 2.3 Critical Data-Integrity Findings (GATE 1 Notice)
+### 2.4 Effective Counts (`configs/idrid_exclusion_manifest.json`)
 
-1. **No Patient-Level Identifiers & No Quality Labels (Expected):**
-   - `patient_id_column_present: false` — fellow-eye correlation within splits cannot be excluded.
-   - `quality_label_column_present: false` — IDRiD contains only expert-curated adequate-quality images and cannot train a supervised gradability classifier.
-2. **Filename Numbering Reuse Across Splits:**
-   - Both `a. Training Set/` and `b. Testing Set/` start numbering at `IDRiD_001.jpg` (`IDRiD_001..IDRiD_103` exist in both folders for distinct images). Canonical sample IDs in RetinaGate must include the split prefix (`train/IDRiD_xxx` and `test/IDRiD_xxx`).
-3. **Six Byte-Identical Duplicate Image Pairs Found (`results/m1_idrid_audit.json`):**
-   - Out of `516` files, there are `510` unique SHA-256 hashes and `6` exact byte-identical pairs:
-     - **Cross-split overlap (1 pair, conflicting labels):**
-       - `train/IDRiD_118.jpg` (`DR=0, DME=0`) == `test/IDRiD_064.jpg` (`DR=3, DME=0`), SHA-256 `505330878f4d4186a71b8001570100b82b6b05cb431e81e2c259d8c584314708`.
-     - **Within-train duplicates (5 pairs, 3 with conflicting labels):**
-       - `train/IDRiD_021.jpg` (`DR=1, DME=0`) == `train/IDRiD_391.jpg` (`DR=2, DME=0`)
-       - `train/IDRiD_028.jpg` (`DR=4, DME=2`) == `train/IDRiD_327.jpg` (`DR=3, DME=2`)
-       - `train/IDRiD_045.jpg` (`DR=2, DME=0`) == `train/IDRiD_333.jpg` (`DR=2, DME=1`)
-       - `train/IDRiD_073.jpg` (`DR=2, DME=1`) == `train/IDRiD_375.jpg` (`DR=2, DME=1`)
-       - `train/IDRiD_079.jpg` (`DR=1, DME=0`) == `train/IDRiD_279.jpg` (`DR=1, DME=0`)
-   - **Recommended Protocol Action (pending GATE 1 decision):** Either compare against a manual IEEE DataPort download (`10.21227/H25W98`), or—if this is an upstream artifact in the original 2018 release—keep the test set intact (`103` images), **exclude `train/IDRiD_118` from training/CV** so `test/IDRiD_064` never leaks, and **group/deduplicate the 5 within-train pairs** when constructing CV folds in M2.
+- **Effective Training Set (`N = 403`, `10` excluded):** `{0: 133, 1: 18, 2: 132, 3: 72, 4: 48}` (Non-referable `151`, Referable `252`).
+- **Official Test Set (`N = 103`, untouched):** `{0: 34, 1: 5, 2: 32, 3: 19, 4: 13}` (Non-referable `39`, Referable `64`).
+- **Pre-registered Clean-Test Sensitivity Set (`N = 102`, excluding `test/IDRiD_064`):** `{0: 34, 1: 5, 2: 32, 3: 18, 4: 13}` (Non-referable `39`, Referable `63`).
 
 ---
 

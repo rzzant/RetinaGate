@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import sys
@@ -34,6 +35,14 @@ def zip_member_sha256s(zip_path: Path) -> dict[str, str]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Verify IEEE DataPort IDRiD archive vs Zenodo.")
+    parser.add_argument(
+        "--delete-after-review",
+        action="store_true",
+        help="Delete the IEEE archive after verification artifacts are written (default: keep).",
+    )
+    args = parser.parse_args()
+
     ok, stats = check_disk.check_disk(REPO_ROOT, required_gib=0.05)
     print(
         f"Disk check: free={stats['free_gib']:.2f} GiB, "
@@ -64,11 +73,25 @@ def main() -> int:
     print(f"Matches Zenodo archive SHA-256 ({ZENODO_ARCHIVE_SHA256}): {identical}")
 
     result: dict[str, object] = {
+        "canonical_source": {
+            "provider": "IEEE DataPort",
+            "doi": "10.21227/H25W98",
+            "title": "Indian Diabetic Retinopathy Image Dataset (IDRiD)",
+            "authors": "Porwal, P. et al. (2018)",
+            "license": "CC BY 4.0",
+        },
+        "mirror_source": {
+            "provider": "Zenodo",
+            "record_id": "17219542",
+            "doi": "10.5281/zenodo.17219542",
+            "license": "cc-by-4.0",
+        },
         "ieee_zip_name": ieee_zip.name,
         "ieee_size_bytes": ieee_size,
         "ieee_sha256": ieee_sha256,
         "zenodo_sha256": ZENODO_ARCHIVE_SHA256,
         "archive_sha256_identical": identical,
+        "verification_status": "verified_identical" if identical else "differs_requires_review",
     }
 
     if not identical:
@@ -103,9 +126,11 @@ def main() -> int:
     out_path = REPO_ROOT / "results" / "m1_canonical_check.json"
     out_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
 
-    # Delete the IEEE zip afterwards as instructed
-    ieee_zip.unlink()
-    print(f"Deleted {ieee_zip} after verification.")
+    if args.delete_after_review:
+        ieee_zip.unlink()
+        print(f"Deleted {ieee_zip} as requested.")
+    else:
+        print(f"Kept {ieee_zip} until review is complete (pass --delete-after-review to remove).")
 
     update_results_manifest(
         manifest_path=REPO_ROOT / "results" / "results_manifest.json",
