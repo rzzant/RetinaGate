@@ -1,0 +1,386 @@
+{
+  "total_images": 516,
+  "method": "Green-channel Difference-of-Gaussians (sigma=7 on 1/8 JPEG) central-FOV vessel structure Pearson correlation, plus central-FOV intensity Pearson r and 256-bit dHash.",
+  "vessel_hp_r_threshold": 0.45,
+  "exact_cross_split_pairs": [
+    {
+      "a": "train/IDRiD_118",
+      "b": "test/IDRiD_064",
+      "exact_sha256_match": true,
+      "vessel_hp_r": 1.0,
+      "vessel_hp_flip_r": 0.00504,
+      "fov_pearson_r": 1.0,
+      "dhash256_hamming": 0,
+      "dhash256_flip_hamming": 74
+    }
+  ],
+  "exact_train_train_pairs": [
+    {
+      "a": "train/IDRiD_021",
+      "b": "train/IDRiD_391",
+      "exact_sha256_match": true,
+      "vessel_hp_r": 1.0,
+      "vessel_hp_flip_r": 0.03358,
+      "fov_pearson_r": 1.0,
+      "dhash256_hamming": 0,
+      "dhash256_flip_hamming": 95
+    },
+    {
+      "a": "train/IDRiD_028",
+      "b": "train/IDRiD_327",
+      "exact_sha256_match": true,
+      "vessel_hp_r": 1.0,
+      "vessel_hp_flip_r": 0.03251,
+      "fov_pearson_r": 1.0,
+      "dhash256_hamming": 0,
+      "dhash256_flip_hamming": 91
+    },
+    {
+      "a": "train/IDRiD_045",
+      "b": "train/IDRiD_333",
+      "exact_sha256_match": true,
+      "vessel_hp_r": 1.0,
+      "vessel_hp_flip_r": -0.01605,
+      "fov_pearson_r": 1.00001,
+      "dhash256_hamming": 0,
+      "dhash256_flip_hamming": 95
+    },
+    {
+      "a": "train/IDRiD_073",
+      "b": "train/IDRiD_375",
+      "exact_sha256_match": true,
+      "vessel_hp_r": 1.0,
+      "vessel_hp_flip_r": 0.0127,
+      "fov_pearson_r": 1.0,
+      "dhash256_hamming": 0,
+      "dhash256_flip_hamming": 89
+    },
+    {
+      "a": "train/IDRiD_079",
+      "b": "train/IDRiD_279",
+      "exact_sha256_match": true,
+      "vessel_hp_r": 1.0,
+      "vessel_hp_flip_r": 0.06198,
+      "fov_pearson_r": 1.0,
+      "dhash256_hamming": 0,
+      "dhash256_flip_hamming": 111
+    }
+  ],
+  "non_exact_cross_split_near_duplicates": [],
+  "non_exact_train_train_near_duplicates": [
+    {
+      "a": "train/IDRiD_013",
+      "b": "train/IDRiD_397",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.85521,
+      "vessel_hp_flip_r": 0.00689,
+      "fov_pearson_r": 0.98747,
+      "dhash256_hamming": 12,
+      "dhash256_flip_hamming": 76
+    }
+  ],
+  "top15_non_exact_cross_split_by_vessel_hp_r": [
+    {
+      "a": "train/IDRiD_154",
+      "b": "test/IDRiD_073",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.36018,
+      "vessel_hp_flip_r": -0.00568,
+      "fov_pearson_r": 0.9046,
+      "dhash256_hamming": 24,
+      "dhash256_flip_hamming": 79
+    },
+    {
+      "a": "train/IDRiD_043",
+      "b": "test/IDRiD_100",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.34167,
+      "vessel_hp_flip_r": 0.00757,
+      "fov_pearson_r": 0.8979,
+      "dhash256_hamming": 30,
+      "dhash256_flip_hamming": 82
+    },
+    {
+      "a": "train/IDRiD_026",
+      "b": "test/IDRiD_024",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.33358,
+      "vessel_hp_flip_r": 0.00931,
+      "fov_pearson_r": 0.83221,
+      "dhash256_hamming": 52,
+      "dhash256_flip_hamming": 73
+    },
+    {
+      "a": "train/IDRiD_096",
+      "b": "test/IDRiD_066",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.31023,
+      "vessel_hp_flip_r": -0.00343,
+      "fov_pearson_r": 0.85283,
+      "dhash256_hamming": 27,
+      "dhash256_flip_hamming": 86
+    },
+    {
+      "a": "train/IDRiD_187",
+      "b": "test/IDRiD_073",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.00744,
+      "vessel_hp_flip_r": 0.30363,
+      "fov_pearson_r": -0.38233,
+      "dhash256_hamming": 110,
+      "dhash256_flip_hamming": 75
+    },
+    {
+      "a": "train/IDRiD_026",
+      "b": "test/IDRiD_100",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.29696,
+      "vessel_hp_flip_r": 0.01553,
+      "fov_pearson_r": 0.87892,
+      "dhash256_hamming": 43,
+      "dhash256_flip_hamming": 93
+    },
+    {
+      "a": "train/IDRiD_038",
+      "b": "test/IDRiD_098",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.29401,
+      "vessel_hp_flip_r": -0.02712,
+      "fov_pearson_r": 0.7931,
+      "dhash256_hamming": 38,
+      "dhash256_flip_hamming": 85
+    },
+    {
+      "a": "train/IDRiD_086",
+      "b": "test/IDRiD_100",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.28881,
+      "vessel_hp_flip_r": 0.0146,
+      "fov_pearson_r": 0.92439,
+      "dhash256_hamming": 38,
+      "dhash256_flip_hamming": 98
+    },
+    {
+      "a": "train/IDRiD_214",
+      "b": "test/IDRiD_096",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.27828,
+      "vessel_hp_flip_r": 0.00126,
+      "fov_pearson_r": 0.87673,
+      "dhash256_hamming": 37,
+      "dhash256_flip_hamming": 89
+    },
+    {
+      "a": "train/IDRiD_154",
+      "b": "test/IDRiD_076",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.27111,
+      "vessel_hp_flip_r": -0.0037,
+      "fov_pearson_r": 0.81566,
+      "dhash256_hamming": 71,
+      "dhash256_flip_hamming": 107
+    },
+    {
+      "a": "train/IDRiD_075",
+      "b": "test/IDRiD_094",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.26886,
+      "vessel_hp_flip_r": -0.04186,
+      "fov_pearson_r": 0.89549,
+      "dhash256_hamming": 37,
+      "dhash256_flip_hamming": 83
+    },
+    {
+      "a": "train/IDRiD_280",
+      "b": "test/IDRiD_032",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.26548,
+      "vessel_hp_flip_r": -0.02064,
+      "fov_pearson_r": 0.92145,
+      "dhash256_hamming": 29,
+      "dhash256_flip_hamming": 79
+    },
+    {
+      "a": "train/IDRiD_270",
+      "b": "test/IDRiD_066",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.26083,
+      "vessel_hp_flip_r": 0.02299,
+      "fov_pearson_r": 0.52172,
+      "dhash256_hamming": 54,
+      "dhash256_flip_hamming": 75
+    },
+    {
+      "a": "train/IDRiD_113",
+      "b": "test/IDRiD_093",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.26047,
+      "vessel_hp_flip_r": 0.02072,
+      "fov_pearson_r": 0.55227,
+      "dhash256_hamming": 39,
+      "dhash256_flip_hamming": 85
+    },
+    {
+      "a": "train/IDRiD_056",
+      "b": "test/IDRiD_099",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.25879,
+      "vessel_hp_flip_r": -0.00936,
+      "fov_pearson_r": 0.8938,
+      "dhash256_hamming": 28,
+      "dhash256_flip_hamming": 66
+    }
+  ],
+  "top15_non_exact_train_train_by_vessel_hp_r": [
+    {
+      "a": "train/IDRiD_013",
+      "b": "train/IDRiD_397",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.85521,
+      "vessel_hp_flip_r": 0.00689,
+      "fov_pearson_r": 0.98747,
+      "dhash256_hamming": 12,
+      "dhash256_flip_hamming": 76
+    },
+    {
+      "a": "train/IDRiD_155",
+      "b": "train/IDRiD_216",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.32092,
+      "vessel_hp_flip_r": -0.04044,
+      "fov_pearson_r": 0.74223,
+      "dhash256_hamming": 41,
+      "dhash256_flip_hamming": 118
+    },
+    {
+      "a": "train/IDRiD_070",
+      "b": "train/IDRiD_159",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.04572,
+      "vessel_hp_flip_r": 0.30803,
+      "fov_pearson_r": -0.27257,
+      "dhash256_hamming": 73,
+      "dhash256_flip_hamming": 41
+    },
+    {
+      "a": "train/IDRiD_127",
+      "b": "train/IDRiD_248",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.30386,
+      "vessel_hp_flip_r": 0.01116,
+      "fov_pearson_r": 0.81699,
+      "dhash256_hamming": 57,
+      "dhash256_flip_hamming": 98
+    },
+    {
+      "a": "train/IDRiD_367",
+      "b": "train/IDRiD_396",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.30269,
+      "vessel_hp_flip_r": -0.00342,
+      "fov_pearson_r": 0.92745,
+      "dhash256_hamming": 20,
+      "dhash256_flip_hamming": 68
+    },
+    {
+      "a": "train/IDRiD_043",
+      "b": "train/IDRiD_086",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.29695,
+      "vessel_hp_flip_r": 0.02005,
+      "fov_pearson_r": 0.9195,
+      "dhash256_hamming": 38,
+      "dhash256_flip_hamming": 92
+    },
+    {
+      "a": "train/IDRiD_026",
+      "b": "train/IDRiD_044",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.29614,
+      "vessel_hp_flip_r": 0.00569,
+      "fov_pearson_r": 0.8907,
+      "dhash256_hamming": 36,
+      "dhash256_flip_hamming": 86
+    },
+    {
+      "a": "train/IDRiD_198",
+      "b": "train/IDRiD_287",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.28606,
+      "vessel_hp_flip_r": -0.01915,
+      "fov_pearson_r": 0.91797,
+      "dhash256_hamming": 33,
+      "dhash256_flip_hamming": 97
+    },
+    {
+      "a": "train/IDRiD_112",
+      "b": "train/IDRiD_322",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.28219,
+      "vessel_hp_flip_r": 0.0027,
+      "fov_pearson_r": 0.88887,
+      "dhash256_hamming": 35,
+      "dhash256_flip_hamming": 75
+    },
+    {
+      "a": "train/IDRiD_031",
+      "b": "train/IDRiD_337",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.28085,
+      "vessel_hp_flip_r": 0.01426,
+      "fov_pearson_r": 0.3713,
+      "dhash256_hamming": 53,
+      "dhash256_flip_hamming": 105
+    },
+    {
+      "a": "train/IDRiD_090",
+      "b": "train/IDRiD_215",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.27955,
+      "vessel_hp_flip_r": 0.00197,
+      "fov_pearson_r": 0.92866,
+      "dhash256_hamming": 33,
+      "dhash256_flip_hamming": 83
+    },
+    {
+      "a": "train/IDRiD_124",
+      "b": "train/IDRiD_379",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.27691,
+      "vessel_hp_flip_r": 0.00188,
+      "fov_pearson_r": 0.88574,
+      "dhash256_hamming": 56,
+      "dhash256_flip_hamming": 99
+    },
+    {
+      "a": "train/IDRiD_043",
+      "b": "train/IDRiD_044",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.27576,
+      "vessel_hp_flip_r": 0.00234,
+      "fov_pearson_r": 0.87731,
+      "dhash256_hamming": 39,
+      "dhash256_flip_hamming": 91
+    },
+    {
+      "a": "train/IDRiD_025",
+      "b": "train/IDRiD_370",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.27544,
+      "vessel_hp_flip_r": -0.00994,
+      "fov_pearson_r": 0.88564,
+      "dhash256_hamming": 46,
+      "dhash256_flip_hamming": 90
+    },
+    {
+      "a": "train/IDRiD_124",
+      "b": "train/IDRiD_171",
+      "exact_sha256_match": false,
+      "vessel_hp_r": 0.27267,
+      "vessel_hp_flip_r": 0.00635,
+      "fov_pearson_r": 0.82834,
+      "dhash256_hamming": 45,
+      "dhash256_flip_hamming": 102
+    }
+  ]
+}
