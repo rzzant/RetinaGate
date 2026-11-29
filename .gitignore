@@ -12,7 +12,12 @@ build/
 # Node / Frontend
 node_modules/
 web/node_modules/
+web/*/node_modules/
 web/dist/
+web/*/dist/
+web/onnx-smoke/public/ort/
+web/onnx-smoke/public/audit/
+web/onnx-smoke/public/reference_*
 dist/
 .vite/
 
@@ -23,11 +28,13 @@ dist/
 *.tar.gz
 *.tgz
 
-# Model checkpoints (manage shipped ONNX artifacts explicitly)
-artifacts/checkpoints/
+# Model checkpoints & temporary smoke artifacts
+/artifacts/
 *.pt
 *.pth
 *.ckpt
+*.onnx
+*.onnx.data
 
 # Secrets, OS, and temporary artifacts
 .DS_Store
