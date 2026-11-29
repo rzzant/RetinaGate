@@ -1,0 +1,31 @@
+{
+  "pipeline_smoke_test_only": true,
+  "note": "Pipeline verification only (forward, loss, backward, optimizer step, checkpoint). Not a model performance experiment.",
+  "device": "mps",
+  "effective_train_pool_n": 403,
+  "smoke_subset_n": 8,
+  "smoke_subset_ids": [
+    "train/IDRiD_138",
+    "train/IDRiD_079",
+    "train/IDRiD_003",
+    "train/IDRiD_001",
+    "train/IDRiD_005",
+    "train/IDRiD_329",
+    "train/IDRiD_189",
+    "train/IDRiD_060"
+  ],
+  "steps_completed": 2,
+  "all_losses_finite": true,
+  "elapsed_seconds": 52.098,
+  "checkpoint_bytes": 16353421,
+  "config": {
+    "seed": 2026,
+    "num_classes": 5,
+    "pretrained": false,
+    "subset_size": 8,
+    "batch_size": 4,
+    "num_workers": 0,
+    "learning_rate": 0.001,
+    "epochs": 1
+  }
+}
