@@ -53,6 +53,19 @@ def crop_fov_and_pad_square(
     return canvas
 
 
+def normalize_rgb_uint8(rgb_uint8: np.ndarray, spec: dict[str, Any]) -> torch.Tensor:
+    """Convert already-resized RGB uint8 HxWx3 image to normalized CHW float32 tensor."""
+    arr = rgb_uint8.astype(np.float32)
+    if spec.get("scale_to_unit_interval", True):
+        arr = arr / 255.0
+
+    mean = np.asarray(spec["normalize"]["mean"], dtype=np.float32)
+    std = np.asarray(spec["normalize"]["std"], dtype=np.float32)
+    arr = (arr - mean) / std
+    chw = np.ascontiguousarray(np.transpose(arr, (2, 0, 1)), dtype=np.float32)
+    return torch.from_numpy(chw)
+
+
 def preprocess_rgb_uint8(
     rgb_uint8: np.ndarray,
     spec: dict[str, Any],
@@ -71,18 +84,7 @@ def preprocess_rgb_uint8(
 
     target_size = int(spec["target_size"])
     resized = cv2.resize(img, (target_size, target_size), interpolation=cv2.INTER_LINEAR)
-
-    arr = resized.astype(np.float32)
-    if spec.get("scale_to_unit_interval", True):
-        arr = arr / 255.0
-
-    mean = np.asarray(spec["normalize"]["mean"], dtype=np.float32)
-    std = np.asarray(spec["normalize"]["std"], dtype=np.float32)
-    arr = (arr - mean) / std
-
-    # HWC -> CHW float32 tensor
-    chw = np.ascontiguousarray(np.transpose(arr, (2, 0, 1)), dtype=np.float32)
-    return torch.from_numpy(chw)
+    return normalize_rgb_uint8(resized, spec)
 
 
 def load_and_preprocess_image(image_path: Path, spec: dict[str, Any]) -> torch.Tensor:

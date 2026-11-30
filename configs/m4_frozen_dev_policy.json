@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "development_oof_proposed_policy_not_test_tuned",
+  "exp_a": {
+    "temperature": 2.4833234681393916,
+    "proposed_uncertainty_threshold": 0.6086426090789545,
+    "development_operating_point": {
+      "selection_reason": "Highest coverage >= 0.60 achieving selective_risk <= 0.030",
+      "operating_point": {
+        "uncertainty_threshold": 0.6086426090789545,
+        "n_total": 403,
+        "n_answered": 340,
+        "n_abstained": 63,
+        "abstained_fraction": 0.15632754342431762,
+        "coverage": 0.8436724565756824,
+        "selective_risk": 0.029411764705882353,
+        "error_rate_answered": 0.029411764705882353,
+        "accuracy_answered": 0.9705882352941176,
+        "sensitivity_answered": 0.9772727272727273,
+        "specificity_answered": 0.9583333333333334
+      }
+    }
+  },
+  "exp_b": {
+    "temperature": 1.134606338126036,
+    "proposed_uncertainty_threshold": 0.2583426937421007,
+    "development_operating_point": {
+      "selection_reason": "Highest coverage >= 0.60 achieving selective_risk <= 0.030",
+      "operating_point": {
+        "uncertainty_threshold": 0.2583426937421007,
+        "n_total": 403,
+        "n_answered": 310,
+        "n_abstained": 93,
+        "abstained_fraction": 0.23076923076923078,
+        "coverage": 0.7692307692307693,
+        "selective_risk": 0.02903225806451613,
+        "error_rate_answered": 0.02903225806451613,
+        "accuracy_answered": 0.9709677419354839,
+        "sensitivity_answered": 0.958974358974359,
+        "specificity_answered": 0.991304347826087
+      }
+    }
+  }
+}
