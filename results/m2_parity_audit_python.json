@@ -1,0 +1,216 @@
+{
+  "provenance_check": {
+    "efficientnet_b0_random.onnx": {
+      "source_path": "artifacts/m2_onnx_smoke/efficientnet_b0_random.onnx",
+      "staged_path": "web/onnx-smoke/public/efficientnet_b0_random.onnx",
+      "source_sha256": "41dfaf4a18eae381ee5eddfc2b09bbf5ace723e0a8cbefdeda9c828c6e92533c",
+      "staged_sha256": "41dfaf4a18eae381ee5eddfc2b09bbf5ace723e0a8cbefdeda9c828c6e92533c",
+      "identical": true
+    },
+    "reference_input_f32.bin": {
+      "source_path": "artifacts/m2_onnx_smoke/reference_input_f32.bin",
+      "staged_path": "web/onnx-smoke/public/reference_input_f32.bin",
+      "source_sha256": "8c6a46e6885236b80542e69c177ee49ddc871e946870e716c745f80f7a1e7aed",
+      "staged_sha256": "8c6a46e6885236b80542e69c177ee49ddc871e946870e716c745f80f7a1e7aed",
+      "identical": true
+    },
+    "reference_io.json": {
+      "source_path": "artifacts/m2_onnx_smoke/reference_io.json",
+      "staged_path": "web/onnx-smoke/public/reference_io.json",
+      "source_sha256": "a0c7fac5bccada9b1255f8c1966e83c8c53864dd7fde82d162c5d4c936bb314b",
+      "staged_sha256": "a0c7fac5bccada9b1255f8c1966e83c8c53864dd7fde82d162c5d4c936bb314b",
+      "identical": true
+    }
+  },
+  "unscaled_random_model_attenuation_finding": "In uncalibrated torchvision efficientnet_b0(weights=None), 16 MBConv stages attenuate activations to std ~2e-14 at avgpool, so classifier logits (~1e-2) are dominated by the linear bias vector and unperturbed/perturbed float32 logits match bit-for-bit. Stage-gain-calibrated O(1) audit confirms real nonzero float32 arithmetic differences across runtimes.",
+  "unscaled_dual_results": {
+    "noise": {
+      "feat_std": 2.0068919331819694e-14,
+      "logits_pt": [
+        0.0064341104589402676,
+        -0.01089825201779604,
+        -0.0066284495405852795,
+        0.017749302089214325,
+        -0.02442944422364235
+      ],
+      "logits_ort_py": [
+        0.0064341104589402676,
+        -0.01089825201779604,
+        -0.0066284495405852795,
+        0.017749302089214325,
+        -0.02442944422364235
+      ],
+      "logits_diff_pt_vs_ort_py": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "max_rel_diff": 0.0
+      },
+      "features_diff_pt_vs_ort_py": {
+        "max_abs_diff": 4.139873529705393e-20,
+        "mean_abs_diff": 8.094251483928343e-21,
+        "max_rel_diff": 4.139873510666803e-08
+      }
+    },
+    "gradient": {
+      "feat_std": 1.655284321611973e-14,
+      "logits_pt": [
+        0.0064341104589402676,
+        -0.01089825201779604,
+        -0.0066284495405852795,
+        0.017749302089214325,
+        -0.02442944422364235
+      ],
+      "logits_ort_py": [
+        0.0064341104589402676,
+        -0.01089825201779604,
+        -0.0066284495405852795,
+        0.017749302089214325,
+        -0.02442944422364235
+      ],
+      "logits_diff_pt_vs_ort_py": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "max_rel_diff": 0.0
+      },
+      "features_diff_pt_vs_ort_py": {
+        "max_abs_diff": 2.0328790734103208e-20,
+        "mean_abs_diff": 4.901127928217301e-21,
+        "max_rel_diff": 2.032879109492569e-08
+      }
+    },
+    "synthetic_disc": {
+      "feat_std": 6.933407840914452e-14,
+      "logits_pt": [
+        0.0064341104589402676,
+        -0.01089825201779604,
+        -0.0066284495405852795,
+        0.017749302089214325,
+        -0.02442944422364235
+      ],
+      "logits_ort_py": [
+        0.0064341104589402676,
+        -0.01089825201779604,
+        -0.0066284495405852795,
+        0.017749302089214325,
+        -0.02442944422364235
+      ],
+      "logits_diff_pt_vs_ort_py": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "max_rel_diff": 0.0
+      },
+      "features_diff_pt_vs_ort_py": {
+        "max_abs_diff": 1.0164395367051604e-19,
+        "mean_abs_diff": 2.814870744476091e-20,
+        "max_rel_diff": 1.0164395547462846e-07
+      }
+    }
+  },
+  "o1_calibrated_dual_results": {
+    "noise": {
+      "feat_std": 0.15787650644779205,
+      "logits_pt": [
+        0.6616050601005554,
+        0.40263593196868896,
+        1.0319979190826416,
+        -1.9910073280334473,
+        -1.4914815425872803
+      ],
+      "logits_ort_py": [
+        0.6616053581237793,
+        0.4026358425617218,
+        1.031998634338379,
+        -1.9910063743591309,
+        -1.4914817810058594
+      ],
+      "logits_diff_pt_vs_ort_py": {
+        "max_abs_diff": 9.5367431640625e-07,
+        "mean_abs_diff": 4.5895575340182404e-07,
+        "max_rel_diff": 6.930786753400753e-07
+      },
+      "features_diff_pt_vs_ort_py": {
+        "max_abs_diff": 6.556510925292969e-07,
+        "mean_abs_diff": 1.3651442998252605e-07,
+        "max_rel_diff": 2.3997993139346363e-06
+      }
+    },
+    "gradient": {
+      "feat_std": 0.09176287055015564,
+      "logits_pt": [
+        0.14169199764728546,
+        0.06677868962287903,
+        0.1726481020450592,
+        -0.2986890971660614,
+        0.012243255972862244
+      ],
+      "logits_ort_py": [
+        0.14169223606586456,
+        0.06677877902984619,
+        0.1726481169462204,
+        -0.2986888885498047,
+        0.01224345713853836
+      ],
+      "logits_diff_pt_vs_ort_py": {
+        "max_abs_diff": 2.384185791015625e-07,
+        "mean_abs_diff": 1.5050173374220321e-07,
+        "max_rel_diff": 1.6430733012384735e-05
+      },
+      "features_diff_pt_vs_ort_py": {
+        "max_abs_diff": 2.086162567138672e-07,
+        "mean_abs_diff": 3.7483413706240754e-08,
+        "max_rel_diff": 0.0002940773556474596
+      }
+    },
+    "synthetic_disc": {
+      "feat_std": 0.40085217356681824,
+      "logits_pt": [
+        0.5273464322090149,
+        -0.35259008407592773,
+        1.249998927116394,
+        -1.2051732540130615,
+        -0.5136513710021973
+      ],
+      "logits_ort_py": [
+        0.5273463726043701,
+        -0.35259169340133667,
+        1.25,
+        -1.2051734924316406,
+        -0.5136511325836182
+      ],
+      "logits_diff_pt_vs_ort_py": {
+        "max_abs_diff": 1.6093254089355469e-06,
+        "mean_abs_diff": 6.437301749429025e-07,
+        "max_rel_diff": 4.564295522868633e-06
+      },
+      "features_diff_pt_vs_ort_py": {
+        "max_abs_diff": 1.6689300537109375e-06,
+        "mean_abs_diff": 2.415283120171807e-07,
+        "max_rel_diff": 0.00014116546662990004
+      }
+    }
+  },
+  "negative_control_python": {
+    "base_input": "noise",
+    "perturbation": "+1e-3 uniform",
+    "expected_to_fail_tolerance_1e_4": true,
+    "python_perturbed_vs_clean_logits": {
+      "max_abs_diff": 0.0008431673049926758,
+      "mean_abs_diff": 0.00039584041223861277,
+      "max_rel_diff": 0.0005974338273517787
+    },
+    "python_perturbed_logits": [
+      0.6614584922790527,
+      0.4025305211544037,
+      1.0326144695281982,
+      -1.9912748336791992,
+      -1.492324709892273
+    ],
+    "ort_python_perturbed_logits": [
+      0.6614586710929871,
+      0.4025304317474365,
+      1.0326145887374878,
+      -1.9912745952606201,
+      -1.492323637008667
+    ]
+  }
+}

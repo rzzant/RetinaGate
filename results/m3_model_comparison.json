@@ -1,0 +1,39 @@
+{
+  "evaluation_scope": "pooled_5fold_oof_image_level_n403",
+  "fellow_eye_caveat": "IDRiD provides no patient IDs or eye laterality labels. These are image-level folds; fellow-eye correlation cannot be ruled out and CV estimates may be optimistic.",
+  "exp_a_frozen_logreg": {
+    "referable_auroc": 0.9750867234310943,
+    "referable_auroc_ci95": {
+      "mean": 0.9750479869652054,
+      "std": 0.007372106936498407,
+      "ci_low": 0.9591335540838851,
+      "ci_high": 0.9879382161253022
+    },
+    "referable_auprc": 0.9828398877505623,
+    "referable_sens_at_spec90": 0.9404761904761905,
+    "qwk": 0.8137364240813332,
+    "macro_f1": 0.5359373609269187,
+    "accuracy": 0.6451612903225806
+  },
+  "exp_b_finetuned_efficientnet_b0": {
+    "referable_auroc": 0.9767686323977715,
+    "referable_auroc_ci95": {
+      "mean": 0.9768757752549143,
+      "std": 0.006106665320788965,
+      "ci_low": 0.964072190686429,
+      "ci_high": 0.9879152212761485
+    },
+    "referable_auprc": 0.9873982576159582,
+    "referable_sens_at_spec90": 0.9563492063492064,
+    "qwk": 0.8181087003034463,
+    "macro_f1": 0.5251853309693616,
+    "accuracy": 0.6401985111662531
+  },
+  "deltas_b_minus_a": {
+    "referable_auroc": 0.0016819089666771925,
+    "referable_auprc": 0.004558369865395928,
+    "referable_sens_at_spec90": 0.015873015873015928,
+    "qwk": 0.004372276222113114,
+    "macro_f1": -0.010752029957557085
+  }
+}

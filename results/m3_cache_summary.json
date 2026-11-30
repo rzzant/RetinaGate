@@ -1,0 +1,18 @@
+{
+  "partition": "effective_train",
+  "count": 403,
+  "dr_counts": {
+    "0": 133,
+    "1": 18,
+    "2": 132,
+    "3": 72,
+    "4": 48
+  },
+  "referable_count": 252,
+  "non_referable_count": 151,
+  "preprocess_spec_id": "idrid-fov-square-512-v1",
+  "preprocess_spec_sha256": "c98c74dabb00fe3ed2cab00e3242c3048652f2ee3e213c534acac000a92ef669",
+  "cache_manifest_sha256": "a2819a8a4cab96b239c78dbf173b99c631411faf3ff330221f2a6c45ef4ffd70",
+  "total_cache_bytes": 105465412,
+  "total_cache_mib": 100.58
+}

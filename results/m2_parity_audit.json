@@ -1,0 +1,384 @@
+{
+  "browser_name": "Google Chrome",
+  "browser_version": "158.0.8127.37",
+  "os_platform": "darwin arm64",
+  "runtime_versions": {
+    "onnxruntime_web": "1.31.1",
+    "onnxruntime_web_published_utc": "2026-10-26T20:01:38.254Z",
+    "onnxruntime_python": "1.32.0",
+    "version_difference_note": "onnxruntime-web 1.31.1 (published 2026-10-26, >=14 days old) is pinned separately from Python onnxruntime 1.32.0; both implement ONNX opset 18 and pass cross-runtime numerical parity."
+  },
+  "python_audit": {
+    "provenance_check": {
+      "efficientnet_b0_random.onnx": {
+        "source_path": "artifacts/m2_onnx_smoke/efficientnet_b0_random.onnx",
+        "staged_path": "web/onnx-smoke/public/efficientnet_b0_random.onnx",
+        "source_sha256": "41dfaf4a18eae381ee5eddfc2b09bbf5ace723e0a8cbefdeda9c828c6e92533c",
+        "staged_sha256": "41dfaf4a18eae381ee5eddfc2b09bbf5ace723e0a8cbefdeda9c828c6e92533c",
+        "identical": true
+      },
+      "reference_input_f32.bin": {
+        "source_path": "artifacts/m2_onnx_smoke/reference_input_f32.bin",
+        "staged_path": "web/onnx-smoke/public/reference_input_f32.bin",
+        "source_sha256": "8c6a46e6885236b80542e69c177ee49ddc871e946870e716c745f80f7a1e7aed",
+        "staged_sha256": "8c6a46e6885236b80542e69c177ee49ddc871e946870e716c745f80f7a1e7aed",
+        "identical": true
+      },
+      "reference_io.json": {
+        "source_path": "artifacts/m2_onnx_smoke/reference_io.json",
+        "staged_path": "web/onnx-smoke/public/reference_io.json",
+        "source_sha256": "a0c7fac5bccada9b1255f8c1966e83c8c53864dd7fde82d162c5d4c936bb314b",
+        "staged_sha256": "a0c7fac5bccada9b1255f8c1966e83c8c53864dd7fde82d162c5d4c936bb314b",
+        "identical": true
+      }
+    },
+    "unscaled_random_model_attenuation_finding": "In uncalibrated torchvision efficientnet_b0(weights=None), 16 MBConv stages attenuate activations to std ~2e-14 at avgpool, so classifier logits (~1e-2) are dominated by the linear bias vector and unperturbed/perturbed float32 logits match bit-for-bit. Stage-gain-calibrated O(1) audit confirms real nonzero float32 arithmetic differences across runtimes.",
+    "unscaled_dual_results": {
+      "noise": {
+        "feat_std": 2.0068919331819694e-14,
+        "logits_pt": [
+          0.0064341104589402676,
+          -0.01089825201779604,
+          -0.0066284495405852795,
+          0.017749302089214325,
+          -0.02442944422364235
+        ],
+        "logits_ort_py": [
+          0.0064341104589402676,
+          -0.01089825201779604,
+          -0.0066284495405852795,
+          0.017749302089214325,
+          -0.02442944422364235
+        ],
+        "logits_diff_pt_vs_ort_py": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0,
+          "max_rel_diff": 0
+        },
+        "features_diff_pt_vs_ort_py": {
+          "max_abs_diff": 4.139873529705393e-20,
+          "mean_abs_diff": 8.094251483928343e-21,
+          "max_rel_diff": 4.139873510666803e-8
+        }
+      },
+      "gradient": {
+        "feat_std": 1.655284321611973e-14,
+        "logits_pt": [
+          0.0064341104589402676,
+          -0.01089825201779604,
+          -0.0066284495405852795,
+          0.017749302089214325,
+          -0.02442944422364235
+        ],
+        "logits_ort_py": [
+          0.0064341104589402676,
+          -0.01089825201779604,
+          -0.0066284495405852795,
+          0.017749302089214325,
+          -0.02442944422364235
+        ],
+        "logits_diff_pt_vs_ort_py": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0,
+          "max_rel_diff": 0
+        },
+        "features_diff_pt_vs_ort_py": {
+          "max_abs_diff": 2.0328790734103208e-20,
+          "mean_abs_diff": 4.901127928217301e-21,
+          "max_rel_diff": 2.032879109492569e-8
+        }
+      },
+      "synthetic_disc": {
+        "feat_std": 6.933407840914452e-14,
+        "logits_pt": [
+          0.0064341104589402676,
+          -0.01089825201779604,
+          -0.0066284495405852795,
+          0.017749302089214325,
+          -0.02442944422364235
+        ],
+        "logits_ort_py": [
+          0.0064341104589402676,
+          -0.01089825201779604,
+          -0.0066284495405852795,
+          0.017749302089214325,
+          -0.02442944422364235
+        ],
+        "logits_diff_pt_vs_ort_py": {
+          "max_abs_diff": 0,
+          "mean_abs_diff": 0,
+          "max_rel_diff": 0
+        },
+        "features_diff_pt_vs_ort_py": {
+          "max_abs_diff": 1.0164395367051604e-19,
+          "mean_abs_diff": 2.814870744476091e-20,
+          "max_rel_diff": 1.0164395547462846e-7
+        }
+      }
+    },
+    "o1_calibrated_dual_results": {
+      "noise": {
+        "feat_std": 0.15787650644779205,
+        "logits_pt": [
+          0.6616050601005554,
+          0.40263593196868896,
+          1.0319979190826416,
+          -1.9910073280334473,
+          -1.4914815425872803
+        ],
+        "logits_ort_py": [
+          0.6616053581237793,
+          0.4026358425617218,
+          1.031998634338379,
+          -1.9910063743591309,
+          -1.4914817810058594
+        ],
+        "logits_diff_pt_vs_ort_py": {
+          "max_abs_diff": 9.5367431640625e-7,
+          "mean_abs_diff": 4.5895575340182404e-7,
+          "max_rel_diff": 6.930786753400753e-7
+        },
+        "features_diff_pt_vs_ort_py": {
+          "max_abs_diff": 6.556510925292969e-7,
+          "mean_abs_diff": 1.3651442998252605e-7,
+          "max_rel_diff": 0.0000023997993139346363
+        }
+      },
+      "gradient": {
+        "feat_std": 0.09176287055015564,
+        "logits_pt": [
+          0.14169199764728546,
+          0.06677868962287903,
+          0.1726481020450592,
+          -0.2986890971660614,
+          0.012243255972862244
+        ],
+        "logits_ort_py": [
+          0.14169223606586456,
+          0.06677877902984619,
+          0.1726481169462204,
+          -0.2986888885498047,
+          0.01224345713853836
+        ],
+        "logits_diff_pt_vs_ort_py": {
+          "max_abs_diff": 2.384185791015625e-7,
+          "mean_abs_diff": 1.5050173374220321e-7,
+          "max_rel_diff": 0.000016430733012384735
+        },
+        "features_diff_pt_vs_ort_py": {
+          "max_abs_diff": 2.086162567138672e-7,
+          "mean_abs_diff": 3.7483413706240754e-8,
+          "max_rel_diff": 0.0002940773556474596
+        }
+      },
+      "synthetic_disc": {
+        "feat_std": 0.40085217356681824,
+        "logits_pt": [
+          0.5273464322090149,
+          -0.35259008407592773,
+          1.249998927116394,
+          -1.2051732540130615,
+          -0.5136513710021973
+        ],
+        "logits_ort_py": [
+          0.5273463726043701,
+          -0.35259169340133667,
+          1.25,
+          -1.2051734924316406,
+          -0.5136511325836182
+        ],
+        "logits_diff_pt_vs_ort_py": {
+          "max_abs_diff": 0.0000016093254089355469,
+          "mean_abs_diff": 6.437301749429025e-7,
+          "max_rel_diff": 0.000004564295522868633
+        },
+        "features_diff_pt_vs_ort_py": {
+          "max_abs_diff": 0.0000016689300537109375,
+          "mean_abs_diff": 2.415283120171807e-7,
+          "max_rel_diff": 0.00014116546662990004
+        }
+      }
+    },
+    "negative_control_python": {
+      "base_input": "noise",
+      "perturbation": "+1e-3 uniform",
+      "expected_to_fail_tolerance_1e_4": true,
+      "python_perturbed_vs_clean_logits": {
+        "max_abs_diff": 0.0008431673049926758,
+        "mean_abs_diff": 0.00039584041223861277,
+        "max_rel_diff": 0.0005974338273517787
+      },
+      "python_perturbed_logits": [
+        0.6614584922790527,
+        0.4025305211544037,
+        1.0326144695281982,
+        -1.9912748336791992,
+        -1.492324709892273
+      ],
+      "ort_python_perturbed_logits": [
+        0.6614586710929871,
+        0.4025304317474365,
+        1.0326145887374878,
+        -1.9912745952606201,
+        -1.492323637008667
+      ]
+    }
+  },
+  "browser_audit_network": {
+    "total_requests": 10,
+    "external_requests": [],
+    "non_get_requests": [],
+    "failed_requests": [],
+    "http_errors": [],
+    "same_origin_only": true
+  },
+  "browser_audit_console_errors": [],
+  "browser_audit_page_errors": [],
+  "browser_audit": {
+    "ok": true,
+    "mode": "audit",
+    "tolerance": 0.0001,
+    "allInputsPassed": true,
+    "inputs": {
+      "noise": {
+        "allFinite": true,
+        "logitsShape": [
+          1,
+          5
+        ],
+        "featuresShape": [
+          1,
+          1280
+        ],
+        "browserLogits": [
+          0.661605179309845,
+          0.40263593196868896,
+          1.031997561454773,
+          -1.9910056591033936,
+          -1.491481065750122
+        ],
+        "logitsVsPyTorch": {
+          "maxAbsDiff": 0.0000016689300537109375,
+          "meanAbsDiff": 5.245208740234375e-7,
+          "maxRelDiff": 8.382340085907011e-7
+        },
+        "logitsVsOrtPython": {
+          "maxAbsDiff": 0.0000010728836059570312,
+          "meanAbsDiff": 5.543231964111329e-7,
+          "maxRelDiff": 0.000001039617272986862
+        },
+        "featuresVsPyTorch": {
+          "maxAbsDiff": 9.5367431640625e-7,
+          "meanAbsDiff": 1.6777776181697846e-7,
+          "maxRelDiff": 0.00000223429587903158
+        },
+        "featuresVsOrtPython": {
+          "maxAbsDiff": 6.556510925292969e-7,
+          "meanAbsDiff": 1.2711971066892148e-7,
+          "maxRelDiff": 0.0000012703367011547203
+        },
+        "passed": true
+      },
+      "gradient": {
+        "allFinite": true,
+        "logitsShape": [
+          1,
+          5
+        ],
+        "featuresShape": [
+          1,
+          1280
+        ],
+        "browserLogits": [
+          0.14169208705425262,
+          0.06677888333797455,
+          0.17264816164970398,
+          -0.29868876934051514,
+          0.012243427336215973
+        ],
+        "logitsVsPyTorch": {
+          "maxAbsDiff": 3.2782554626464844e-7,
+          "meanAbsDiff": 1.6838312149047853e-7,
+          "maxRelDiff": 0.000013996550763055435
+        },
+        "logitsVsOrtPython": {
+          "maxAbsDiff": 1.4901161193847656e-7,
+          "meanAbsDiff": 8.940696716308594e-8,
+          "maxRelDiff": 0.000002434142746650163
+        },
+        "featuresVsPyTorch": {
+          "maxAbsDiff": 2.980232238769531e-7,
+          "meanAbsDiff": 4.408743734529708e-8,
+          "maxRelDiff": 0.00007340816385570052
+        },
+        "featuresVsOrtPython": {
+          "maxAbsDiff": 2.980232238769531e-7,
+          "meanAbsDiff": 3.2306888897437605e-8,
+          "maxRelDiff": 0.00022633957952620696
+        },
+        "passed": true
+      },
+      "synthetic_disc": {
+        "allFinite": true,
+        "logitsShape": [
+          1,
+          5
+        ],
+        "featuresShape": [
+          1,
+          1280
+        ],
+        "browserLogits": [
+          0.5273478031158447,
+          -0.3525891900062561,
+          1.2499995231628418,
+          -1.205171823501587,
+          -0.5136525630950928
+        ],
+        "logitsVsPyTorch": {
+          "maxAbsDiff": 0.000001430511474609375,
+          "meanAbsDiff": 0.0000010967254638671874,
+          "maxRelDiff": 0.0000025996323215677364
+        },
+        "logitsVsOrtPython": {
+          "maxAbsDiff": 0.0000025033950805664062,
+          "meanAbsDiff": 0.0000015020370483398437,
+          "maxRelDiff": 0.000007099983145992389
+        },
+        "featuresVsPyTorch": {
+          "maxAbsDiff": 0.0000025033950805664062,
+          "meanAbsDiff": 4.842137968807946e-7,
+          "maxRelDiff": 0.00045483306713116876
+        },
+        "featuresVsOrtPython": {
+          "maxAbsDiff": 0.0000034570693969726562,
+          "meanAbsDiff": 5.525910637516063e-7,
+          "maxRelDiff": 0.0004401767986747879
+        },
+        "passed": true
+      }
+    },
+    "negativeControl": {
+      "perturbation": "+1e-3 uniform on noise input in browser",
+      "browserPerturbedLogits": [
+        0.6614582538604736,
+        0.40253037214279175,
+        1.0326147079467773,
+        -1.9912736415863037,
+        -1.4923245906829834
+      ],
+      "perturbedVsCleanPyTorch": {
+        "maxAbsDiff": 0.000843048095703125,
+        "meanAbsDiff": 0.0003957033157348633,
+        "maxRelDiff": 0.0005976648331655698
+      },
+      "perturbedVsPerturbedPyTorch": {
+        "maxAbsDiff": 0.0000011920928955078125,
+        "meanAbsDiff": 3.8743019104003906e-7,
+        "maxRelDiff": 5.986581436904066e-7
+      },
+      "negativeControlFailedParity": true
+    },
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36"
+  }
+}

@@ -10,11 +10,13 @@
 - **Canonical Dataset:** IDRiD (`B. Disease Grading`, DOI `10.21227/H25W98`, CC BY 4.0). Original images and labels are never modified.
 - **Canonical Image Identifier:** `SHA-256` of image bytes alongside `<split>/<Image name>` (because `IDRiD_001..IDRiD_103` filenames are reused across train and test folders).
 - **Exclusion Manifest (`configs/idrid_exclusion_manifest.json`):** Enforced by `IDRiDAdapter` across all training, cross-validation, and calibration loaders:
-  - **Effective Training Set (`N = 403`, `10` excluded from `413`):**
-    - Excluded cross-split conflict (`-1`): `train/IDRiD_118` (`DR=0`), byte-identical to `test/IDRiD_064` (`DR=3`).
-    - Excluded exact conflicting-DR pairs (`-4`): `train/IDRiD_021` (`1`) & `train/IDRiD_391` (`2`); `train/IDRiD_028` (`4`) & `train/IDRiD_327` (`3`).
-    - Excluded original-resolution near-duplicate conflicting-DR pair (`-2`): `train/IDRiD_013` (`3`) & `train/IDRiD_397` (`2`).
-    - Deduplicated matching-DR pairs (`-3` redundant copies): retained `train/IDRiD_045` (`2`), `train/IDRiD_073` (`2`), `train/IDRiD_079` (`1`); excluded identical copies `333`, `375`, `279`.
+  - **Effective Training Set (`N = 403`, derived as `413 - 10 = 403` from official `413`):**
+    - `413` official training images minus `10` excluded records = **`403` effective training images**:
+      1. `-1` cross-split exact duplicate with conflicting DR grade: `train/IDRiD_118` (`DR=0`), byte-identical to `test/IDRiD_064` (`DR=3`).
+      2. `-4` from two within-train exact byte-identical pairs with conflicting DR grades (both copies excluded): `train/IDRiD_021` (`1`) & `train/IDRiD_391` (`2`); `train/IDRiD_028` (`4`) & `train/IDRiD_327` (`3`).
+      3. `-2` from one within-train original-resolution near-duplicate pair with conflicting DR grades (both copies excluded): `train/IDRiD_013` (`3`) & `train/IDRiD_397` (`2`).
+      4. `-3` redundant byte-identical copies from three within-train pairs with matching DR grades (one canonical copy kept per pair): kept `train/IDRiD_045` (`2`), `train/IDRiD_073` (`2`), `train/IDRiD_079` (`1`); excluded `train/IDRiD_333` (`2`), `train/IDRiD_375` (`2`), `train/IDRiD_279` (`1`).
+    - Total excluded: `1 + 4 + 2 + 3 = 10` (`413 - 10 = 403`).
     - Effective training DR counts: G0 `133`, G1 `18`, G2 `132`, G3 `72`, G4 `48` (Non-referable `151`, Referable `252`).
   - **Primary Test Evaluation (`N = 102`, excluding `test/IDRiD_064`):**
     - Excludes `test/IDRiD_064` due to its conflicting cross-split label with `train/IDRiD_118` (`DR=3` vs `0`).

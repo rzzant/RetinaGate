@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "experiment": "m2_onnx_smoke",
+  "seed": 2026,
+  "architecture": "torchvision.models.efficientnet_b0",
+  "num_classes": 5,
+  "class_order": [0, 1, 2, 3, 4],
+  "pretrained": false,
+  "weights_provenance": "random_init_untrained_smoke_only",
+  "input_shape": [1, 3, 512, 512],
+  "input_dtype": "float32",
+  "input_layout": "NCHW",
+  "opset_version": 18,
+  "parity_tolerance": {
+    "max_abs_diff": 0.0001,
+    "mean_abs_diff": 0.00001
+  }
+}

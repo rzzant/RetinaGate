@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "experiment": "m3_exp_b_finetuned_efficientnet_b0",
+  "seed": 2026,
+  "architecture": "torchvision.models.efficientnet_b0",
+  "pretrained_weights": "EfficientNet_B0_Weights.IMAGENET1K_V1",
+  "pretrained_weights_sha256": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934",
+  "num_classes": 5,
+  "class_order": [0, 1, 2, 3, 4],
+  "loss": "weighted_cross_entropy_train_fold_inverse_freq",
+  "optimizer": "AdamW",
+  "learning_rate": 0.0003,
+  "weight_decay": 0.0001,
+  "scheduler": "CosineAnnealingLR",
+  "epochs": 8,
+  "batch_size": 4,
+  "grad_accum_steps": 2,
+  "effective_batch_size": 8,
+  "val_batch_size": 8,
+  "num_workers": 0,
+  "augmentation_train_only": {
+    "horizontal_flip_p": 0.5,
+    "rotation_degrees": 10.0,
+    "brightness_jitter": 0.1,
+    "contrast_jitter": 0.1
+  },
+  "checkpoint_selection": "lowest_val_cross_entropy_loss",
+  "bootstrap_resamples": 2000,
+  "hardware_adjustment_note": "Pilot bs=8 swapped 8GB M1 RAM (2703s/epoch); fixed bs=4 + grad_accum_steps=2 (effective bs=8) and 8 epochs to fit hardware cleanly at 512px."
+}

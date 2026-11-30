@@ -1,0 +1,102 @@
+{
+  "config": {
+    "schema_version": 1,
+    "experiment": "m2_onnx_smoke",
+    "seed": 2026,
+    "architecture": "torchvision.models.efficientnet_b0",
+    "num_classes": 5,
+    "class_order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "pretrained": false,
+    "weights_provenance": "random_init_untrained_smoke_only",
+    "input_shape": [
+      1,
+      3,
+      512,
+      512
+    ],
+    "input_dtype": "float32",
+    "input_layout": "NCHW",
+    "opset_version": 18,
+    "parity_tolerance": {
+      "max_abs_diff": 0.0001,
+      "mean_abs_diff": 1e-05
+    }
+  },
+  "model_spec": {
+    "architecture": "torchvision.models.efficientnet_b0",
+    "num_classes": 5,
+    "class_order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "input_shape": [
+      1,
+      3,
+      512,
+      512
+    ],
+    "input_dtype": "float32",
+    "input_layout": "NCHW",
+    "channel_order": "RGB",
+    "imagenet_mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "imagenet_std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "output_interpretation": "5 raw logits corresponding to ICDR DR grades [0, 1, 2, 3, 4]; apply softmax for class probabilities and sum probs[2:] for referable DR (grade >= 2)."
+  },
+  "artifact": {
+    "onnx_path": "artifacts/m2_onnx_smoke/efficientnet_b0_random.onnx",
+    "onnx_size_bytes": 16465750,
+    "onnx_size_mib": 15.703,
+    "onnx_sha256": "41dfaf4a18eae381ee5eddfc2b09bbf5ace723e0a8cbefdeda9c828c6e92533c",
+    "cloudflare_pages_25mib_limit_ok": true,
+    "target_12mb_ok": false,
+    "reference_input_bin": "artifacts/m2_onnx_smoke/reference_input_f32.bin",
+    "reference_input_sha256": "8c6a46e6885236b80542e69c177ee49ddc871e946870e716c745f80f7a1e7aed"
+  },
+  "parity": {
+    "pytorch_shape": [
+      1,
+      5
+    ],
+    "onnx_shape": [
+      1,
+      5
+    ],
+    "all_finite": true,
+    "max_abs_diff": 0.0,
+    "mean_abs_diff": 0.0,
+    "max_rel_diff": 0.0,
+    "pytorch_logits": [
+      0.0064341104589402676,
+      -0.01089825201779604,
+      -0.0066284495405852795,
+      0.017749302089214325,
+      -0.02442944422364235
+    ],
+    "onnx_logits": [
+      0.0064341104589402676,
+      -0.01089825201779604,
+      -0.0066284495405852795,
+      0.017749302089214325,
+      -0.02442944422364235
+    ],
+    "max_abs_tolerance": 0.0001,
+    "passed": true
+  }
+}

@@ -152,6 +152,380 @@
         }
       ],
       "notes": "Original-resolution duplicate inspection and machine-readable exclusion manifest."
+    },
+    {
+      "run_id": "m2_onnx_smoke_export",
+      "timestamp_utc": "2026-11-28T13:12:39.728378+00:00",
+      "git_sha": "ac0d5f97c25fc7b91fbcf3317fec7f5d63e7d25f",
+      "config_hash": "c368e0a8e44a62b8eb59399d3e1af93b58333d06738bf8209f0e66cf530edb6a",
+      "data_manifest_hash": "8c6a46e6885236b80542e69c177ee49ddc871e946870e716c745f80f7a1e7aed",
+      "seeds": [
+        2026
+      ],
+      "package_versions": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "timm": "1.0.31",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "onnxscript": "0.7.2",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "opencv-python-headless": "4.14.0.94",
+        "pillow": "12.3.0"
+      },
+      "artifacts": [
+        {
+          "path": "results/m2_onnx_smoke_report.json",
+          "sha256": "5915095e28be3440bb3199429da6fe8b132445565486fdbb2194ed0d6b1925b2"
+        }
+      ],
+      "notes": "Randomly initialized EfficientNet-B0 5-class ONNX export and PyTorch vs ONNX Runtime Python parity check (smoke test only)."
+    },
+    {
+      "run_id": "m2_training_smoke",
+      "timestamp_utc": "2026-11-28T13:24:15.445884+00:00",
+      "git_sha": "ac0d5f97c25fc7b91fbcf3317fec7f5d63e7d25f",
+      "config_hash": "c98c74dabb00fe3ed2cab00e3242c3048652f2ee3e213c534acac000a92ef669",
+      "data_manifest_hash": "eacc3d71c2285e4f01d4a0f84b2bbb010ace77b2440b0a07e2b8bf4d30682720",
+      "seeds": [
+        2026
+      ],
+      "package_versions": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "timm": "1.0.31",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "onnxscript": "0.7.2",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "opencv-python-headless": "4.14.0.94",
+        "pillow": "12.3.0"
+      },
+      "artifacts": [
+        {
+          "path": "results/m2_training_smoke_report.json",
+          "sha256": "b27a7e5a648575b727e0eedb40eeb25401b44be5abfd09ee569fea9596f8cda9"
+        }
+      ],
+      "notes": "M2 Phase G 8-image 1-epoch training pipeline smoke test (not performance)."
+    },
+    {
+      "run_id": "m2_parity_audit_python",
+      "timestamp_utc": "2026-11-29T05:50:08.232328+00:00",
+      "git_sha": "ac0d5f97c25fc7b91fbcf3317fec7f5d63e7d25f",
+      "config_hash": "11feef5e96e2e8248ea2011dc7935f23e776f789cb5afcfb967219027686f09a",
+      "data_manifest_hash": "5542ff64c3995f3038b0ddd0617e528260e43ab1bf28594ef79bd79068014b0a",
+      "seeds": [
+        2026
+      ],
+      "package_versions": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "timm": "1.0.31",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "onnxscript": "0.7.2",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "opencv-python-headless": "4.14.0.94",
+        "pillow": "12.3.0"
+      },
+      "artifacts": [
+        {
+          "path": "results/m2_parity_audit_python.json",
+          "sha256": "8933a5b3688be5e2574e72d29dea289bffadc0e3477913658ea6ce3ec9533ffe"
+        }
+      ],
+      "notes": "Multi-input PyTorch vs ORT-Python parity audit (1280-d features & O(1) logits)."
+    },
+    {
+      "run_id": "m2_browser_onnx_smoke",
+      "timestamp_utc": "2026-11-29T05:50:38.580698+00:00",
+      "git_sha": "ac0d5f97c25fc7b91fbcf3317fec7f5d63e7d25f",
+      "config_hash": "c368e0a8e44a62b8eb59399d3e1af93b58333d06738bf8209f0e66cf530edb6a",
+      "data_manifest_hash": "8c6a46e6885236b80542e69c177ee49ddc871e946870e716c745f80f7a1e7aed",
+      "seeds": [
+        2026
+      ],
+      "package_versions": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "timm": "1.0.31",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "onnxscript": "0.7.2",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "opencv-python-headless": "4.14.0.94",
+        "pillow": "12.3.0"
+      },
+      "artifacts": [
+        {
+          "path": "results/m2_browser_smoke_report.json",
+          "sha256": "ff0b57dc8f758723a03bb525d9614820b7fba038f9cbe795079bef813e0a48f0"
+        }
+      ],
+      "notes": "Real Chrome ONNX Runtime Web WASM inference and numerical parity verification."
+    },
+    {
+      "run_id": "m2_parity_audit",
+      "timestamp_utc": "2026-11-29T05:50:38.633376+00:00",
+      "git_sha": "ac0d5f97c25fc7b91fbcf3317fec7f5d63e7d25f",
+      "config_hash": "11feef5e96e2e8248ea2011dc7935f23e776f789cb5afcfb967219027686f09a",
+      "data_manifest_hash": "5542ff64c3995f3038b0ddd0617e528260e43ab1bf28594ef79bd79068014b0a",
+      "seeds": [
+        2026
+      ],
+      "package_versions": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "timm": "1.0.31",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "onnxscript": "0.7.2",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "opencv-python-headless": "4.14.0.94",
+        "pillow": "12.3.0"
+      },
+      "artifacts": [
+        {
+          "path": "results/m2_parity_audit.json",
+          "sha256": "aa7c8cd56d7c3173b1686310736e037655f57ba2a841d3ad031afa58d5c81077"
+        }
+      ],
+      "notes": "Multi-input PyTorch / ORT-Python / Chrome ORT-Web 1280-d feature, O(1) logit, and +1e-3 negative control audit."
+    },
+    {
+      "run_id": "m3_dev_cache_512",
+      "timestamp_utc": "2026-11-29T06:10:02.828271+00:00",
+      "git_sha": "4a0f68e289911c75eee943a803b7d3da43dfcc30",
+      "config_hash": "c98c74dabb00fe3ed2cab00e3242c3048652f2ee3e213c534acac000a92ef669",
+      "data_manifest_hash": "a2819a8a4cab96b239c78dbf173b99c631411faf3ff330221f2a6c45ef4ffd70",
+      "seeds": [],
+      "package_versions": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "timm": "1.0.31",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "onnxscript": "0.7.2",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "opencv-python-headless": "4.14.0.94",
+        "pillow": "12.3.0"
+      },
+      "artifacts": [
+        {
+          "path": "results/m3_cache_summary.json",
+          "sha256": "259fe7ceede2c7d3fcfe5d45897daba3fad342b73a670d8e37d02c758dca20c1"
+        }
+      ],
+      "notes": "Deterministic 512x512 RGB PNG cache for effective_train (403 images)."
+    },
+    {
+      "run_id": "m3_cv_folds",
+      "timestamp_utc": "2026-11-29T06:10:16.593797+00:00",
+      "git_sha": "4a0f68e289911c75eee943a803b7d3da43dfcc30",
+      "config_hash": "9121a8424ac3eaa49d403a3edb812ed5a367c4497a894df4289b91d6d55bd869",
+      "data_manifest_hash": "eacc3d71c2285e4f01d4a0f84b2bbb010ace77b2440b0a07e2b8bf4d30682720",
+      "seeds": [
+        2026
+      ],
+      "package_versions": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "timm": "1.0.31",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "onnxscript": "0.7.2",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "opencv-python-headless": "4.14.0.94",
+        "pillow": "12.3.0"
+      },
+      "artifacts": [
+        {
+          "path": "configs/cv_folds_403_seed2026.json",
+          "sha256": "9121a8424ac3eaa49d403a3edb812ed5a367c4497a894df4289b91d6d55bd869"
+        },
+        {
+          "path": "results/m3_cv_folds_summary.json",
+          "sha256": "72e825bb96585059af2a5394fd144a385d5bd6d34ece592de4896377ae4d0d4e"
+        }
+      ],
+      "notes": "Stratified 5-fold image-level CV manifests on effective_train (N=403)."
+    },
+    {
+      "run_id": "m3_exp_a_frozen_logreg",
+      "timestamp_utc": "2026-11-29T06:17:25.228533+00:00",
+      "git_sha": "4a0f68e289911c75eee943a803b7d3da43dfcc30",
+      "config_hash": "9121a8424ac3eaa49d403a3edb812ed5a367c4497a894df4289b91d6d55bd869",
+      "data_manifest_hash": "a2819a8a4cab96b239c78dbf173b99c631411faf3ff330221f2a6c45ef4ffd70",
+      "seeds": [
+        2026
+      ],
+      "package_versions": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "timm": "1.0.31",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "onnxscript": "0.7.2",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "opencv-python-headless": "4.14.0.94",
+        "pillow": "12.3.0"
+      },
+      "artifacts": [
+        {
+          "path": "results/m3_exp_a_report.json",
+          "sha256": "9646452bdab44a36ecf0646adafdb1c52cf5ecc9a1cecf28e319c996547f7435"
+        },
+        {
+          "path": "results/m3_exp_a_oof.csv",
+          "sha256": "1217db8168366e3ebda33d41ab23607857b2d7a0c6fa7c14a525b2e63206a7d7"
+        }
+      ],
+      "notes": "M3 Experiment A: Frozen ImageNet EfficientNet-B0 features + 5-fold balanced Logistic Regression."
+    },
+    {
+      "run_id": "m4_quality_diagnostics",
+      "timestamp_utc": "2026-11-30T07:10:46.277670+00:00",
+      "git_sha": "4a0f68e289911c75eee943a803b7d3da43dfcc30",
+      "config_hash": "276d95100ba0a7261aea0560ce1e821828ea927ab4a70ae4c147b9b2c4310164",
+      "data_manifest_hash": "a2819a8a4cab96b239c78dbf173b99c631411faf3ff330221f2a6c45ef4ffd70",
+      "seeds": [],
+      "package_versions": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "timm": "1.0.31",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "onnxscript": "0.7.2",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "opencv-python-headless": "4.14.0.94",
+        "pillow": "12.3.0"
+      },
+      "artifacts": [
+        {
+          "path": "results/m4_quality_diagnostics_summary.json",
+          "sha256": "1a126bfaaa3b2d6a6fd05d596b6335532817ad0b2e25d6f7a59065c3c87c0f2d"
+        },
+        {
+          "path": "results/m4_quality_diagnostics_dev.csv",
+          "sha256": "82715480aaf9e7bb04fc681af1b625dec4d2729b0ae11713cc4e403feb8eac55"
+        },
+        {
+          "path": "results/figures/m4_quality_distributions.png",
+          "sha256": "42811b4463214e15b686eead887b2053283eaf2e620d7d51184bc86496de9a4c"
+        }
+      ],
+      "notes": "M4 Phase H non-learned image-quality signal heuristics on effective_train cache."
+    },
+    {
+      "run_id": "m3_exp_b_finetuned_efficientnet_b0",
+      "timestamp_utc": "2026-11-30T09:36:43.933279+00:00",
+      "git_sha": "4a0f68e289911c75eee943a803b7d3da43dfcc30",
+      "config_hash": "ecd43685b964a7fd672addbbcdce2d0adf0c2ce5fe884e991d9d3d4fb4678920",
+      "data_manifest_hash": "a2819a8a4cab96b239c78dbf173b99c631411faf3ff330221f2a6c45ef4ffd70",
+      "seeds": [
+        2026
+      ],
+      "package_versions": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "timm": "1.0.31",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "onnxscript": "0.7.2",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "opencv-python-headless": "4.14.0.94",
+        "pillow": "12.3.0"
+      },
+      "artifacts": [
+        {
+          "path": "results/m3_exp_b_report.json",
+          "sha256": "92968407982172e8b9c9a964f11c9e32066bbedd7cd50d52cc83b3046fd418a6"
+        },
+        {
+          "path": "results/m3_exp_b_oof.csv",
+          "sha256": "961bec29114776f318cd47fda91fa009e454a558e18fda50a9f07f6c099db23f"
+        }
+      ],
+      "notes": "M3 Experiment B: 5-fold fine-tuned ImageNet EfficientNet-B0 with weighted CE."
+    },
+    {
+      "run_id": "m4_calibration_selective",
+      "timestamp_utc": "2026-11-30T09:37:24.943752+00:00",
+      "git_sha": "4a0f68e289911c75eee943a803b7d3da43dfcc30",
+      "config_hash": "6f72aa98c8583bfba646168e6decd60f08e8625c51d9df40374e43148f7edb8b",
+      "data_manifest_hash": "a2819a8a4cab96b239c78dbf173b99c631411faf3ff330221f2a6c45ef4ffd70",
+      "seeds": [
+        2026
+      ],
+      "package_versions": {
+        "torch": "2.15.0",
+        "torchvision": "0.29.2",
+        "timm": "1.0.31",
+        "onnx": "1.23.2",
+        "onnxruntime": "1.32.0",
+        "onnxscript": "0.7.2",
+        "scikit-learn": "1.9.1",
+        "numpy": "2.5.5",
+        "pandas": "3.1.1",
+        "opencv-python-headless": "4.14.0.94",
+        "pillow": "12.3.0"
+      },
+      "artifacts": [
+        {
+          "path": "results/m3_model_comparison.json",
+          "sha256": "74899f4774301e2d0c903956744bc58268335aaabd24d23fccf2da6788f2b7ee"
+        },
+        {
+          "path": "results/m4_calibration_selective_report.json",
+          "sha256": "1fcdb939428270ae9be6703fca8f6d9dca7821f28ccd92ac16ccc37629beecd8"
+        },
+        {
+          "path": "results/m4_oof_calibrated_exp_a.csv",
+          "sha256": "a3534ad0f07dfcfe3e9f4881df7782c7af58668e91fb6cc217a6ed6fe357fa5c"
+        },
+        {
+          "path": "results/m4_oof_calibrated_exp_b.csv",
+          "sha256": "d0face135f57160375fd220799b61c0d96ed5c310be5569a30c11c321ffa175e"
+        },
+        {
+          "path": "configs/m4_frozen_dev_policy.json",
+          "sha256": "e3d38159ebbab13b64d35b68d838bd1c809841ecb61d6a34db85bff3ec16d09f"
+        },
+        {
+          "path": "results/figures/m4_reliability_diagram.png",
+          "sha256": "e3f4540b35f620b493e1d1d4370657aaad4bc9a82e9aec72b16e7b25bf0d3598"
+        },
+        {
+          "path": "results/figures/m4_confidence_histogram.png",
+          "sha256": "5e7b2888cd5bed1e0e587c5f05428a3baa36bf402634837aeded0a8e91dfe692"
+        },
+        {
+          "path": "results/figures/m4_risk_coverage.png",
+          "sha256": "a6eb6713deb2ce2dc090c150c0c714217c8628696da140f61f49f224c0f4f5e8"
+        }
+      ],
+      "notes": "M4 temperature scaling, ECE, reliability diagrams, and selective prediction on OOF."
     }
   ]
 }

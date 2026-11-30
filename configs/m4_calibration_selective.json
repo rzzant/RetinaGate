@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "seed": 2026,
+  "ece_binning": "equal_mass_quantile",
+  "ece_n_bins": 10,
+  "temperature_bounds": [0.05, 10.0],
+  "uncertainty_score": "1 - abs(2 * p_referable - 1)",
+  "referable_decision_threshold": 0.5,
+  "abstention_selection_rule": {
+    "description": "Among development OOF operating points with coverage >= 0.60 and selective_risk <= 0.03, choose the highest coverage; otherwise choose the operating point with coverage closest to 0.80.",
+    "min_coverage": 0.60,
+    "target_max_selective_risk": 0.03,
+    "fallback_target_coverage": 0.80
+  }
+}

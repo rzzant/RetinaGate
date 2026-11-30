@@ -9,7 +9,17 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
-SCAN_DIRS = ["docs", "web/src", "src", "README.md", "DATASET_AND_FEASIBILITY.md", "DEPLOY.md"]
+SCAN_DIRS = [
+    "docs",
+    "web/src",
+    "web/onnx-smoke/src",
+    "web/onnx-smoke/index.html",
+    "src",
+    "README.md",
+    "EXPERIMENTS.md",
+    "DATASET_AND_FEASIBILITY.md",
+    "DEPLOY.md",
+]
 EXCLUDED_FILES = {
     REPO_ROOT / "docs" / "AGENT_RULES.md",
     REPO_ROOT / "docs" / "PROTOCOL.md",

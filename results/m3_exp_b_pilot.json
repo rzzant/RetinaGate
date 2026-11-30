@@ -1,0 +1,21 @@
+{
+  "pilot_only": true,
+  "device": "mps",
+  "batch_size": 4,
+  "grad_accum_steps": 2,
+  "fold": 0,
+  "epochs": 1,
+  "elapsed_seconds": 171.07,
+  "estimated_total_5fold_minutes": 114.05,
+  "prior_bs8_swap_pilot_seconds": 2703.31,
+  "history": [
+    {
+      "epoch": 1,
+      "train_weighted_ce": 1.38979,
+      "val_ce_loss": 1.13125,
+      "val_referable_auroc": 0.91176,
+      "val_qwk": 0.6963,
+      "epoch_seconds": 170.88
+    }
+  ]
+}

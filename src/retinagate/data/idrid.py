@@ -243,3 +243,12 @@ class IDRiDAdapter:
         if partition in DEV_ROLES:
             verify_dev_records_clean(records, self.manifest)
         return records
+
+    def load_test_identifiers_only(self) -> list[tuple[str, str]]:
+        """Return (canonical_id, sha256) pairs for test images without reading labels or pixels."""
+        base = self._base_dir()
+        img_dir = base / "1. Original Images" / "b. Testing Set"
+        return [
+            (f"test/{p.stem}", sha256_file(p))
+            for p in sorted(img_dir.glob("*.jpg"))
+        ]

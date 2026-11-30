@@ -1,0 +1,89 @@
+{
+  "verification_mode": "automated_playwright_chrome_headless",
+  "browser_name": "Google Chrome",
+  "browser_version": "158.0.8127.37",
+  "os_platform": "darwin arm64",
+  "served_url": "http://127.0.0.1:4173/",
+  "runtime_versions": {
+    "onnxruntime_web": "1.31.1",
+    "onnxruntime_web_published_utc": "2026-10-26T20:01:38.254Z",
+    "onnxruntime_python": "1.32.0",
+    "version_difference_note": "onnxruntime-web 1.31.1 (published 2026-10-26, >=14 days old) is pinned separately from Python onnxruntime 1.32.0; both implement ONNX opset 18 and pass cross-runtime numerical parity."
+  },
+  "network_audit": {
+    "total_requests": 8,
+    "external_requests": [],
+    "non_get_requests": [],
+    "failed_requests": [],
+    "http_errors": [],
+    "same_origin_only": true
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "disclaimer_present": true,
+  "status_text": "ONNX Runtime Web WASM inference and numerical parity verification PASSED.",
+  "smoke_result": {
+    "ok": true,
+    "modelLoaded": true,
+    "runtimeProvider": "wasm",
+    "wasmNumThreads": 1,
+    "weightsProvenance": "random_init_untrained_smoke_only",
+    "ortWebVersion": "1.31.1",
+    "inputShape": [
+      1,
+      3,
+      512,
+      512
+    ],
+    "outputShape": [
+      1,
+      5
+    ],
+    "inferenceSuccessful": true,
+    "allFinite": true,
+    "modelSizeBytes": 16465750,
+    "modelSizeMiB": 15.703,
+    "fetchTimeMs": 2185.6,
+    "sessionCreateTimeMs": 1687.1,
+    "totalModelLoadTimeMs": 3872.7,
+    "firstInferenceTimeMs": 635.3,
+    "warmupRuns": 3,
+    "measuredRuns": 15,
+    "warmLatenciesMs": [
+      434.5,
+      398.3,
+      521.1,
+      921.7,
+      412.5,
+      482.4,
+      464.3,
+      466,
+      374.7,
+      470.8,
+      730.8,
+      754.9,
+      580.4,
+      600.6,
+      469.4
+    ],
+    "medianLatencyMs": 470.8,
+    "p95LatencyMs": 921.7,
+    "minLatencyMs": 374.7,
+    "maxLatencyMs": 921.7,
+    "tolerance": 0.0001,
+    "maxAbsDiffVsPyTorch": 0,
+    "meanAbsDiffVsPyTorch": 0,
+    "maxAbsDiffVsOrtPython": 0,
+    "meanAbsDiffVsOrtPython": 0,
+    "parityPassed": true,
+    "browserLogits": [
+      0.0064341104589402676,
+      -0.01089825201779604,
+      -0.0066284495405852795,
+      0.017749302089214325,
+      -0.02442944422364235
+    ],
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "crossOriginIsolated": false
+  }
+}
