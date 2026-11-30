@@ -88,3 +88,14 @@ All models share the exact 5-fold CV split and `preprocess_spec.json` (`512 × 5
 
 - CAM visualisation only, labelled *"attention map, not lesion localisation"*.
 - Must pass a parameter-randomisation sanity check (attention maps degrade when model weights are randomised).
+
+---
+
+## Protocol-Deviation Addendum (2026-11-30): Section 3 Head vs. M3 Exp B & M5 Scope
+
+The original protocol specification in Sections 1–7 above is preserved verbatim and unmodified.
+
+- **Pre-registered Section 3 architecture:** Section 3 originally registered an ordinal CORAL head (shared linear feature vector with 4 ordered biases yielding $P(\text{grade} \ge k)$ for $k \in \{1,2,3,4\}$) as the primary head and a 5-class cross-entropy head as Baseline B.
+- **Actual M3 and M4 implementation:** M3 did not implement or train a CORAL ordinal head. Instead, M3 trained `M3 Exp A` (frozen ImageNet EfficientNet-B0 features + `LogisticRegression`) and `M3 Exp B` (`torchvision.models.efficientnet_b0` fine-tuned with inverse-frequency weighted 5-class cross-entropy over ICDR grades `[0, 1, 2, 3, 4]`, deriving referable probability as $P(\text{grade} \ge 2) = \sum_{c=2}^{4} \text{softmax}(\text{logits})_c$). M4 calibration ($T_f$ and pooled $T$) and exploratory uncertainty thresholding were computed strictly on `M3 Exp B`.
+- **M5 controlled-corruption evaluation scope:** The M5 controlled-corruption evaluation (`scripts/run_m5_corruption_eval.py`, `src/retinagate/evaluation/m5_corruptions.py`) evaluates strictly the actual five-class weighted cross-entropy `M3 Exp B` fold checkpoints (`artifacts/m3_exp_b/fold_{0..4}_best.pt`). M5 does **not** evaluate the originally specified CORAL ordinal model, which remains unimplemented and untested under controlled corruptions.
+- **Reporting discipline:** M5 reports (`results/m5/m5_smoke_report.json`, `results/m5/m5_robustness_report.json`) explicitly label the experiment as the 5-class weighted-CE (`M3 Exp B`) robustness evaluation (`coral_evaluated: false`), embed `ProtocolDiscrepancyNote` in provenance, and never describe `M3 Exp B` as CORAL.

@@ -35,6 +35,9 @@ dist/
 *.ckpt
 *.onnx
 *.onnx.data
+results/m5/m5_smoke_report.json
+results/m5/m5_error_report.json
+results/m5/folds/
 
 # Secrets, OS, and temporary artifacts
 .DS_Store
