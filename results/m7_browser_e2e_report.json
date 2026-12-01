@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "milestone": "M7_BROWSER_E2E_AND_PARITY",
+  "browser_name": "Google Chrome",
+  "browser_version": "158.0.8127.37",
+  "os_platform": "darwin arm64",
+  "served_url": "http://127.0.0.1:4174/",
+  "e2e_passed": true,
+  "privacy_and_security": {
+    "csp_meta_present": true,
+    "csp_content": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none';",
+    "total_online_requests": 42,
+    "external_requests": 0,
+    "non_get_requests": 0,
+    "failed_requests": 0,
+    "http_errors": 0,
+    "console_errors": [],
+    "page_errors": [],
+    "storage_persistence": {
+      "localStorageLength": 0,
+      "sessionStorageLength": 0,
+      "indexedDbCount": 0
+    }
+  },
+  "navigation_and_inference": {
+    "disclaimer_verified": true,
+    "evidence_gallery_all_16_loaded": true,
+    "upload_g4_decision": "ANSWER (u = 0.0349 vs τ = 0.3143)",
+    "upload_g4_p_ref": "98.3%",
+    "sample_g0_p_ref": "6.0%",
+    "cam_canvas_rendered": true,
+    "corrupt_file_error_handled": true
+  },
+  "offline_reload": {
+    "service_worker_ready": true,
+    "offline_sample_decision": "ANSWER (u = 0.1195 vs τ = 0.3143)",
+    "passed": true
+  },
+  "audit_diagnostics": {
+    "audit_failed_requests": [],
+    "audit_http_errors": [],
+    "audit_errors": [],
+    "audit_external_requests": []
+  },
+  "browser_python_parity_audit": {
+    "ok": true,
+    "mode": "audit",
+    "tolerance": 0.0001,
+    "allProbesPassed": true,
+    "probes": {
+      "dev_g0": {
+        "allFinite": true,
+        "logitsShape": [
+          1,
+          5
+        ],
+        "camShape": [
+          1,
+          5,
+          16,
+          16
+        ],
+        "latencyMs": 246.2,
+        "browserLogits": [
+          4.5950164794921875,
+          -0.13662052154541016,
+          1.1582915782928467,
+          -2.4286930561065674,
+          -4.132243633270264
+        ],
+        "vsPyTorch": {
+          "maxAbsDiff": 0.000010967254638671875,
+          "meanAbsDiff": 0.0000060409307479858395
+        },
+        "vsOrtPython": {
+          "maxAbsDiff": 0.000002115964889526367,
+          "meanAbsDiff": 0.0000013530254364013671
+        },
+        "strictLogit1e4Passed": true,
+        "calibratedProbMaxAbsDiff": 1.91915259128983e-7,
+        "referableProbAbsDiff": 7.862955915538539e-8,
+        "gradeMatch": true,
+        "decisionMatch": true,
+        "passed": true
+      },
+      "dev_g2": {
+        "allFinite": true,
+        "logitsShape": [
+          1,
+          5
+        ],
+        "camShape": [
+          1,
+          5,
+          16,
+          16
+        ],
+        "latencyMs": 210.1,
+        "browserLogits": [
+          -0.27329444885253906,
+          -3.4822335243225098,
+          2.8191094398498535,
+          0.44965705275535583,
+          -2.2126431465148926
+        ],
+        "vsPyTorch": {
+          "maxAbsDiff": 0.000005781650543212891,
+          "meanAbsDiff": 0.000004845857620239258
+        },
+        "vsOrtPython": {
+          "maxAbsDiff": 0.0000050067901611328125,
+          "meanAbsDiff": 0.0000030040740966796874
+        },
+        "strictLogit1e4Passed": true,
+        "calibratedProbMaxAbsDiff": 3.987206339955973e-7,
+        "referableProbAbsDiff": 4.2009705880641235e-7,
+        "gradeMatch": true,
+        "decisionMatch": true,
+        "passed": true
+      },
+      "dev_g4": {
+        "allFinite": true,
+        "logitsShape": [
+          1,
+          5
+        ],
+        "camShape": [
+          1,
+          5,
+          16,
+          16
+        ],
+        "latencyMs": 211.5,
+        "browserLogits": [
+          -0.5848742723464966,
+          -2.0419607162475586,
+          1.0355454683303833,
+          -0.5467283725738525,
+          0.10334862023591995
+        ],
+        "vsPyTorch": {
+          "maxAbsDiff": 0.0000054836273193359375,
+          "meanAbsDiff": 0.000002668797969818115
+        },
+        "vsOrtPython": {
+          "maxAbsDiff": 0.000003680586814880371,
+          "meanAbsDiff": 0.0000018805265426635743
+        },
+        "strictLogit1e4Passed": true,
+        "calibratedProbMaxAbsDiff": 0.0000013393446502973916,
+        "referableProbAbsDiff": 3.414553186864566e-7,
+        "gradeMatch": true,
+        "decisionMatch": true,
+        "passed": true
+      },
+      "synthetic_noise": {
+        "allFinite": true,
+        "logitsShape": [
+          1,
+          5
+        ],
+        "camShape": [
+          1,
+          5,
+          16,
+          16
+        ],
+        "latencyMs": 197.2,
+        "browserLogits": [
+          0.4585476219654083,
+          0.777536928653717,
+          -0.041712552309036255,
+          -0.1233065128326416,
+          0.2623194456100464
+        ],
+        "vsPyTorch": {
+          "maxAbsDiff": 0.00001901388168334961,
+          "meanAbsDiff": 0.000010420382022857665
+        },
+        "vsOrtPython": {
+          "maxAbsDiff": 0.0000068247318267822266,
+          "meanAbsDiff": 0.000002853572368621826
+        },
+        "strictLogit1e4Passed": true,
+        "calibratedProbMaxAbsDiff": 0.000003651278100480493,
+        "referableProbAbsDiff": 0.000001986289093036664,
+        "gradeMatch": true,
+        "decisionMatch": true,
+        "passed": true
+      }
+    },
+    "negativeControl": {
+      "perturbation": "+1e-3 uniform on synthetic_noise",
+      "vsCleanPyTorch": {
+        "maxAbsDiff": 0.013835422694683075,
+        "meanAbsDiff": 0.00819685161113739
+      },
+      "vsPerturbedPyTorch": {
+        "maxAbsDiff": 0.000014424324035644531,
+        "meanAbsDiff": 0.000009213387966156005
+      },
+      "negativeControlFailedParity": true
+    }
+  }
+}

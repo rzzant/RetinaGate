@@ -18,6 +18,11 @@ web/*/dist/
 web/onnx-smoke/public/ort/
 web/onnx-smoke/public/audit/
 web/onnx-smoke/public/reference_*
+web/public/ort/
+web/public/models/
+web/public/audit/
+web/public/gallery/
+web/public/data/
 dist/
 .vite/
 
