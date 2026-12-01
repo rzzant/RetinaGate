@@ -5,7 +5,9 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Any
 
+import torch
 import torch.nn as nn
+import torch.nn.functional as F
 from torchvision.models import EfficientNet_B0_Weights, efficientnet_b0
 
 DR_CLASS_ORDER: tuple[int, ...] = (0, 1, 2, 3, 4)
@@ -68,3 +70,21 @@ def build_efficientnet_b0(num_classes: int = 5, pretrained: bool = False) -> nn.
         nn.Linear(in_features, num_classes),
     )
     return model
+
+
+class EfficientNetB0WithCAM(nn.Module):
+    """Wrap EfficientNet-B0 to emit exact logits and spatial CAM maps [B, C, H, W]."""
+
+    def __init__(self, base_model: nn.Module) -> None:
+        super().__init__()
+        self.base = base_model
+
+    def forward(self, x: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        spatial = self.base.features(x)
+        pooled = torch.flatten(self.base.avgpool(spatial), 1)
+        logits = self.base.classifier(pooled)
+        linear = self.base.classifier[1]
+        num_classes, in_features = linear.weight.shape
+        cam_weight = linear.weight.view(num_classes, in_features, 1, 1)
+        cam_maps = F.conv2d(spatial, cam_weight, bias=None)
+        return logits, cam_maps

@@ -6,6 +6,7 @@ from retinagate.models.efficientnet import (
     IMAGENET_MEAN,
     IMAGENET_STD,
     MODEL_SPEC,
+    EfficientNetB0WithCAM,
     ModelSpec,
     build_efficientnet_b0,
 )
@@ -13,6 +14,7 @@ from retinagate.models.efficientnet import (
 __all__ = [
     "DR_CLASS_NAMES",
     "DR_CLASS_ORDER",
+    "EfficientNetB0WithCAM",
     "IMAGENET_MEAN",
     "IMAGENET_STD",
     "MODEL_SPEC",

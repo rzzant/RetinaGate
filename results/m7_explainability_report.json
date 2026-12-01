@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "milestone": "M7_EXPLAINABILITY_CAM",
+  "git_sha": "c0f49f3a715ef0ac17ca1f7e57fcb76ae96f4a3d",
+  "seed": 2026,
+  "checkpoint_path": "artifacts/m3_exp_b/fold_3_best.pt",
+  "checkpoint_sha256": "da96918412150b7d47222c1f6add5bca6801588b1b795a0ff2c2e451d5be89f6",
+  "onnx_path": "artifacts/m7_final/retinagate_exp_b_fold3_fp32.onnx",
+  "onnx_sha256": "723b4e59f18d2915a0a8185d4c88480ce606c5fe1a80cdca6ebe4f9aee6d8156",
+  "cam_method": "Exact CAM over 16x16 EfficientNet-B0 features (linear classifier weights); attention map, not lesion localisation.",
+  "limitations": [
+    "16x16 spatial resolution (32x downsampling of 512x512) shows coarse region attention, not pixel-level microaneurysm or exudate localisation.",
+    "CAM highlights linear evidence for the target logit and does not constitute clinical lesion proof or causality."
+  ],
+  "parameter_randomisation_sanity_check": {
+    "method": "Exact CAM (attention map, not lesion localisation)",
+    "sanity_check_passed": true,
+    "classifier_head_randomised": {
+      "n_images": 8,
+      "mean_abs_pearson_r": 0.36088913469188044,
+      "max_abs_pearson_r": 0.8826643511035549,
+      "mean_abs_spearman_rho": 0.2733672046785892,
+      "mean_top20_iou": 0.3033507271307229
+    },
+    "full_network_randomised": {
+      "n_images": 8,
+      "mean_abs_pearson_r": 0.09909444562022982,
+      "max_abs_pearson_r": 0.3010898328442719,
+      "mean_abs_spearman_rho": 0.08292806148979333,
+      "mean_top20_iou": 0.1553121440206109
+    },
+    "per_image_head_randomised": [
+      {
+        "pearson_r": 0.579797021145702,
+        "spearman_rho": 0.3011334464157731,
+        "top20_iou": 0.5
+      },
+      {
+        "pearson_r": 0.8826643511035549,
+        "spearman_rho": 0.6239575412003582,
+        "top20_iou": 0.6190476190476191
+      },
+      {
+        "pearson_r": -0.007193183645086319,
+        "spearman_rho": -0.23275513896017566,
+        "top20_iou": 0.07368421052631578
+      },
+      {
+        "pearson_r": 0.8136137502575459,
+        "spearman_rho": 0.39625622455297127,
+        "top20_iou": 0.5
+      },
+      {
+        "pearson_r": 0.08807155309101146,
+        "spearman_rho": 0.4365461508347928,
+        "top20_iou": 0.2289156626506024
+      },
+      {
+        "pearson_r": 0.34828258393368583,
+        "spearman_rho": 0.04342325930422896,
+        "top20_iou": 0.2
+      },
+      {
+        "pearson_r": 0.1188796017990676,
+        "spearman_rho": -0.14498901211762705,
+        "top20_iou": 0.1590909090909091
+      },
+      {
+        "pearson_r": -0.04861103255938932,
+        "spearman_rho": -0.007876864042786976,
+        "top20_iou": 0.14606741573033707
+      }
+    ],
+    "per_image_full_randomised": [
+      {
+        "pearson_r": -0.29394524605549077,
+        "spearman_rho": -0.30786381037809396,
+        "top20_iou": 0.0
+      },
+      {
+        "pearson_r": 0.0,
+        "spearman_rho": 0.0,
+        "top20_iou": 0.1724137931034483
+      },
+      {
+        "pearson_r": 0.0,
+        "spearman_rho": 0.0,
+        "top20_iou": 0.2911392405063291
+      },
+      {
+        "pearson_r": -0.19772048606207593,
+        "spearman_rho": -0.04787101194144977,
+        "top20_iou": 0.0
+      },
+      {
+        "pearson_r": 0.0,
+        "spearman_rho": 0.0,
+        "top20_iou": 0.24390243902439024
+      },
+      {
+        "pearson_r": -0.3010898328442719,
+        "spearman_rho": -0.3076896695988029,
+        "top20_iou": 0.0
+      },
+      {
+        "pearson_r": 0.0,
+        "spearman_rho": 0.0,
+        "top20_iou": 0.24390243902439024
+      },
+      {
+        "pearson_r": 0.0,
+        "spearman_rho": 0.0,
+        "top20_iou": 0.2911392405063291
+      }
+    ]
+  },
+  "development_gallery": [
+    {
+      "slot": "success_clean_g0",
+      "group": "success",
+      "canonical_id": "train/IDRiD_255",
+      "source_sha256": "f053bbe51aeaf0a9d56aeece1dfedad0e3b97b6a06bf17b203c8ff7fb5b54983",
+      "dataset_attribution": "IDRiD (CC BY 4.0, DOI 10.21227/H25W98), Fold 3 dev split",
+      "corruption_family": "clean",
+      "severity": 0,
+      "true_dr_grade": 0,
+      "true_referable": false,
+      "pred_dr_grade": 0,
+      "calibrated_p_referable": 0.005952,
+      "pred_referable": false,
+      "uncertainty_referable": 0.011905,
+      "abstained": false,
+      "referable_correct": true,
+      "attention_label": "attention map, not lesion localisation",
+      "orig_image_path": "results/m7_gallery/success_clean_g0_orig.png",
+      "cam_image_path": "results/m7_gallery/success_clean_g0_cam.png",
+      "max_logit_diff_vs_onnx": 9.059906005859375e-06,
+      "max_cam_diff_vs_onnx": 4.1961669921875e-05
+    },
+    {
+      "slot": "success_clean_g4",
+      "group": "success",
+      "canonical_id": "train/IDRiD_392",
+      "source_sha256": "b6aa53c9dfd14ecce431b109a62b06fe143413f6c379aec955d8494235425453",
+      "dataset_attribution": "IDRiD (CC BY 4.0, DOI 10.21227/H25W98), Fold 3 dev split",
+      "corruption_family": "clean",
+      "severity": 0,
+      "true_dr_grade": 4,
+      "true_referable": true,
+      "pred_dr_grade": 4,
+      "calibrated_p_referable": 0.999489,
+      "pred_referable": true,
+      "uncertainty_referable": 0.001022,
+      "abstained": false,
+      "referable_correct": true,
+      "attention_label": "attention map, not lesion localisation",
+      "orig_image_path": "results/m7_gallery/success_clean_g4_orig.png",
+      "cam_image_path": "results/m7_gallery/success_clean_g4_cam.png",
+      "max_logit_diff_vs_onnx": 8.463859558105469e-06,
+      "max_cam_diff_vs_onnx": 0.000164031982421875
+    },
+    {
+      "slot": "success_clean_g2",
+      "group": "success",
+      "canonical_id": "train/IDRiD_048",
+      "source_sha256": "12f96bdee7ba61d3549caa28fe9f21a23432f47275ab21b4f1a519545629d717",
+      "dataset_attribution": "IDRiD (CC BY 4.0, DOI 10.21227/H25W98), Fold 3 dev split",
+      "corruption_family": "clean",
+      "severity": 0,
+      "true_dr_grade": 2,
+      "true_referable": true,
+      "pred_dr_grade": 2,
+      "calibrated_p_referable": 0.998736,
+      "pred_referable": true,
+      "uncertainty_referable": 0.002528,
+      "abstained": false,
+      "referable_correct": true,
+      "attention_label": "attention map, not lesion localisation",
+      "orig_image_path": "results/m7_gallery/success_clean_g2_orig.png",
+      "cam_image_path": "results/m7_gallery/success_clean_g2_cam.png",
+      "max_logit_diff_vs_onnx": 1.5974044799804688e-05,
+      "max_cam_diff_vs_onnx": 0.00019073486328125
+    },
+    {
+      "slot": "success_clean_abstained",
+      "group": "success",
+      "canonical_id": "train/IDRiD_153",
+      "source_sha256": "41c07c5695b20da20e5401286ac552a5cfc692649d8c4d7bce5ab48e0d141bff",
+      "dataset_attribution": "IDRiD (CC BY 4.0, DOI 10.21227/H25W98), Fold 3 dev split",
+      "corruption_family": "clean",
+      "severity": 0,
+      "true_dr_grade": 0,
+      "true_referable": false,
+      "pred_dr_grade": 0,
+      "calibrated_p_referable": 0.476004,
+      "pred_referable": false,
+      "uncertainty_referable": 0.952007,
+      "abstained": true,
+      "referable_correct": true,
+      "attention_label": "attention map, not lesion localisation",
+      "orig_image_path": "results/m7_gallery/success_clean_abstained_orig.png",
+      "cam_image_path": "results/m7_gallery/success_clean_abstained_cam.png",
+      "max_logit_diff_vs_onnx": 1.0848045349121094e-05,
+      "max_cam_diff_vs_onnx": 0.0001316070556640625
+    },
+    {
+      "slot": "failure_clean_referable",
+      "group": "failure",
+      "canonical_id": "train/IDRiD_203",
+      "source_sha256": "26ccd5c312aa81048f93ffa502a781b53fb26c54eaf7b17aa9325bfdfae7dac6",
+      "dataset_attribution": "IDRiD (CC BY 4.0, DOI 10.21227/H25W98), Fold 3 dev split",
+      "corruption_family": "clean",
+      "severity": 0,
+      "true_dr_grade": 1,
+      "true_referable": false,
+      "pred_dr_grade": 2,
+      "calibrated_p_referable": 0.885231,
+      "pred_referable": true,
+      "uncertainty_referable": 0.229537,
+      "abstained": false,
+      "referable_correct": false,
+      "attention_label": "attention map, not lesion localisation",
+      "orig_image_path": "results/m7_gallery/failure_clean_referable_orig.png",
+      "cam_image_path": "results/m7_gallery/failure_clean_referable_cam.png",
+      "max_logit_diff_vs_onnx": 4.291534423828125e-06,
+      "max_cam_diff_vs_onnx": 0.00011444091796875
+    },
+    {
+      "slot": "failure_clean_multiclass",
+      "group": "failure",
+      "canonical_id": "train/IDRiD_311",
+      "source_sha256": "c82b4b75641f835cd70dffb43a02bd5d76057b81e5365fcab83c553850f841a3",
+      "dataset_attribution": "IDRiD (CC BY 4.0, DOI 10.21227/H25W98), Fold 3 dev split",
+      "corruption_family": "clean",
+      "severity": 0,
+      "true_dr_grade": 2,
+      "true_referable": true,
+      "pred_dr_grade": 0,
+      "calibrated_p_referable": 0.207071,
+      "pred_referable": false,
+      "uncertainty_referable": 0.414141,
+      "abstained": true,
+      "referable_correct": false,
+      "attention_label": "attention map, not lesion localisation",
+      "orig_image_path": "results/m7_gallery/failure_clean_multiclass_orig.png",
+      "cam_image_path": "results/m7_gallery/failure_clean_multiclass_cam.png",
+      "max_logit_diff_vs_onnx": 5.7220458984375e-06,
+      "max_cam_diff_vs_onnx": 8.58306884765625e-05
+    },
+    {
+      "slot": "failure_gaussian_blur_s4",
+      "group": "failure",
+      "canonical_id": "train/IDRiD_300",
+      "source_sha256": "e58cf480aef51b4b65797e83ccd81f219e5caf1b2d5a89a43e311784c8b132dc",
+      "dataset_attribution": "IDRiD (CC BY 4.0, DOI 10.21227/H25W98), Fold 3 dev split",
+      "corruption_family": "gaussian_blur",
+      "severity": 4,
+      "true_dr_grade": 2,
+      "true_referable": true,
+      "pred_dr_grade": 0,
+      "calibrated_p_referable": 0.179372,
+      "pred_referable": false,
+      "uncertainty_referable": 0.358745,
+      "abstained": true,
+      "referable_correct": false,
+      "attention_label": "attention map, not lesion localisation",
+      "orig_image_path": "results/m7_gallery/failure_gaussian_blur_s4_orig.png",
+      "cam_image_path": "results/m7_gallery/failure_gaussian_blur_s4_cam.png",
+      "max_logit_diff_vs_onnx": 1.6689300537109375e-06,
+      "max_cam_diff_vs_onnx": 4.5299530029296875e-05
+    },
+    {
+      "slot": "failure_additive_noise_s4",
+      "group": "failure",
+      "canonical_id": "train/IDRiD_140",
+      "source_sha256": "677514f451cdb9874cd94c492f9b44d95a485ed818a788fbc74b7e24173250d2",
+      "dataset_attribution": "IDRiD (CC BY 4.0, DOI 10.21227/H25W98), Fold 3 dev split",
+      "corruption_family": "additive_noise",
+      "severity": 4,
+      "true_dr_grade": 0,
+      "true_referable": false,
+      "pred_dr_grade": 2,
+      "calibrated_p_referable": 1.0,
+      "pred_referable": true,
+      "uncertainty_referable": 0.0,
+      "abstained": false,
+      "referable_correct": false,
+      "attention_label": "attention map, not lesion localisation",
+      "orig_image_path": "results/m7_gallery/failure_additive_noise_s4_orig.png",
+      "cam_image_path": "results/m7_gallery/failure_additive_noise_s4_cam.png",
+      "max_logit_diff_vs_onnx": 0.027587890625,
+      "max_cam_diff_vs_onnx": 0.16162109375
+    }
+  ],
+  "figures": {
+    "sanity_check_png": "results/figures/m7_cam_sanity_check.png",
+    "failure_gallery_png": "results/figures/m7_failure_gallery.png"
+  },
+  "test_partition_accessed": false
+}
