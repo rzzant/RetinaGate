@@ -37,6 +37,8 @@ dist/
 *.onnx.data
 results/m5/m5_smoke_report.json
 results/m5/m5_error_report.json
+results/m5/m5_robustness_report.json
+results/m5/m5_predictions_oof.csv.gz
 results/m5/folds/
 
 # Secrets, OS, and temporary artifacts
