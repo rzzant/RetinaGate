@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "milestone": "M8_PREFLIGHT_ONLY",
+  "approval_status": "LOCKED_AWAITING_USER_EXPLICIT_APPROVAL",
+  "required_unlock_phrase": "APPROVE M8 TEST UNLOCK",
+  "test_partition_accessed": false,
+  "git_state": {
+    "head_sha": "c0f49f3a715ef0ac17ca1f7e57fcb76ae96f4a3d",
+    "working_tree_dirty": true,
+    "note": "Preflight reflects base M5 commit HEAD c0f49f3 plus uncommitted M6/M7 edits (working_tree_dirty=true). After local M6/M7 commits, re-run prepare_m8_preflight.py to bind M8 preflight to the final clean Git SHA."
+  },
+  "disk_check": {
+    "total_gib": 228.27386474609375,
+    "used_gib": 214.0502586364746,
+    "free_gib": 14.22360610961914,
+    "required_gib": 0.05,
+    "projected_free_gib": 14.17360610961914,
+    "min_free_gib": 1.5
+  },
+  "frozen_model": {
+    "selected_checkpoint_path": "artifacts/m3_exp_b/fold_3_best.pt",
+    "selected_checkpoint_sha256": "da96918412150b7d47222c1f6add5bca6801588b1b795a0ff2c2e451d5be89f6",
+    "selected_checkpoint_fold": 3,
+    "retrained_on_all_403": false,
+    "onnx_path": "artifacts/m7_final/retinagate_exp_b_fold3_fp32.onnx",
+    "onnx_sha256": "723b4e59f18d2915a0a8185d4c88480ce606c5fe1a80cdca6ebe4f9aee6d8156",
+    "onnx_size_bytes": 16609116,
+    "onnx_opset_version": 18
+  },
+  "frozen_configs": {
+    "m6_frozen_policy": {
+      "path": "configs/m6_frozen_policy.json",
+      "sha256": "6aa1b9fa8455bde2ed9a1214df0bb01554276ad92542c83ca3b9380d6c8bc61e",
+      "temperature_T": 1.134606338126036,
+      "primary_uncertainty_score": "referable_boundary",
+      "uncertainty_threshold": 0.31426977228223696,
+      "conformal_status": "NOT_RUN"
+    },
+    "preprocess_spec": {
+      "path": "configs/preprocess_spec.json",
+      "sha256": "c98c74dabb00fe3ed2cab00e3242c3048652f2ee3e213c534acac000a92ef669"
+    },
+    "cv_folds": {
+      "path": "configs/cv_folds_403_seed2026.json",
+      "sha256": "9121a8424ac3eaa49d403a3edb812ed5a367c4497a894df4289b91d6d55bd869"
+    }
+  },
+  "dataset_and_partition_counts": {
+    "manifest_path": "configs/idrid_exclusion_manifest.json",
+    "manifest_sha256": "eacc3d71c2285e4f01d4a0f84b2bbb010ace77b2440b0a07e2b8bf4d30682720",
+    "counts_source": "configs/idrid_exclusion_manifest.json (M1 frozen manifest; test images untouched)",
+    "effective_train_n": 403,
+    "excluded_train_n": 10,
+    "primary_test_n": 102,
+    "official_test_sensitivity_n": 103,
+    "within_test_exact_duplicate_count": 0
+  },
+  "gate_verification": {
+    "m6_complete": true,
+    "m7_onnx_export_passed": true,
+    "m7_explainability_passed": true,
+    "m7_browser_e2e_passed": true
+  },
+  "planned_one_time_execution": {
+    "script": "scripts/evaluate_test.py (to be implemented & locked only after APPROVE M8 TEST UNLOCK)",
+    "command": "PYTORCH_ENABLE_MPS_FALLBACK=1 uv run python scripts/evaluate_test.py --unlock-phrase 'APPROVE M8 TEST UNLOCK' --policy configs/m6_frozen_policy.json --onnx artifacts/m7_final/retinagate_exp_b_fold3_fp32.onnx --primary-partition primary_test --sensitivity-partition official_test_sensitivity --seed 2026",
+    "execution_lock_policy": [
+      "Refuse execution if --unlock-phrase does not match 'APPROVE M8 TEST UNLOCK'.",
+      "Refuse execution if git working tree is dirty before M8 unlock commit.",
+      "Verify SHA-256 of frozen checkpoint, FP32 ONNX, m6_frozen_policy.json, preprocess_spec.json, and idrid_exclusion_manifest.json before test reads.",
+      "Verify M7 ONNX vs. PyTorch parity check prior to scoring N=102 primary_test and N=103 official_test_sensitivity.",
+      "Write atomic one-execution lock marker (results/m8_test_lock.json) after test evaluation and forbid duplicate test reruns or threshold retuning.",
+      "Evaluate frozen model once on clean primary_test (102), official_test_sensitivity (103), and registered corruption slice."
+    ]
+  }
+}
