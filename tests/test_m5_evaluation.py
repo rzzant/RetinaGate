@@ -793,6 +793,7 @@ def test_full_mode_all_images_fail_fails_closed_and_preserves_manifest(
     _patch_micro_env(monkeypatch, micro_root, all_ids)
     manifest_path = micro_root / "results" / "results_manifest.json"
     before_sha = sha256_file(manifest_path)
+    before_bytes = manifest_path.read_bytes()
 
     def _always_fail(*args: Any, **kwargs: Any) -> Any:
         raise RuntimeError("forced_full_all_images_fail")
@@ -814,6 +815,7 @@ def test_full_mode_all_images_fail_fails_closed_and_preserves_manifest(
     assert not (micro_root / "results" / "m5" / "m5_robustness_report.json").exists()
     assert not (micro_root / "results" / "m5" / "m5_predictions_oof.csv.gz").exists()
     assert sha256_file(manifest_path) == before_sha
+    assert manifest_path.read_bytes() == before_bytes
 
 
 def test_atomic_persistence_crash_injection_and_recovery(
@@ -987,3 +989,39 @@ def test_cli_subprocess_bootstrap_default_and_skip_flag(tmp_path: Path) -> None:
     assert rep_skip["coral_evaluated"] is False
     assert rep_skip["paired_bootstrap_ci"]["status"] == "intentionally_skipped_via_cli_flag"
     assert rep_skip["paired_bootstrap_ci"]["n_resamples"] == 0
+
+
+def test_resume_with_all_five_finished_folds_skips_inference_to_combine_and_bootstrap(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    micro_root, all_ids = _build_micro_repo(tmp_path, n_per_fold=2)
+    _patch_micro_env(monkeypatch, micro_root, all_ids)
+
+    # First run completes all 5 per-fold artifacts cleanly (skipping bootstrap for speed).
+    first_rep = run_m5_evaluation(micro_root, mode="full", batch_size=4, skip_bootstrap=True)
+    assert first_rep["status"] == "passed"
+
+    # Remove final combined outputs and restore manifest so only all 5 fold artifacts remain.
+    (micro_root / "results" / "m5" / "m5_robustness_report.json").unlink()
+    (micro_root / "results" / "m5" / "m5_predictions_oof.csv.gz").unlink()
+    subprocess.run(
+        ["git", "-C", str(micro_root), "checkout", "--", "results/results_manifest.json"],
+        check=True,
+        capture_output=True,
+    )
+
+    def _forbid_recompute(*args: Any, **kwargs: Any) -> Any:
+        raise AssertionError("Finished folds must skip straight to combine + bootstrap on resume")
+
+    monkeypatch.setattr(
+        "retinagate.evaluation.m5_corruptions.evaluate_single_image_conditions",
+        _forbid_recompute,
+    )
+
+    resumed_rep = run_m5_evaluation(micro_root, mode="full", batch_size=4, resume=True)
+    assert resumed_rep["status"] == "passed"
+    assert resumed_rep["resumed_folds"] == [0, 1, 2, 3, 4]
+    assert resumed_rep["total_condition_rows"] == len(all_ids) * 51
+    assert resumed_rep["paired_bootstrap_ci"]["n_resamples"] == 2000
+    assert (micro_root / "results" / "m5" / "m5_predictions_oof.csv.gz").exists()
+    assert (micro_root / "results" / "m5" / "m5_robustness_report.json").exists()
