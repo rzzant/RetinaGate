@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "status": "frozen_development_policy_before_test_unlock",
+  "seed": 2026,
+  "model": {
+    "architecture": "torchvision.models.efficientnet_b0",
+    "num_classes": 5,
+    "head_type": "5-class_weighted_cross_entropy_not_coral",
+    "coral_evaluated": false,
+    "referable_definition": "P(grade >= 2) = sum(softmax(logits / T)[2:])",
+    "referable_decision_threshold": 0.5,
+    "selected_checkpoint_path": "artifacts/m3_exp_b/fold_3_best.pt",
+    "selected_checkpoint_sha256": "da96918412150b7d47222c1f6add5bca6801588b1b795a0ff2c2e451d5be89f6",
+    "selected_checkpoint_selection_rule": "lowest_val_cross_entropy_loss",
+    "selected_checkpoint_fold": 3,
+    "selected_checkpoint_val_ce_loss": 0.74248,
+    "retrained_on_all_403": false
+  },
+  "preprocessing": {
+    "preprocess_spec_path": "configs/preprocess_spec.json",
+    "preprocess_spec_sha256": "c98c74dabb00fe3ed2cab00e3242c3048652f2ee3e213c534acac000a92ef669",
+    "target_size": 512
+  },
+  "calibration": {
+    "method": "scalar_temperature_scaling",
+    "t_bounds": [
+      0.05,
+      10.0
+    ],
+    "ece_binning": "equal_mass_quantile",
+    "ece_n_bins": 10,
+    "frozen_temperature_T": 1.134606338126036,
+    "nested_oof_temperature_mean": 1.1344299704654954,
+    "nested_oof_temperatures_per_fold": [
+      1.1399898922100562,
+      1.1162218395261183,
+      1.1603480309034688,
+      1.1479113176731395,
+      1.1076787720146941
+    ]
+  },
+  "selective_prediction": {
+    "primary_score": "referable_boundary",
+    "primary_formula": "1 - abs(2 * p_referable - 1)",
+    "selection_rule": {
+      "description": "Among development OOF operating points with coverage >= 0.60 and selective_risk <= 0.03, choose the highest coverage; otherwise choose the operating point with coverage closest to 0.80.",
+      "min_coverage": 0.6,
+      "target_max_selective_risk": 0.03,
+      "fallback_target_coverage": 0.8
+    },
+    "frozen_threshold_nested_median": 0.31426977228223696,
+    "nested_thresholds_per_fold": [
+      0.24789154339999464,
+      0.3701772245480852,
+      0.3565002929405845,
+      0.25086899772058224,
+      0.31426977228223696
+    ],
+    "pooled_dev_fit_threshold_reference": 0.2583426937421007,
+    "secondary_scores": {
+      "referable_boundary": {
+        "frozen_threshold_nested_median": 0.31426977228223696,
+        "nested_oof_aurc": 0.015035552953893541,
+        "nested_oof_coverage": 0.794044665012407,
+        "nested_oof_selective_risk": 0.03125
+      },
+      "max_prob_complement": {
+        "frozen_threshold_nested_median": 0.5084412358663069,
+        "nested_oof_aurc": 0.03448939581862068,
+        "nested_oof_coverage": 0.7990074441687345,
+        "nested_oof_selective_risk": 0.062111801242236024
+      },
+      "predictive_entropy_norm": {
+        "frozen_threshold_nested_median": 0.6696154373459234,
+        "nested_oof_aurc": 0.03028705477731334,
+        "nested_oof_coverage": 0.7344913151364765,
+        "nested_oof_selective_risk": 0.060810810810810814
+      },
+      "binary_referable_entropy_norm": {
+        "frozen_threshold_nested_median": 0.627411019499842,
+        "nested_oof_aurc": 0.015035552953893541,
+        "nested_oof_coverage": 0.794044665012407,
+        "nested_oof_selective_risk": 0.03125
+      }
+    }
+  },
+  "quality_diagnostics": {
+    "is_learned_gradability_model": false,
+    "is_clinical_cutoff": false,
+    "clean_403_reference_bounds_p05_p95": {
+      "blur_laplacian_var_p01": 292.8221477100134,
+      "blur_laplacian_var_p05": 476.6078296943153,
+      "exposure_mean_luma_p05": 61.91342571574089,
+      "exposure_mean_luma_p95": 124.41416485367988,
+      "glare_saturated_fraction_p95": 0.05874671627273395,
+      "glare_saturated_fraction_p99": 0.13623957433091627
+    }
+  },
+  "conformal_prediction": {
+    "status": "NOT_RUN",
+    "coverage_guarantee_claimed": false
+  },
+  "provenance": {
+    "git_sha": "c0f49f3a715ef0ac17ca1f7e57fcb76ae96f4a3d",
+    "m6_report_path": "results/m6_calibration_selective_report.json",
+    "m6_report_sha256": "ac73f7ba31993c3925cc717a23086904b6db9872e17b5acde7fd6f4ee1b442ee",
+    "cv_folds_sha256": "9121a8424ac3eaa49d403a3edb812ed5a367c4497a894df4289b91d6d55bd869",
+    "cache_manifest_sha256": "a2819a8a4cab96b239c78dbf173b99c631411faf3ff330221f2a6c45ef4ffd70",
+    "test_partition_accessed": false
+  }
+}
