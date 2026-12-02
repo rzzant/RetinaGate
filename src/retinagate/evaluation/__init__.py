@@ -1,4 +1,4 @@
-"""RetinaGate M5 controlled-corruption evaluation package."""
+"""RetinaGate M5 controlled-corruption and M8 held-out evaluation package."""
 
 from retinagate.evaluation.m5_corruptions import (
     PROTOCOL_DISCREPANCY_NOTE,
@@ -17,21 +17,55 @@ from retinagate.evaluation.m5_corruptions import (
     sanitize_json_value,
     validate_predictions_df,
 )
+from retinagate.evaluation.m8_eval import (
+    FROZEN_ARTIFACT_PATHS,
+    PINNED_FROZEN_SHA256,
+    REQUIRED_UNLOCK_PHRASE,
+    M8PreflightRefusalError,
+    acquire_m8_lock_exclusive,
+    atomic_write_csv,
+    atomic_write_json,
+    evaluate_records_with_frozen_model,
+    finalize_m8_lock,
+    inspect_lock_file,
+    run_m8_evaluation_pipeline,
+    summarize_partition_predictions,
+    verify_dataset_structure_metadata_only,
+    verify_m6_m7_reports_independent,
+    verify_m8_preflight,
+    verify_six_pinned_hashes,
+)
 
 __all__ = [
+    "FROZEN_ARTIFACT_PATHS",
     "M5EvalConfig",
     "M5EvaluationError",
+    "M8PreflightRefusalError",
+    "PINNED_FROZEN_SHA256",
     "PROTOCOL_DISCREPANCY_NOTE",
     "ProtocolDiscrepancyNote",
+    "REQUIRED_UNLOCK_PHRASE",
     "SYNTHETIC_512_LIMITATION_NOTE",
+    "acquire_m8_lock_exclusive",
+    "atomic_write_csv",
+    "atomic_write_json",
     "build_condition_schedule",
     "compute_condition_metrics",
     "derive_clean_parity_tolerance",
+    "evaluate_records_with_frozen_model",
     "evaluate_single_image_conditions",
+    "finalize_m8_lock",
+    "inspect_lock_file",
     "load_verified_fold_checkpoint",
     "measure_clean_oof_parity",
     "paired_stratified_bootstrap_ci",
     "run_m5_evaluation",
+    "run_m8_evaluation_pipeline",
     "sanitize_json_value",
+    "summarize_partition_predictions",
     "validate_predictions_df",
+    "verify_dataset_structure_metadata_only",
+    "verify_m6_m7_reports_independent",
+    "verify_m8_preflight",
+    "verify_six_pinned_hashes",
 ]

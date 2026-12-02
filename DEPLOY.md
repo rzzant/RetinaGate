@@ -53,5 +53,5 @@ Vite automatically copies `web/public/_headers` into `web/dist/_headers`, which 
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 ```
 
-- `connect-src 'self'` guarantees the browser cannot open third-party network connections.
+- `connect-src 'self'` restricts page-initiated `fetch`/XHR/WebSocket connections to the same origin in compliant browsers (verified alongside offline Playwright network-audit checks; browser extensions and user network proxies operate outside page CSP).
 - `web/public/sw.js` caches only same-origin application shell, JSON evidence, gallery PNGs, ORT WASM, and the ONNX binary; user-selected retinal images remain strictly in transient memory inside the browser tab and worker (`localStorage = 0`, `sessionStorage = 0`, `indexedDB = 0` verified in `results/m7_browser_e2e_report.json`).

@@ -605,7 +605,7 @@
           "sha256": "1d07c63493185a54c60bf345d0a2d2940b8025b845bacef57bbade66ccd510ba"
         }
       ],
-      "notes": "M6 calibration, leak-free nested multi-score selective prediction, quality corruption probe, and frozen policy (conformal NOT RUN)."
+      "notes": "M6 calibration, image-level nested LOFO multi-score selective prediction (patient/fellow-eye separation cannot be guaranteed), quality corruption probe, and frozen policy (conformal NOT RUN)."
     },
     {
       "run_id": "m7_final_onnx_export",

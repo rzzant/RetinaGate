@@ -2,7 +2,7 @@
   "schema_version": 1,
   "milestone": "M7_BROWSER_E2E_AND_PARITY",
   "browser_name": "Google Chrome",
-  "browser_version": "158.0.8127.37",
+  "browser_version": "158.0.8127.89",
   "os_platform": "darwin arm64",
   "served_url": "http://127.0.0.1:4174/",
   "e2e_passed": true,
@@ -60,7 +60,7 @@
           16,
           16
         ],
-        "latencyMs": 246.2,
+        "latencyMs": 214.5,
         "browserLogits": [
           4.5950164794921875,
           -0.13662052154541016,
@@ -95,7 +95,7 @@
           16,
           16
         ],
-        "latencyMs": 210.1,
+        "latencyMs": 192.4,
         "browserLogits": [
           -0.27329444885253906,
           -3.4822335243225098,
@@ -130,7 +130,7 @@
           16,
           16
         ],
-        "latencyMs": 211.5,
+        "latencyMs": 191.1,
         "browserLogits": [
           -0.5848742723464966,
           -2.0419607162475586,
@@ -165,7 +165,7 @@
           16,
           16
         ],
-        "latencyMs": 197.2,
+        "latencyMs": 189.6,
         "browserLogits": [
           0.4585476219654083,
           0.777536928653717,

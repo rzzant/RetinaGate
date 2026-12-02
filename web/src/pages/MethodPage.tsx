@@ -15,8 +15,12 @@ export function MethodPage({ bundle }: MethodPageProps) {
         <h1>Method, Data &amp; Limitations</h1>
         <h2>1. Canonical Dataset &amp; Leakage Controls</h2>
         <p>
-          <strong>Dataset Attribution:</strong> {ds.source}. Original resolution is 4288 × 2848;
-          no private or restricted cohorts are used.
+          <strong>Dataset &amp; Gallery Attribution:</strong> {ds.source} — Porwal et al.,{' '}
+          <em>Indian Diabetic Retinopathy Image Dataset (IDRiD)</em>, DOI{' '}
+          <code>10.21227/H25W98</code>, licensed under <code>CC BY 4.0</code>. Development gallery
+          images (`results/m7_gallery/`) originate strictly from IDRiD Fold-3 development split
+          with full attribution; original resolution is 4288 × 2848; no private or restricted
+          cohorts are used.
         </p>
         <ul>
           <li>
@@ -77,9 +81,11 @@ export function MethodPage({ bundle }: MethodPageProps) {
             inside a dedicated Web Worker using same-origin static files only.
           </li>
           <li>
-            Strict Content Security Policy blocks third-party scripts, connections, and embeds. User
-            images and input tensors remain strictly in transient browser RAM (`Float32Array`) and
-            are never sent over the network or written to IndexedDB / Web Storage.
+            Strict Content Security Policy restricts page-initiated scripts, connections, and embeds
+            to the same origin in compliant browsers (supplemented by offline network-audit tests;
+            browser extensions operate outside page CSP). User images and input tensors remain strictly
+            in transient browser RAM (`Float32Array`) and are never sent over the network or written
+            to IndexedDB / Web Storage.
           </li>
         </ul>
       </section>

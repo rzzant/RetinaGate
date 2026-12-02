@@ -24,9 +24,9 @@ Source: `results/m6_calibration_selective_report.json` (`10` equal-mass ECE bins
 
 ---
 
-## 2. Multi-Score Selective Prediction (Leak-Free Nested Evaluation)
+## 2. Multi-Score Selective Prediction (Image-Level Nested LOFO Evaluation)
 
-To prevent threshold-selection leakage, for every fold $f \in \{0..4\}$ both $T_f$ and the abstention threshold $\tau_f$ (`coverage >= 0.60`, `selective_risk <= 0.03`; fallback `0.80`) were selected strictly on the other 4 folds and evaluated out-of-sample on fold $f$.
+To prevent threshold-selection leakage at the image level, for every fold $f \in \{0..4\}$ both $T_f$ and the abstention threshold $\tau_f$ (`coverage >= 0.60`, `selective_risk <= 0.03`; fallback `0.80`) were selected strictly on the other 4 folds and evaluated out-of-sample on fold $f$. Because IDRiD lacks patient/eye identifiers, folds split by image and patient/fellow-eye separation cannot be guaranteed (`patient_level_separation: false`).
 
 ### 2.1 Referable DR (`grade >= 2`, Nested Calibrated OOF `N = 403`)
 
@@ -57,5 +57,5 @@ Non-learned signal heuristics (`is_learned_gradability_model: false`) were compu
 ## 4. Conformal Prediction Status & Frozen Configuration
 
 - **Conformal prediction:** **NOT RUN** (deferred in M6 fast-path scope per `docs/PROTOCOL.md` `2026-12-01` addendum; `conformal_prediction.status = "NOT_RUN"`, no conformal guarantees claimed).
-- **Frozen policy:** [m6_frozen_policy.json](file:///Users/zoroluffy/RetinaGate/configs/m6_frozen_policy.json) (`temperature = 1.134606338126036`, `primary_score = referable_boundary`, `frozen_threshold_nested_median = 0.31426977228223696`, selected deployment checkpoint `artifacts/m3_exp_b/fold_3_best.pt` SHA-256 `da96918412150b7d47222c1f6add5bca6801588b1b795a0ff2c2e451d5be89f6`).
+- **Frozen policy:** [configs/m6_frozen_policy.json](../configs/m6_frozen_policy.json) (`temperature = 1.134606338126036`, `primary_score = referable_boundary`, `frozen_threshold_nested_median = 0.31426977228223696`, selected deployment checkpoint `artifacts/m3_exp_b/fold_3_best.pt` SHA-256 `da96918412150b7d47222c1f6add5bca6801588b1b795a0ff2c2e451d5be89f6`).
 - **Artifacts:** `results/m6_calibration_selective_report.json`, `results/m6_oof_predictions.csv`, `results/m6_quality_corruption_probe.csv`, `results/figures/m6_calibration_selective.png`, registered in `results/results_manifest.json` (`run_id: m6_calibration_selective`).

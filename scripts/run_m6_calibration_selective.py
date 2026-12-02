@@ -498,7 +498,7 @@ def main() -> int:
     t_pooled = fit_temperature_scaling(logits, y_true, t_bounds=t_bounds)
     pooled_cal_full = evaluate_calibration(logits, y_true, temperature=t_pooled, n_bins=n_bins)
 
-    # 2. Nested calibration + leak-free threshold selection across all 4 uncertainty scores
+    # 2. Nested calibration + image-level nested LOFO threshold selection across all 4 scores
     nested_by_score_ref: dict[str, dict[str, Any]] = {}
     for sname in UNCERTAINTY_SCORE_NAMES:
         res = run_nested_calibration_and_abstention(
@@ -552,7 +552,7 @@ def main() -> int:
             "fixed_coverage_points": rc_mc["fixed_coverage_points"],
         }
 
-    # Pooled dev-fit comparison (explicitly labeled exploratory dev-fit, not leak-free nested)
+    # Pooled dev-fit comparison (exploratory dev-fit, not image-level nested LOFO)
     pooled_probs = softmax_np(logits / t_pooled)
     pooled_p_ref = referable_probs_from_5class(pooled_probs)
     pooled_scores = compute_all_uncertainty_scores(pooled_probs)
@@ -821,7 +821,8 @@ def main() -> int:
             },
         ],
         notes=(
-            "M6 calibration, leak-free nested multi-score selective prediction, "
+            "M6 calibration, image-level nested LOFO multi-score selective prediction "
+            "(patient/fellow-eye separation cannot be guaranteed), "
             "quality corruption probe, and frozen policy (conformal NOT RUN)."
         ),
     )

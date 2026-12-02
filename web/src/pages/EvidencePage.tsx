@@ -54,11 +54,14 @@ export function EvidencePage({ bundle }: EvidencePageProps) {
       <section className="card">
         <h1>Development Evidence Summary (Non-Confirmatory)</h1>
         <div className="alert alert-warn">
-          <strong>Development-Set Evidence Only (`N = 403` Pooled OOF):</strong> All figures and
-          metrics below were computed strictly on the 403-image effective training pool (`M3 Exp B`,
-          `coral_evaluated = false`). Model selection and M5/M6 reporting share the same OOF pool;
-          conformal prediction is <strong>NOT RUN</strong>; locked test partitions (`102` primary,
-          `103` sensitivity) remain unread.
+          <strong>Development-Set Evidence Only (`N = 403` Pooled/Nested OOF):</strong> Metrics
+          below summarize 5-fold pooled/nested OOF evaluation across the 403-image effective
+          training pool (`M3 Exp B`, `coral_evaluated = false`) and are{' '}
+          <strong>not standalone metrics of the shipped Fold-3 checkpoint (`fold_3_best.pt`)</strong>.
+          Calibration temperature (`T`) and threshold (`&tau;`) come from pooled/nested OOF logits
+          and are approximate for single-fold Fold 3. Conformal prediction is{' '}
+          <strong>NOT RUN</strong>; locked test partitions (`102` primary, `103` sensitivity) remain
+          unread.
         </div>
 
         <h2>1. Approved Model &amp; Calibration Metrics (`N = 403`)</h2>
@@ -116,10 +119,11 @@ export function EvidencePage({ bundle }: EvidencePageProps) {
       </section>
 
       <section className="card">
-        <h2>2. Leak-Free Nested Risk–Coverage Curves</h2>
+        <h2>2. Image-Level Nested LOFO Risk–Coverage Curves</h2>
         <p>
-          Comparing all uncertainty scores evaluated strictly out-of-fold (`T_f`, threshold{' '}
-          &tau;_f fit on training folds only). Primary `referable_boundary` achieves{' '}
+          Comparing all uncertainty scores evaluated out-of-fold at image level (`T_f`, threshold{' '}
+          &tau;_f fit on training folds only; patient/fellow-eye separation is not guaranteed
+          because IDRiD lacks patient IDs). Primary `referable_boundary` achieves{' '}
           <strong>AURC {primaryCurve.aurc.toFixed(4)}</strong>, nested coverage{' '}
           <strong>{(primaryCurve.nested_oof_coverage * 100).toFixed(1)}%</strong>, and nested
           selective risk <strong>{(primaryCurve.nested_oof_selective_risk * 100).toFixed(2)}%</strong>.
@@ -247,7 +251,10 @@ export function EvidencePage({ bundle }: EvidencePageProps) {
       </section>
 
       <section className="card">
-        <h2>4. Development Success &amp; Failure Gallery (IDRiD CC BY 4.0, Fold 3)</h2>
+        <h2>
+          4. Development Success &amp; Failure Gallery (IDRiD, Porwal et al., DOI 10.21227/H25W98,
+          CC BY 4.0, Fold 3)
+        </h2>
         <p>
           Parameter-randomisation sanity check passed (`n=8` Fold-3 images): Pearson{' '}
           <code>|r|</code> dropped from <code>1.000</code> to{' '}
