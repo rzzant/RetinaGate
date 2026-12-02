@@ -54,14 +54,14 @@ export function EvidencePage({ bundle }: EvidencePageProps) {
       <section className="card">
         <h1>Development Evidence Summary (Non-Confirmatory)</h1>
         <div className="alert alert-warn">
-          <strong>Development-Set Evidence Only (`N = 403` Pooled/Nested OOF):</strong> Metrics
-          below summarize 5-fold pooled/nested OOF evaluation across the 403-image effective
-          training pool (`M3 Exp B`, `coral_evaluated = false`) and are{' '}
+          <strong>Development-Set Evidence Only (`N = 403` Pooled/Nested OOF):</strong> The tables
+          in Sections 1–4 summarize 5-fold pooled/nested OOF evaluation across the 403-image
+          effective training pool (`M3 Exp B`, `coral_evaluated = false`) and are{' '}
           <strong>not standalone metrics of the shipped Fold-3 checkpoint (`fold_3_best.pt`)</strong>.
           Calibration temperature (`T`) and threshold (`&tau;`) come from pooled/nested OOF logits
           and are approximate for single-fold Fold 3. Conformal prediction is{' '}
-          <strong>NOT RUN</strong>; locked test partitions (`102` primary, `103` sensitivity) remain
-          unread.
+          <strong>NOT RUN</strong>; one-shot held-out M8 evaluation has completed and is summarized
+          below (see <code>docs/M8_TEST_RESULTS.md</code>).
         </div>
 
         <h2>1. Approved Model &amp; Calibration Metrics (`N = 403`)</h2>
@@ -308,6 +308,66 @@ export function EvidencePage({ bundle }: EvidencePageProps) {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="card">
+        <h2>5. Held-Out M8 Test Results (One-Shot Locked Evaluation)</h2>
+        <div className="alert alert-warn">
+          <strong>Research-Only Demonstration Notice:</strong> RetinaGate is an educational /
+          research engineering project. It is <strong>not</strong> medical-device validated, does{' '}
+          <strong>not</strong> diagnose disease, and is not for clinical diagnosis, screening, or
+          patient care. Synthetic corruptions test specific perturbation axes only and do not
+          establish real-world out-of-distribution robustness.
+        </div>
+        <p className="muted" style={{ marginTop: 0 }}>
+          Completed once under <code>results/m8_test_lock.json</code> (git SHA{' '}
+          <code>8ac2a8be</code>, frozen Fold-3 checkpoint, <code>T = 1.1346</code>,{' '}
+          <code>seed = 2026</code>, max clean PyTorch vs ONNX diff <code>2.480e-05</code>,
+          conformal prediction <code>NOT RUN</code>; see <code>docs/M8_TEST_RESULTS.md</code>).
+        </p>
+        <div className="grid-2">
+          <div className="metric-box">
+            <div className="metric-title">Primary Clean Test (N = 102)</div>
+            <div className="metric-val">AUROC 0.9296</div>
+            <div className="metric-sub">
+              95% CI [0.8714, 0.9760] · AUPRC 0.9688 · Sens 0.8254 (52/63) · Spec 1.0000 (39/39) ·
+              Sens@Spec90 0.8889 · QWK 0.6757 · Acc 0.6176 · Macro F1 0.5011
+            </div>
+            <div className="metric-sub" style={{ marginTop: '0.35rem' }}>
+              Selective (referable_boundary): cov 0.6961 (71/102), risk 0.0704 (5/71), AURC 0.0461,
+              quality flag 0.1569.
+            </div>
+          </div>
+          <div className="metric-box">
+            <div className="metric-title">Sensitivity Clean Test (N = 103, +IDRiD_064)</div>
+            <div className="metric-val">AUROC 0.9283</div>
+            <div className="metric-sub">
+              95% CI [0.8690, 0.9744] · AUPRC 0.9681 · Sens 0.8125 (52/64) · Spec 1.0000 (39/39) ·
+              Sens@Spec90 0.8750 · QWK 0.6681 · Acc 0.6117 · Macro F1 0.4880
+            </div>
+            <div className="metric-sub" style={{ marginTop: '0.35rem' }}>
+              Selective (referable_boundary): cov 0.6893 (71/103), risk 0.0704 (5/71), AURC 0.0479,
+              quality flag 0.1553.
+            </div>
+          </div>
+        </div>
+        <div className="metric-box" style={{ marginTop: '0.75rem' }}>
+          <div className="metric-title">Observed Test Failure Modes &amp; Calibration Trade-Offs</div>
+          <div className="metric-sub">
+            • <strong>Temperature Scaling (T = 1.1346):</strong> Improved multiclass NLL (1.0631 →
+            1.0349 primary; 1.0878 → 1.0571 sensitivity) and top-class ECE (0.1651 → 0.1541), but
+            slightly worsened binary referable ECE (0.0990 → 0.1043 primary; 0.0909 → 0.0964
+            sensitivity).
+            <br />• <strong>Severe-Grade Under-Staging:</strong> Multiclass recall remained low on
+            Grade 3 (0.1667, 3/18 primary; 0.1579, 3/19 sensitivity) and Grade 4 (0.2308, 3/13 on
+            both partitions).
+            <br />• <strong>Synthetic Additive Noise Failure (N = 102):</strong> Across 50
+            synthetic settings, <code>additive_noise</code> s3–s5 collapsed referable AUROC
+            (0.4367–0.5024) and rebounded selective coverage (0.3627–0.4706) with high risk
+            (0.3684–0.4595), while quality heuristics flagged only 8.8%–16.7% (s4 hit an
+            all-negative ROC sentinel with Sens@Spec90 = 0.0 and JSON <code>null</code> threshold).
+          </div>
         </div>
       </section>
     </div>

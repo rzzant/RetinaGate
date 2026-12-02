@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETED",
+  "pid": 70232,
+  "started_at_utc": "2026-12-02T13:03:31.393952+00:00",
+  "completed_at_utc": "2026-12-02T13:16:18.471855+00:00",
+  "git_sha": "8ac2a8be9468e38880fc24da6349cb453d206e25",
+  "command": "scripts/evaluate_test.py --unlock-phrase APPROVE M8 TEST UNLOCK --dataset-root data/raw/idrid --seed 2026 --batch-size 4 --bootstrap-resamples 2000",
+  "frozen_hashes": {
+    "checkpoint": "da96918412150b7d47222c1f6add5bca6801588b1b795a0ff2c2e451d5be89f6",
+    "onnx": "723b4e59f18d2915a0a8185d4c88480ce606c5fe1a80cdca6ebe4f9aee6d8156",
+    "m6_policy": "6aa1b9fa8455bde2ed9a1214df0bb01554276ad92542c83ca3b9380d6c8bc61e",
+    "preprocess_spec": "c98c74dabb00fe3ed2cab00e3242c3048652f2ee3e213c534acac000a92ef669",
+    "cv_folds": "9121a8424ac3eaa49d403a3edb812ed5a367c4497a894df4289b91d6d55bd869",
+    "exclusion_manifest": "eacc3d71c2285e4f01d4a0f84b2bbb010ace77b2440b0a07e2b8bf4d30682720"
+  },
+  "error": null
+}

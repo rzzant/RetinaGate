@@ -14,6 +14,7 @@ Strict safety and provenance design:
 from __future__ import annotations
 
 import json
+import math
 import os
 import subprocess
 from datetime import datetime, timezone
@@ -146,12 +147,23 @@ def check_disk_space(
     return projected >= min_free_gib, stats
 
 
+def sanitize_m8_referable_metrics(ref_metrics: dict[str, Any]) -> dict[str, Any]:
+    """Convert non-finite ROC sentinel thresholds (e.g., np.inf) into JSON null + status."""
+    out = dict(ref_metrics)
+    if "threshold_at_specificity_90" in out:
+        thr = out["threshold_at_specificity_90"]
+        if thr is None or (isinstance(thr, (int, float)) and not math.isfinite(float(thr))):
+            out["threshold_at_specificity_90"] = None
+            out["threshold_at_specificity_90_status"] = "all_negative_roc_sentinel"
+    return out
+
+
 def atomic_write_json(path: Path, payload: dict[str, Any]) -> None:
-    """Atomically write JSON with fsync and temporary file cleanup on failure."""
+    """Atomically write strict RFC-8259 JSON (rejecting NaN/Infinity via allow_nan=False)."""
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_name(f".{path.name}.tmp.{os.getpid()}")
     try:
-        data = (json.dumps(payload, indent=2) + "\n").encode("utf-8")
+        data = (json.dumps(payload, indent=2, allow_nan=False) + "\n").encode("utf-8")
         fd = os.open(str(tmp_path), os.O_CREAT | os.O_WRONLY | os.O_TRUNC, 0o600)
         try:
             os.write(fd, data)
@@ -679,7 +691,10 @@ def summarize_partition_predictions(
         ref_cal["specificity_at_sensitivity_90"] = _specificity_at_sensitivity(
             y_bin, p_ref_cal, target_sens=0.90
         )
-        ref_raw = compute_referable_metrics(y_grade, p_ref_raw, threshold=decision_thr)
+        ref_cal = sanitize_m8_referable_metrics(ref_cal)
+        ref_raw = sanitize_m8_referable_metrics(
+            compute_referable_metrics(y_grade, p_ref_raw, threshold=decision_thr)
+        )
     else:
         ref_cal = {"n": int(len(y_grade)), "note": "single referable class in partition"}
         ref_raw = {"n": int(len(y_grade)), "note": "single referable class in partition"}

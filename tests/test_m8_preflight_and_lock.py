@@ -13,6 +13,7 @@ from typing import Any
 
 import cv2
 import numpy as np
+import pandas as pd
 import pytest
 
 from retinagate.data import DatasetRecord
@@ -24,6 +25,8 @@ from retinagate.evaluation import (
     atomic_write_json,
     finalize_m8_lock,
     run_m8_evaluation_pipeline,
+    sanitize_m8_referable_metrics,
+    summarize_partition_predictions,
     verify_dataset_structure_metadata_only,
     verify_m6_m7_reports_independent,
     verify_m8_preflight,
@@ -67,7 +70,15 @@ def _stage_mock_repo_with_valid_hashes(tmp_path: Path) -> dict[str, str]:
         "onnx": b"fake-onnx-bytes",
         "preprocess_spec": b'{"target_size": 512}',
         "cv_folds": b'{"folds": [0,1,2,3,4]}',
-        "exclusion_manifest": b'{"effective_counts": {"train_n": 403}}',
+        "exclusion_manifest": json.dumps(
+            {
+                "effective_counts": {
+                    "train_n": 403,
+                    "primary_test_n": 102,
+                    "secondary_official_test_n": 103,
+                }
+            }
+        ).encode("utf-8"),
     }
     hashes: dict[str, str] = {}
     for key, payload in artifacts.items():
@@ -97,7 +108,16 @@ def _stage_mock_repo_with_valid_hashes(tmp_path: Path) -> dict[str, str]:
     )
 
     policy = {
-        "model": {"selected_checkpoint_sha256": hashes["checkpoint"]},
+        "model": {
+            "selected_checkpoint_path": "artifacts/m3_exp_b/fold_3_best.pt",
+            "selected_checkpoint_fold": 3,
+            "selected_checkpoint_sha256": hashes["checkpoint"],
+        },
+        "calibration": {"frozen_temperature_T": 1.1346},
+        "selective_prediction": {
+            "primary_score": "referable_boundary",
+            "frozen_threshold_nested_median": 0.3143,
+        },
         "preprocessing": {"preprocess_spec_sha256": hashes["preprocess_spec"]},
         "conformal_prediction": {"status": "NOT_RUN"},
         "provenance": {
@@ -352,42 +372,68 @@ def test_atomic_write_failure_leaves_no_partial_output(
     assert list(tmp_path.glob("*.tmp.*")) == []
 
 
-def test_real_pinned_hashes_and_read_only_preflight_leave_tree_clean() -> None:
+def test_real_pinned_hashes_and_read_only_preflight_leave_tree_clean(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import retinagate.evaluation.m8_eval as m8_eval_mod
+
     actual = verify_six_pinned_hashes(REPO_ROOT, pinned_hashes=PINNED_FROZEN_SHA256)
     assert actual == PINNED_FROZEN_SHA256
     verify_m6_m7_reports_independent(REPO_ROOT, actual)
 
-    # Record pre-run git status and exact bytes of tracked files
+    # Isolate preflight CLI execution inside a temporary repo + temporary results directory
+    # so the completed real M8 lock and working tree are never modified or bypassed.
+    mock_repo = tmp_path / "mock_repo"
+    mock_repo.mkdir(parents=True, exist_ok=True)
+    mock_hashes = _stage_mock_repo_with_valid_hashes(mock_repo)
+    (mock_repo / ".gitignore").write_text("/artifacts/\n", encoding="utf-8")
+    (mock_repo / "README.md").write_text("# Mock README\n", encoding="utf-8")
+    (mock_repo / "DEPLOY.md").write_text("# Mock DEPLOY\n", encoding="utf-8")
+    (mock_repo / "results" / "results_manifest.json").write_text(
+        '{"manifest": 1}\n', encoding="utf-8"
+    )
+    subprocess.run(["git", "-C", str(mock_repo), "add", "."], check=True, capture_output=True)
+    subprocess.run(
+        ["git", "-C", str(mock_repo), "commit", "-m", "add tracked docs and gitignore"],
+        check=True,
+        capture_output=True,
+    )
+
+    monkeypatch.setattr(prepare_m8_preflight, "REPO_ROOT", mock_repo)
+    monkeypatch.setattr(prepare_m8_preflight, "PINNED_FROZEN_SHA256", mock_hashes)
+    monkeypatch.setattr(m8_eval_mod, "PINNED_FROZEN_SHA256", mock_hashes)
+
+    # Record pre-run git status and exact bytes of tracked files in isolated repo
     st_before = subprocess.run(
-        ["git", "-C", str(REPO_ROOT), "status", "--porcelain"],
+        ["git", "-C", str(mock_repo), "status", "--porcelain"],
         check=True,
         capture_output=True,
         text=True,
     ).stdout
     tracked_targets = ["README.md", "DEPLOY.md", "results/results_manifest.json"]
-    bytes_before = {rel: (REPO_ROOT / rel).read_bytes() for rel in tracked_targets}
+    bytes_before = {rel: (mock_repo / rel).read_bytes() for rel in tracked_targets}
 
     # 1. Default invocation stays strictly read-only
     rc = prepare_m8_preflight.main(["--skip-live-parity"])
     assert rc == 0
     st_after = subprocess.run(
-        ["git", "-C", str(REPO_ROOT), "status", "--porcelain"],
+        ["git", "-C", str(mock_repo), "status", "--porcelain"],
         check=True,
         capture_output=True,
         text=True,
     ).stdout
     assert st_after == st_before
 
-    # 2. Writes to ANY tracked file (not just 3 hardcoded files) must refuse byte-identically
+    # 2. Writes to ANY tracked file must refuse byte-identically
     for rel in tracked_targets:
         rc_tracked = prepare_m8_preflight.main(
             ["--skip-live-parity", "--write-runtime-report", rel]
         )
         assert rc_tracked == 2
-        assert (REPO_ROOT / rel).read_bytes() == bytes_before[rel]
+        assert (mock_repo / rel).read_bytes() == bytes_before[rel]
 
-    # 3. Writes outside REPO_ROOT or to untracked non-ignored paths must refuse
-    outside_target = REPO_ROOT.parent / "retinagate_outside_preflight.json"
+    # 3. Writes outside mock_repo or to untracked non-ignored paths must refuse
+    outside_target = tmp_path / "retinagate_outside_preflight.json"
     assert not outside_target.exists()
     rc_out = prepare_m8_preflight.main(
         ["--skip-live-parity", "--write-runtime-report", str(outside_target)]
@@ -395,31 +441,28 @@ def test_real_pinned_hashes_and_read_only_preflight_leave_tree_clean() -> None:
     assert rc_out == 2
     assert not outside_target.exists()
 
-    non_ignored = REPO_ROOT / "results" / "untracked_non_ignored_preflight.json"
+    non_ignored = mock_repo / "results" / "untracked_non_ignored_preflight.json"
     rc_unign = prepare_m8_preflight.main(
         ["--skip-live-parity", "--write-runtime-report", str(non_ignored)]
     )
     assert rc_unign == 2
     assert not non_ignored.exists()
 
-    # 4. Valid gitignored runtime path inside REPO_ROOT succeeds cleanly
-    ignored_runtime = REPO_ROOT / "artifacts" / "test_m8_preflight_runtime.json"
+    # 4. Valid gitignored runtime path inside mock_repo succeeds cleanly
+    ignored_runtime = mock_repo / "artifacts" / "test_m8_preflight_runtime.json"
     ignored_runtime.unlink(missing_ok=True)
-    try:
-        rc_ok = prepare_m8_preflight.main(
-            [
-                "--skip-live-parity",
-                "--write-runtime-report",
-                "artifacts/test_m8_preflight_runtime.json",
-            ]
-        )
-        assert rc_ok == 0
-        assert ignored_runtime.is_file()
-        parsed = json.loads(ignored_runtime.read_text(encoding="utf-8"))
-        assert parsed["test_partition_accessed"] is False
-        assert parsed["all_six_hashes_match"] is True
-    finally:
-        ignored_runtime.unlink(missing_ok=True)
+    rc_ok = prepare_m8_preflight.main(
+        [
+            "--skip-live-parity",
+            "--write-runtime-report",
+            "artifacts/test_m8_preflight_runtime.json",
+        ]
+    )
+    assert rc_ok == 0
+    assert ignored_runtime.is_file()
+    parsed = json.loads(ignored_runtime.read_text(encoding="utf-8"))
+    assert parsed["test_partition_accessed"] is False
+    assert parsed["all_six_hashes_match"] is True
 
 
 def test_synthetic_m8_pipeline_end_to_end_and_deterministic(tmp_path: Path) -> None:
@@ -531,9 +574,13 @@ def test_synthetic_m8_pipeline_end_to_end_and_deterministic(tmp_path: Path) -> N
     shutil.rmtree(img_dir)
 
 
-def test_preflight_never_accesses_test_partitions(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Verify read-only preflight never calls IDRiDAdapter or reads test files."""
+def test_preflight_never_accesses_test_partitions(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Verify read-only preflight uses isolated fixtures and never calls test loaders."""
     from retinagate.data import IDRiDAdapter
+
+    mock_hashes = _stage_mock_repo_with_valid_hashes(tmp_path)
 
     def _forbid(*args: Any, **kwargs: Any) -> Any:
         raise AssertionError("Test partition loader must never be called during preflight.")
@@ -542,13 +589,14 @@ def test_preflight_never_accesses_test_partitions(monkeypatch: pytest.MonkeyPatc
     monkeypatch.setattr(IDRiDAdapter, "load_test_identifiers_only", _forbid)
 
     state = verify_m8_preflight(
-        repo_root=REPO_ROOT,
+        repo_root=tmp_path,
         require_unlock_phrase=False,
         require_clean_git=False,
         verify_live_onnx_parity=False,
+        pinned_hashes=mock_hashes,
     )
     assert state["test_partition_accessed"] is False
-    assert state["hashes"] == PINNED_FROZEN_SHA256
+    assert state["hashes"] == mock_hashes
 
 
 def test_evaluate_test_cli_refuses_without_unlock_phrase(tmp_path: Path) -> None:
@@ -660,3 +708,108 @@ def test_pre_lock_dataset_check_is_metadata_only(
 
     resolved_base = verify_dataset_structure_metadata_only(tmp_path)
     assert resolved_base == base
+
+
+def test_atomic_write_json_rejects_nan_and_infinity(tmp_path: Path) -> None:
+    """Verify M8 atomic JSON writer rejects NaN, +Infinity, and -Infinity."""
+    for idx, bad_val in enumerate([float("nan"), float("inf"), float("-inf")]):
+        out_path = tmp_path / f"bad_{idx}.json"
+        payload = {"nested": [{"value": bad_val}]}
+        with pytest.raises(ValueError):
+            atomic_write_json(out_path, payload)
+        assert not out_path.exists()
+        assert not (tmp_path / f".bad_{idx}.json.tmp").exists()
+
+
+def test_sanitize_m8_referable_metrics_all_negative_sentinel() -> None:
+    """Verify Infinity ROC sentinel converts to null + status while finite metrics stay intact."""
+    raw = {
+        "auroc": 0.45,
+        "sensitivity_at_specificity_90": 0.0,
+        "threshold_at_specificity_90": float("inf"),
+    }
+    sanitized = sanitize_m8_referable_metrics(raw)
+    assert sanitized["threshold_at_specificity_90"] is None
+    assert sanitized["threshold_at_specificity_90_status"] == "all_negative_roc_sentinel"
+    assert sanitized["sensitivity_at_specificity_90"] == 0.0
+    assert sanitized["auroc"] == 0.45
+
+    finite_raw = {
+        "auroc": 0.91,
+        "sensitivity_at_specificity_90": 0.85,
+        "threshold_at_specificity_90": 0.62,
+    }
+    finite_sanitized = sanitize_m8_referable_metrics(finite_raw)
+    assert finite_sanitized["threshold_at_specificity_90"] == 0.62
+    assert "threshold_at_specificity_90_status" not in finite_sanitized
+
+
+def test_summarize_partition_predictions_all_negative_roc_sentinel_strict_json(
+    tmp_path: Path,
+) -> None:
+    """Verify inverted ranking triggers ROC all-negative sentinel serialized as strict JSON."""
+    # Negatives (grade 0/1) get high referable probability; positives (grade 2/3) get low.
+    y_grade = np.array([0, 0, 0, 0, 1, 2, 2, 3, 3, 4], dtype=int)
+    logits = np.array(
+        [
+            [-4.0, -3.0, 2.5, 0.0, 0.0],
+            [-4.0, -3.0, 2.4, 0.0, 0.0],
+            [-4.0, -3.0, 2.3, 0.0, 0.0],
+            [-4.0, -3.0, 2.2, 0.0, 0.0],
+            [-4.0, -3.0, 2.1, 0.0, 0.0],
+            [3.0, 0.0, -4.0, -4.0, -4.0],
+            [2.9, 0.0, -4.0, -4.0, -4.0],
+            [2.8, 0.0, -4.0, -4.0, -4.0],
+            [2.7, 0.0, -4.0, -4.0, -4.0],
+            [2.6, 0.0, -4.0, -4.0, -4.0],
+        ],
+        dtype=np.float64,
+    )
+    df = pd.DataFrame(
+        {
+            "true_dr_grade": y_grade,
+            "quality_flagged": np.zeros(len(y_grade), dtype=bool),
+        }
+    )
+    policy = {
+        "model": {"referable_decision_threshold": 0.5},
+        "calibration": {"frozen_temperature_T": 1.1346, "ece_n_bins": 10},
+        "selective_prediction": {"frozen_threshold_nested_median": 0.3266},
+    }
+    summary = summarize_partition_predictions(
+        df, logits, policy, bootstrap_resamples=0, seed=2026
+    )
+
+    out_path = tmp_path / "strict_summary.json"
+    atomic_write_json(out_path, summary)
+
+    def _reject_constant(token: str) -> Any:
+        raise ValueError(f"Non-standard JSON constant forbidden: {token}")
+
+    parsed = json.loads(out_path.read_text(encoding="utf-8"), parse_constant=_reject_constant)
+    json.dumps(parsed, allow_nan=False)
+
+    for key in ("referable_calibrated", "referable_raw"):
+        block = parsed[key]
+        assert block["sensitivity_at_specificity_90"] == 0.0
+        assert block["threshold_at_specificity_90"] is None
+        assert block["threshold_at_specificity_90_status"] == "all_negative_roc_sentinel"
+
+
+def test_completed_m8_report_is_strict_json_when_present() -> None:
+    """Verify completed M8 report contains zero NaN/Infinity tokens and matches sentinel fix."""
+    report_path = REPO_ROOT / "results" / "m8" / "m8_test_report.json"
+    if not report_path.exists():
+        pytest.skip("Completed M8 report not present in checkout.")
+
+    def _reject_constant(token: str) -> Any:
+        raise ValueError(f"Non-standard JSON constant forbidden: {token}")
+
+    parsed = json.loads(report_path.read_text(encoding="utf-8"), parse_constant=_reject_constant)
+    json.dumps(parsed, allow_nan=False)
+
+    s4 = parsed["primary_test_corrupted"]["additive_noise_s4"]
+    for key in ("referable_calibrated", "referable_raw"):
+        assert s4[key]["sensitivity_at_specificity_90"] == 0.0
+        assert s4[key]["threshold_at_specificity_90"] is None
+        assert s4[key]["threshold_at_specificity_90_status"] == "all_negative_roc_sentinel"
