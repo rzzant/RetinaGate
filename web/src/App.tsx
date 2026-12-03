@@ -82,7 +82,7 @@ export function App() {
         <div className="header-inner">
           <div className="brand">
             <span className="brand-title">RetinaGate</span>
-            <span className="brand-tag">Browser-Local ONNX · Dev OOF Only</span>
+            <span className="brand-tag">Browser-Local ONNX · Research Only</span>
           </div>
           <nav aria-label="Primary navigation">
             <ul className="nav-list">
@@ -128,8 +128,9 @@ export function App() {
       </main>
 
       <footer className="site-footer">
-        RetinaGate · IDRiD (CC BY 4.0) · 100% browser-local WASM inference · Conformal: NOT RUN ·
-        Test partitions: LOCKED
+        RetinaGate · IDRiD (CC BY 4.0) · 100% browser-local WASM inference · CORAL: not
+        implemented/evaluated · Conformal: NOT RUN · M8 held-out: COMPLETED ONCE (frozen; no
+        rerun)
       </footer>
     </>
   );

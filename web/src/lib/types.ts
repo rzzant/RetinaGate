@@ -63,6 +63,7 @@ export interface EvidenceBundle {
     primary_test_count: number;
     official_test_sensitivity_count: number;
     test_partitions_locked: boolean;
+    m8_evaluation_status?: string;
   };
   frozen_policy: {
     model: {

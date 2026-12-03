@@ -29,9 +29,11 @@ export function MethodPage({ bundle }: MethodPageProps) {
             cross-split or within-train exact/near-duplicate pairs (`configs/idrid_exclusion_manifest.json`).
           </li>
           <li>
-            <strong>Locked Test Partitions:</strong> Primary Test (`N = {ds.primary_test_count}`,
-            excluding cross-split duplicate `test/IDRiD_064`) and Official Sensitivity Test (`N ={' '}
-            {ds.official_test_sensitivity_count}`) remain strictly locked until M8 authorization.
+            <strong>Held-Out M8 Evaluation (Completed Once &amp; Frozen):</strong> Primary Test (`N ={' '}
+            {ds.primary_test_count}`, excluding cross-split duplicate `test/IDRiD_064`) and Official
+            Sensitivity Evaluation (`N = {ds.official_test_sensitivity_count}`) were evaluated once
+            in M8; M8 results are frozen with no rerun (Evidence Section 5; Sections 1–4 report
+            development OOF `N = {ds.effective_train_count}` only).
           </li>
           <li>
             <strong>Preprocessing (512 &times; 512):</strong> Black-margin FOV crop (max(R,G,B) &gt; 8,
@@ -45,10 +47,10 @@ export function MethodPage({ bundle }: MethodPageProps) {
         <h2>2. Architecture, Protocol Deviations &amp; Deployment Artifacts</h2>
         <ul>
           <li>
-            <strong>Head Selection Deviation (CORAL vs. 5-Class Weighted CE):</strong> Pre-registered
-            Section 3 proposed an ordinal CORAL head, which was never trained in M3. M5, M6, and M7
-            evaluate the actual fine-tuned EfficientNet-B0 5-class weighted CE model (`M3 Exp B`,{' '}
-            <code>coral_evaluated = false</code>), deriving{' '}
+            <strong>Head Selection Deviation (CORAL Not Implemented / Evaluated):</strong>{' '}
+            Pre-registered Section 3 proposed an ordinal CORAL head, which was not implemented or
+            evaluated (`coral_evaluated = false`). M5, M6, M7, and M8 evaluate the actual
+            fine-tuned EfficientNet-B0 5-class weighted CE model (`M3 Exp B`), deriving{' '}
             <code>P(referable) = sum(softmax(logits / T)[2:])</code>.
           </li>
           <li>
@@ -67,8 +69,8 @@ export function MethodPage({ bundle }: MethodPageProps) {
           </li>
           <li>
             <strong>Conformal Prediction Status:</strong>{' '}
-            <strong>{bundle.m6_calibration.conformal_prediction.status}</strong> (deferred in M6
-            fast-path scope; no empirical set coverage guarantees are claimed).
+            <strong>{bundle.m6_calibration.conformal_prediction.status}</strong> (deferred across
+            M6–M8; no empirical set coverage guarantees are claimed).
           </li>
         </ul>
       </section>
@@ -98,16 +100,25 @@ export function MethodPage({ bundle }: MethodPageProps) {
             CV estimates may be optimistic.
           </li>
           <li>
-            <strong>Grade 1 Small Sample:</strong> Only 18 Grade 1 images exist in the 403-image
-            effective training pool (and 5 in test).
+            <strong>Grade 1 &amp; Severe-Grade Recall Limits:</strong> Only 18 Grade 1 images exist
+            in the 403-image effective training pool (and 5 in test). On M8 held-out evaluation
+            (`N = 102` primary / `N = 103` sensitivity), 5-class recall was low on Grade 3 (0.1667,
+            3/18; 0.1579, 3/19) and Grade 4 (0.2308, 3/13), alongside a dev-to-test AUROC drop
+            (0.9768 → 0.9296).
           </li>
           <li>
-            <strong>Nested Referable ECE:</strong> Temperature scaling reduced 5-class NLL and top-class
-            ECE, but nested referable binary ECE (`0.0490 → 0.0498`) did not improve.
+            <strong>Referable ECE Trade-Off:</strong> Temperature scaling reduced 5-class NLL and
+            top-class ECE, but slightly worsened binary referable ECE on both nested dev OOF (0.0490
+            → 0.0498) and M8 held-out test (`0.0990 → 0.1043` primary; `0.0909 → 0.0964`
+            sensitivity).
           </li>
           <li>
             <strong>Severe Additive Noise Failure:</strong> Synthetic Gaussian noise elevates
-            Laplacian edge variance and induces confident mispredictions on answered samples (`selective risk 0.45–0.48`), defeating uncertainty-only abstention and simple blur rules.
+            Laplacian edge variance and induces confident mispredictions (`selective risk 0.45–0.48`
+            on dev; `additive_noise` s3–s5 AUROC `0.4367–0.5024` with `0.3684–0.4595` risk and
+            `8.8%–16.7%` heuristic flag rate on held-out `N = 102`), defeating uncertainty-only
+            abstention and simple blur rules. Synthetic corruptions do not establish real-world OOD
+            robustness.
           </li>
           <li>
             <strong>Coarse Attention Maps:</strong> 16 × 16 CAM visualisations are coarse regional
