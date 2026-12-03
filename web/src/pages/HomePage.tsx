@@ -23,8 +23,9 @@ export function HomePage({ bundle, onNavigate }: HomePageProps) {
         </p>
         <div className="alert alert-warn">
           <strong>Research Tool Only:</strong> Outputs are experimental DR research estimates
-          evaluated on development cross-validation folds. RetinaGate does not diagnose
-          disease, is not cleared for patient care, and does not guide medical decisions.
+          (Sections 1–4 development OOF, `N = 403`; M8 held-out evaluation completed once and
+          frozen, no rerun). RetinaGate does not diagnose disease, is not cleared for patient
+          care, and does not guide medical decisions.
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '0.75rem' }}>
           <button
@@ -35,7 +36,7 @@ export function HomePage({ bundle, onNavigate }: HomePageProps) {
             Try Browser-Local Inference
           </button>
           <button type="button" className="btn" onClick={() => onNavigate('evidence')}>
-            Inspect Development Evidence
+            Inspect Dev &amp; M8 Evidence
           </button>
           <button type="button" className="btn" onClick={() => onNavigate('method')}>
             Method, Data &amp; Limitations
@@ -84,12 +85,15 @@ export function HomePage({ bundle, onNavigate }: HomePageProps) {
           <li>
             <strong>Honest Model &amp; Protocol Disclosure:</strong> Evaluates the implemented
             5-class weighted cross-entropy EfficientNet-B0 (`M3 Exp B`, Fold 3 lowest-loss
-            checkpoint; `coral_evaluated = false`). Conformal prediction is marked{' '}
+            checkpoint; CORAL not implemented/evaluated, `coral_evaluated = false`). Conformal
+            prediction is marked{' '}
             <strong>{bundle.m6_calibration.conformal_prediction.status}</strong>.
           </li>
           <li>
-            <strong>Locked Test Partitions:</strong> Both IDRiD test views (`102` primary test
-            and `103` official sensitivity test) remain locked and unread pending M8 approval.
+            <strong>Held-Out M8 Evaluation (Completed Once &amp; Frozen):</strong> Primary test
+            (`N = {bundle.dataset.primary_test_count}`) and official sensitivity evaluation (`N ={' '}
+            {bundle.dataset.official_test_sensitivity_count}`) completed once; M8 results are
+            frozen with no rerun (see Evidence Section 5).
           </li>
         </ul>
       </section>

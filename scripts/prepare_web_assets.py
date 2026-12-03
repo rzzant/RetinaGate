@@ -69,6 +69,11 @@ def main() -> int:
     m7_onnx = json.loads((REPO_ROOT / "results" / "m7_onnx_report.json").read_text())
     m7_exp = json.loads((REPO_ROOT / "results" / "m7_explainability_report.json").read_text())
     m1_exc = json.loads((REPO_ROOT / "results" / "m1_exclusion_summary.json").read_text())
+    m8_lock_path = REPO_ROOT / "results" / "m8_test_lock.json"
+    m8_completed = (
+        m8_lock_path.exists()
+        and json.loads(m8_lock_path.read_text(encoding="utf-8")).get("status") == "COMPLETED"
+    )
 
     # Subsample risk-coverage curve cleanly to ~85 points preserving endpoints for compact SVG
     def _compact_curve(pts: list[dict[str, Any]]) -> list[dict[str, float]]:
@@ -118,13 +123,22 @@ def main() -> int:
         for rec in m7_exp["development_gallery"]
     ]
 
-    bundle = {
-        "schema_version": 1,
-        "scope_disclaimer": (
+    scope_disclaimer = (
+        "Development OOF evidence (Sections 1-4, N=403; M3 Exp B 5-class weighted CE; CORAL "
+        "not implemented/evaluated; conformal NOT RUN). Held-out M8 evaluation completed once "
+        "(N=102 primary test, N=103 official sensitivity evaluation); M8 results are frozen "
+        "with no rerun."
+        if m8_completed
+        else (
             "Development-only N=403 OOF evidence (M3 Exp B 5-class weighted CE; "
             "coral_evaluated=false). Both locked test partitions (102 primary, "
             "103 sensitivity) remain unread."
-        ),
+        )
+    )
+
+    bundle = {
+        "schema_version": 1,
+        "scope_disclaimer": scope_disclaimer,
         "dataset": {
             "source": "IDRiD Disease Grading (DOI 10.21227/H25W98, CC BY 4.0)",
             "official_train_count": m1_exc["original_counts"]["train_n"],
@@ -134,7 +148,8 @@ def main() -> int:
             "official_test_sensitivity_count": m1_exc["effective_counts"][
                 "secondary_official_test_n"
             ],
-            "test_partitions_locked": True,
+            "test_partitions_locked": not m8_completed,
+            "m8_evaluation_status": "COMPLETED_FROZEN_NO_RERUN" if m8_completed else "LOCKED",
         },
         "frozen_policy": m6_pol,
         "m3_comparison": m3_cmp,
