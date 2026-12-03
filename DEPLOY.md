@@ -15,7 +15,7 @@
 
 ## 2. Exact Static Build Commands (Run Locally or in Pages Build)
 
-Stage the verified M7 ONNX model, ORT WebAssembly runtime, Fold-3 development gallery images, and `evidence_bundle.json` into `web/public/` before building `web/dist/`:
+Stage the verified M7 ONNX model, ORT WebAssembly runtime, Fold-3 development gallery images, and `evidence_bundle.json` into `web/public/` before building `web/dist/` (the built Evidence page also includes the static Section 5 M8 Held-Out Test Results summary without external network calls or changes to `evidence_bundle.json`):
 
 ```bash
 uv run python scripts/export_onnx_final.py

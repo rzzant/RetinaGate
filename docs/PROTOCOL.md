@@ -125,3 +125,14 @@ The original Sections 1–7 and `2026-11-30` / `2026-12-01` addenda above remain
 
 - **Implemented M8 Pipeline (`src/retinagate/evaluation/m8_eval.py`, `scripts/evaluate_test.py`):** Evaluates frozen Fold-3 (`fold_3_best.pt` + verified FP32 ONNX CPU clean cross-check), frozen `configs/m6_frozen_policy.json` (`T = 1.1346`, `referable_boundary` $\tau = 0.3143$), `N = 102` `primary_test` (clean + 10×5 controlled corruptions at `512 px`), `N = 103` `official_test_sensitivity` (clean), and `2,000`-resample stratified bootstrap CIs (`seed = 2026`). Conformal prediction remains **NOT RUN**.
 - **Exclusive One-Shot Lock & Read-Only Preflight:** `acquire_m8_lock_exclusive` uses OS-level create-if-absent `O_CREAT | O_EXCL` with no `--resume` or `--rerun` bypass arguments; any existing lock state (`RUNNING`, `INTERRUPTED`, `COMPLETED`, `UNKNOWN`, `CORRUPT`) fails closed. `scripts/prepare_m8_preflight.py` runs strictly read-only without mutating tracked files, while `scripts/evaluate_test.py` re-runs all preflight, clean-tree, six-pinned-hash, report-provenance, and live parity checks at startup prior to lock acquisition. M8 remains locked (`test_partition_accessed: false`).
+
+---
+
+## Final v1 Closeout Note (2026-12-03): Executed M8 Evaluation & Deferred Scope
+
+The original Sections 1–7 and `2026-11-30` / `2026-12-01` / `2026-12-02` addenda above are preserved verbatim at their respective dates.
+
+- **One-Shot M8 Execution Completed & Permanently Sealed:** Following explicit unlock approval, `scripts/evaluate_test.py` executed once on `2026-12-02` against `git_sha = 8ac2a8be9468e38880fc24da6349cb453d206e25`, producing [results/m8_test_lock.json](results/m8_test_lock.json) (`status = "COMPLETED"`), [results/m8/m8_test_report.json](results/m8/m8_test_report.json) (post-run strict-JSON serialization fix applied only to represent two `additive_noise_s4` `all_negative_roc_sentinel` thresholds as JSON `null` with unchanged metrics), and [results/m8/m8_test_predictions.csv](results/m8/m8_test_predictions.csv), summarized in [docs/M8_TEST_RESULTS.md](docs/M8_TEST_RESULTS.md). Any subsequent preflight or evaluation attempt against the completed lock fails closed. No model weights, `T`, or `tau` were tuned or retrained after test access.
+- **v1 Deferred Scope Confirmation:** Both originally registered protocol components remain deferred in RetinaGate v1:
+  1. **CORAL Ordinal Regression (`coral_evaluated = false`):** Deferred after M3; v1 evaluates 5-class weighted CE (`M3 Exp B` / `fold_3_best.pt`) only.
+  2. **Conformal Prediction (`conformal_prediction.status = "NOT_RUN"`):** Deferred in M6–M8 (`src/retinagate/conformal/__init__.py` placeholder `IMPLEMENTED = False`); no empirical conformal coverage bounds or prediction sets are claimed.
