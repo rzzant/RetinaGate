@@ -230,8 +230,10 @@ def test_real_cache_and_cv_folds_no_leakage() -> None:
 
 
 @pytest.mark.skipif(
-    not (REPO_ROOT / "results" / "m3_exp_b_oof.csv").exists(),
-    reason="Local M3/M4 OOF artifacts not present",
+    not (REPO_ROOT / "results" / "m3_exp_a_oof.csv").exists()
+    or not (REPO_ROOT / "results" / "m3_exp_b_oof.csv").exists()
+    or not (REPO_ROOT / "cache" / "idrid_512" / "cache_manifest.json").exists(),
+    reason="Local M3/M4 OOF CSVs or 512px cache manifest not present",
 )
 def test_m3_m4_oof_artifacts_zero_test_leakage() -> None:
     import pandas as pd

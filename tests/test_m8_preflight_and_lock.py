@@ -377,6 +377,14 @@ def test_real_pinned_hashes_and_read_only_preflight_leave_tree_clean(
 ) -> None:
     import retinagate.evaluation.m8_eval as m8_eval_mod
 
+    missing_frozen = [
+        rel_path
+        for rel_path in FROZEN_ARTIFACT_PATHS.values()
+        if not (REPO_ROOT / rel_path).exists()
+    ]
+    if missing_frozen:
+        pytest.skip("Local frozen M1-M7 artifacts not present: " + ", ".join(missing_frozen))
+
     actual = verify_six_pinned_hashes(REPO_ROOT, pinned_hashes=PINNED_FROZEN_SHA256)
     assert actual == PINNED_FROZEN_SHA256
     verify_m6_m7_reports_independent(REPO_ROOT, actual)
